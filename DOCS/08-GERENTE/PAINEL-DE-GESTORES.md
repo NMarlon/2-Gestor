@@ -161,4 +161,4 @@ Migrado da memória do Gerente em 26/11 (regra do Marlon: nada de projeto espec�
 | P-05 | painel local em uso; cota oficial ao vivo |
 | P-06 | funcional ponta a ponta (leitura sem baixar, grade, bordas, diff, painel, agendador) |
 | PDF TTS | auditado e liberado para alunos; avisos: precisa internet, ~27 s até a primeira tela, só PDF com texto |
-| Mapa de Percepção (Pathway) | T-PTH-001 entregue e medido em 28/11 (6 PNG 2400×1800 + 6 SVG, determinístico); aguardando do Marlon nomes reais e notas dos pontos |
+| Mapa de Percepção (Pathway) | 5 mapas finais 2400×1600 entregues em 28/11 (T-PTH-004, `db82147`), determinísticos; aguardando validação do Marlon e as notas do par preço × desempenho |
