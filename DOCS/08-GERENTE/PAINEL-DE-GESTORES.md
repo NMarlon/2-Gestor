@@ -145,6 +145,7 @@ Migrado da memória do Gerente em 26/11 (regra do Marlon: nada de projeto espec�
 | P-05 Painel Hermes | `painel-p05` | `C:\MarlonScripts\5-Painel-Hermes` |
 | P-06 Alerta CTM | `ctm-p06` | `C:\MarlonScripts\81 - Alerta Planejamento Missionario CTM` |
 | PDF TTS (Pathway) | `pdf-tts` | `C:\MarlonScripts\1-Mini-Projetos\PDF TTS` |
+| Mapa de Percepção (Pathway) | sem perfil — sessão do Gerente fez o papel de gestor a pedido do Marlon (28/11) | `C:\MarlonScripts\1-Mini-Projetos\Pathway\Mapa-de-Percepcao` |
 
 - Abrir sessão de gestor: `hermes -p <perfil> -z "<ordem>"`. Wrappers em
   `C:\Users\Marlon\.local\bin`.
@@ -160,3 +161,4 @@ Migrado da memória do Gerente em 26/11 (regra do Marlon: nada de projeto espec�
 | P-05 | painel local em uso; cota oficial ao vivo |
 | P-06 | funcional ponta a ponta (leitura sem baixar, grade, bordas, diff, painel, agendador) |
 | PDF TTS | auditado e liberado para alunos; avisos: precisa internet, ~27 s até a primeira tela, só PDF com texto |
+| Mapa de Percepção (Pathway) | T-PTH-001 entregue e medido em 28/11 (6 PNG 2400×1800 + 6 SVG, determinístico); aguardando do Marlon nomes reais e notas dos pontos |
