@@ -4,7 +4,7 @@
 > dele como dono do projeto. Tudo o que dá para resolver sem ele, o Gerente resolve e não
 > entra aqui.
 >
-> Atualizado em **2026-11-25, 08:50**. Ordem: o que trava mais primeiro.
+> Atualizado em **2026-11-29, 16:00**. Ordem: o que trava mais primeiro.
 
 ## Aberto
 
@@ -17,6 +17,7 @@
 | 5 | **Enviar o questionário** com as perguntas 21 e 22 (`Q-036`) | é o seu canal com ela | 1 min | duas lacunas de conteúdo nas páginas de serviço |
 | 6 | **Domínio e hospedagem:** quem renova, onde está o backup do site | credencial sua | informar | auditoria de lançamento precisa saber o que existe |
 | 7 | **Committar `Definições Oficiais Manuais/Dos GERENTES.md`** — ou me autorizar a commitar com a sua assinatura | é edição sua, itens 17-25 | 30 s | fica fora do histórico e some num reset |
+| 8 | **P-08 Agendador por IA:** criar o app no Entra (passo a passo §2.4 da proposta) e devolver o **Application (client) ID** | o app registration é da sua conta Microsoft; ninguém aqui entra no seu login | ~10 min, uma vez | sem o Client ID, a fase de login do MCP não começa |
 
 ## Resolvido por você (registro)
 

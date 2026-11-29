@@ -9,11 +9,12 @@
 
 ## Quem existe hoje
 
-| Projeto | Gestor (quem decide) | Escritor (quem digita) | Estado medido (25/11 23:50) |
+| Projeto | Gestor (quem decide) | Escritor (quem digita) | Estado medido (29/11 16:00) |
 |---|---|---|---|
 | P-03 Jessica Haguiwara | **perfil `jessica-p03`** | OpenCode, sessão do P-03 | 🟢 ativo — **1.3.12** no ar (style.css servido, `Version: 1.3.12`), 404 personalizada e WhatsApp por página medidos; parado em M-018/M-022 desde 15h |
 | P-05 Painel Hermes | **perfil `painel-p05`** | OpenCode, sessão do P-05 | 🟢 ativo — painel `http://127.0.0.1:8787` **200**, autostart com repetição por relógio, cota oficial ao vivo |
 | P-06 CTM | **perfil `ctm-p06`** | OpenCode, sessão do P-06 | 🟢 ativo — repo `7622ebe` limpo; painel do vigia (`127.0.0.1:8788`) fechado ponta a ponta |
+| P-08 Agendador por IA (To Do) | **esta sessão** (papel de gestor, definição do Marlon em 29/11) | OpenCode, sessão do P-08 | 🟡 F1 aceita — proposta `3d7031d`, 614 linhas; aguardando o Client ID do Entra (Marlon) |
 | P-04 Portfólio | **sem dono** (`Q-024`) | — | ⛔ congelado por decisão do Marlon (24/11); repo parado em `047be25`, sem remote |
 | P-02 Reconhecedor | **sem dono** (`Q-024`) | — | ⛔ congelado por decisão do Marlon (24/11) |
 | P-01 Hermes-Mobile | — | — | 🔵 arquivado |
@@ -146,6 +147,7 @@ Migrado da memória do Gerente em 26/11 (regra do Marlon: nada de projeto espec�
 | P-06 Alerta CTM | `ctm-p06` | `C:\MarlonScripts\81 - Alerta Planejamento Missionario CTM` |
 | PDF TTS (Pathway) | `pdf-tts` | `C:\MarlonScripts\1-Mini-Projetos\PDF TTS` |
 | Mapa de Percepção (Pathway) | sem perfil — sessão do Gerente fez o papel de gestor a pedido do Marlon (28/11) | `C:\MarlonScripts\1-Mini-Projetos\Pathway\Mapa-de-Percepcao` |
+| P-08 Agendador por IA | sem perfil — esta sessão faz o papel de gestor a pedido do Marlon (29/11) | `C:\MarlonScripts\1-Mini-Projetos\Agendador por IA - Microsoft To Do` |
 
 - Abrir sessão de gestor: `hermes -p <perfil> -z "<ordem>"`. Wrappers em
   `C:\Users\Marlon\.local\bin`.
@@ -162,3 +164,4 @@ Migrado da memória do Gerente em 26/11 (regra do Marlon: nada de projeto espec�
 | P-06 | funcional ponta a ponta (leitura sem baixar, grade, bordas, diff, painel, agendador) |
 | PDF TTS | auditado e liberado para alunos; avisos: precisa internet, ~27 s até a primeira tela, só PDF com texto |
 | Mapa de Percepção (Pathway) | 5 mapas finais prontos (T-PTH-006, `12840e9`/`cadb905`), 2400×1600, determinísticos, 20/20 setas; parecer visual final "pronto para entregar" (8,0–9,0); aguardando o Marlon e as notas do par preço × desempenho |
+| P-08 Agendador por IA (To Do) | F1 aceita (proposta `3d7031d`, 614 linhas); arquitetura (A) recomendada; aguardando o Marlon criar o app no Entra e devolver o Client ID |
