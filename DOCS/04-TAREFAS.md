@@ -1596,7 +1596,7 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 
 ---
 
-## T-P08-005 · P-08: painel rápido + User.Read + anti-duplo-clique 🟡
+## T-P08-005 · P-08: painel rápido + User.Read + anti-duplo-clique ✅
 
 - **Aberta:** 2026-11-29 19:00.
 - **Brief:** `briefs/2026-11-29-p08-t005-performance.md`.
@@ -1605,7 +1605,13 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 - **Escopo:** listas sem contagem (1 chamada), `User.Read` no escopo, botão desabilitado,
   medição read-only em 8899.
 - **Aceite:** `/` <3 s com 39 listas; 37/37; `todo connected`; commit.
-- **Estado:** despachada 29/11.
+- **Estado:** ✅ **T-P08-005 aceita em 29/11 19:12.** Medição independente: **37/37 ×2**;
+  `/` com as **39 listas reais** em **1,77 s / 1,61 s** (instância 8899, token real, read-only);
+  `/health` `logged_in: true`; `User.Read` no escopo; botão desabilitado no submit; commit
+  `0e77f03` (EXECUTOR-P08). **Tarefa semanal `AgendadorToDo-KeepAlive` instalada e rodada:
+  `LastTaskResult=0`** (refresh real; domingo 12:00). Pendências: reiniciar o app na 8791 para
+  carregar o código novo; re-login opcional para `User.Read` (e-mail); teste real de escrita
+  aguardando ok do Marlon.
 
 ---
 

@@ -143,6 +143,12 @@ local e UI simples. v1 somente leitura. Google Agenda é projeto separado, em pa
   porque o app chama `/me` sem pedir `User.Read`; duplo clique no login gera a segunda tentativa.
 - **T-P08-005 despachada (19:00):** listas sem contagem, `User.Read`, anti-duplo-clique,
   medição read-only em 8899; brief `briefs/2026-11-29-p08-t005-performance.md`.
+- **T-P08-005 aceita (19:12):** **37/37 ×2**; `/` com 39 listas em **1,77 s / 1,61 s** (8899,
+  token real, read-only); `User.Read` no escopo; anti-duplo-clique; commit `0e77f03`.
+- **Tarefa semanal instalada (19:10):** `AgendadorToDo-KeepAlive`, domingo 12:00;
+  `Start-ScheduledTask` → **`LastTaskResult=0`**; token renovado, válido até fev/2027.
+- **Pendências:** reiniciar o app na 8791 para carregar o código novo; re-login opcional para
+  `User.Read` (e-mail); teste real de escrita (criar → concluir → apagar) aguardando ok do Marlon.
 
 ## Persistência da conexão (pedido do Marlon, 29/11 16:05)
 
