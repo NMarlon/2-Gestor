@@ -1522,3 +1522,15 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
   `105454c1f975c6f57a4e7e81ee26237bc4f20538132be106e4405c5bd875aebc` (**IGUAL**); limpeza OK,
   URL do teste **404**; commit `8683b4b` (2 arquivos); `BINARIOS` inclui `.avif`; upload por
   multipart em `Fileman::upload_files`.
+
+---
+
+## T-P08-001 · P-08: pesquisa e proposta do MCP Microsoft To Do 🟡
+
+- **Aberta:** 2026-11-29 16:00.
+- **Brief:** `briefs/2026-11-29-p08-t001-pesquisa-mcp-todo.md`.
+- **Escopo:** pesquisa documental + proposta em `DOCS/PROPOSTA-MCP-TODO.md` no repo do projeto.
+  **Sem código, sem instalação, sem alterar config do OpenCode.**
+- **Aceite:** 9 seções, ≥6 fontes com URL, passo a passo do Entra, formato de config do
+  OpenCode com a versão verificada, nenhum arquivo de código.
+- **Estado:** despachada ao OpenCode em 29/11; aguardando retorno.

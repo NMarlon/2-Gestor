@@ -871,7 +871,7 @@ backup. O plano de deploy está em `08-GERENTE/PENDENTES.md`.
 
 ---
 
-## Q-045 · P-08 · Agendador por IA — conta Microsoft pessoal ou corporativa
+## Q-045 · P-08 · Agendador por IA — conta Microsoft pessoal ou corporativa ✅ respondida 29/11
 
 **Contexto (29/11 15:50):** projeto novo aprovado pelo Marlon: MCP que liga o OpenCode ao
 Microsoft To Do. O caminho de login depende do tipo de conta. Plano:
@@ -882,12 +882,14 @@ Microsoft To Do. O caminho de login depende do tipo de conta. Plano:
 
 Opções: (a) **pessoal**; (b) **corporativa**; (c) as duas.
 
+**Resposta do Marlon (29/11 15:55):** **pessoal** (outlook/hotmail/live).
+
 **Default:** (a) pessoal. Se for corporativa, a pesquisa inclui o passo de consentimento do
 admin do tenant e o risco de bloqueio por política da empresa.
 
 ---
 
-## Q-046 · P-08 · Agendador por IA — app próprio no Entra ou MCP de terceiro
+## Q-046 · P-08 · Agendador por IA — app próprio no Entra ou MCP de terceiro ✅ respondida 29/11
 
 **Contexto:** o Microsoft Graph exige um app registration (Client ID) para o login. Duas
 saídas: criar o app do Marlon no Entra (grátis, ~5 min, uma vez; os dados passam só pelo app
@@ -898,5 +900,7 @@ um terceiro passa a intermediar o acesso às tarefas dele).
 
 Opções: (a) **app próprio** — eu preparo o passo a passo e ele cria; (b) MCP de terceiro,
 com o trade-off aceito por escrito; (c) decidir depois da pesquisa.
+
+**Resposta do Marlon (29/11 15:55):** **app próprio no Entra** (recomendado).
 
 **Default:** (a). Terceiro só com ok explícito, porque o dado é a lista de tarefas dele.
