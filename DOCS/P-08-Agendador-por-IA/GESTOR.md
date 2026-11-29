@@ -51,6 +51,21 @@ local e UI simples. v1 somente leitura. Google Agenda é projeto separado, em pa
   aberta, sem tarefa agendada e sem token no disco — nada a limpar.
 - Lição registrada na skill `cli-agent-delegation`: exit 1 com log vazio = serviço parado;
   reenviar com `--standalone` **depois** de conferir se o filho anterior escreveu no repo.
+- **Medição independente (29/11 16:35):** `unittest` **8/8 OK** em 1,4 s; app `--no-browser` →
+  `/health` **200** (`{"status":"ok","phase":"F3","client_id_configured":false,"logged_in":false}`),
+  `/` **200** com a tela de setup; tarefa `AgendadorToDo-KeepAlive-TESTE` instalada,
+  `Start-ScheduledTask` → `LastTaskResult=**2**` e removida; porta 8791 sem listener após o teste.
+- **Defeito de ambiente corrigido:** o `.venv` do projeto não tinha `markupsafe`/`jinja2`/`click`
+  (o `pip` resolvia do venv do Hermes via `PYTHONPATH`). Instalei no venv do projeto com
+  `PYTHONPATH` limpo. `requirements.txt` não pina as transitivas — não bloqueia, mas fica
+  registrado para a F4.
+- **Entrega commitada:** `2b57b93` (EXECUTOR-P08) — 13 arquivos, 2.073 linhas. Commitei em nome
+  do executor porque o shell dele estava bloqueado (skill §5).
+- **F3 aceita com ressalva:** login real **não testado** — falta o Client ID do Entra.
+- **Shell do executor:** ele procura `bash.exe` no PATH e acha o bash do Hermes sob
+  `C:\Program Files\WindowsApps\...` (access denied). O wrapper só coloca `Git\cmd` na frente.
+  A F4 será despachada com `Git\bin` + `SHELL` no PATH da chamada; se não bastar, vira brief
+  para corrigir `scripts/oc-brief.ps1`.
 
 ## Persistência da conexão (pedido do Marlon, 29/11 16:05)
 

@@ -1549,9 +1549,11 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 - **Aceite:** app 200; setup do Client ID; round-trip DPAPI; refresh proativo com substituição
   do token; keep-alive semanal provado em tarefa de teste; nenhum token no repo; login real
   explicitamente não testado até o Marlon entregar o Client ID.
-- **Estado:** despacho #1 em 29/11 16:17 saiu exit 1 (serviço de fundo do OpenCode parado) e
-  deixou a base do app sem commit; probe com `--standalone` passou às 16:25 e o **despacho #2**
-  (16:26, `--standalone`, único escritor) está em andamento. Aguardando retorno.
+- **Estado:** ✅ **F3 aceita em 29/11 16:40, com ressalva.** Medição independente:
+  `unittest` **8/8 OK**; `/health` **200** e `/` **200** com setup; tarefa de teste
+  `LastTaskResult=2` e removida; `keepalive --check` sem token = exit 2. `.venv` corrigido
+  (faltavam `markupsafe`/`jinja2`/`click`). Commit da entrega: `2b57b93` (EXECUTOR-P08).
+  **Login real não testado — falta o Client ID do Entra.** Próxima: F4 (MCP + wiring).
 
 ---
 
