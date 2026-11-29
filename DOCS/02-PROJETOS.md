@@ -290,7 +290,7 @@ hora visível se a mais nova falhar. Percentual é **do plano**, não consumo de
 | Repo | git local — a criar pelo executor, **sem remote** |
 | Objetivo do Marlon | Extrair a semana visível de um calendário colaborativo do Outlook Web (download bloqueado) e gerar um `.ics` para importar na agenda |
 | Fonte | link colaborativo do Outlook Web, com login do Marlon no navegador |
-| Estado | 🟡 29/11 — código medido (56/57 testes; servidor 200; 30 eventos; `.ics` com 30 `VEVENT` e `VTIMEZONE`); fechamento (docs + commit) despachado |
+| Estado | 🟢 29/11 — **entregue e aceito** (57/57 testes; servidor 200; 30 eventos; `.ics` com 30 `VEVENT` e `VTIMEZONE`; commit `aeca068`); falta só o teste ao vivo/importação do Marlon (T-P09-002) |
 | Stack proposta | Python 3.11 stdlib (`ThreadingHTTPServer` + `HTMLParser`) + `icalendar`; UI vanilla em `127.0.0.1:8790`; captura por script no console do navegador padrão (sem Playwright) |
 | Papel do gestor | esta sessão, nomeada por Marlon em 29/11; sem perfil dedicado |
 | Docs do projeto | `AGENTS.md`, `DOCS/00-INDICE.md` … `06-PERGUNTAS.md` (a criar pelo executor) |

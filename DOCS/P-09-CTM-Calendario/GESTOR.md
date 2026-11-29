@@ -1,6 +1,6 @@
 # P-09 · Calendário CTM → ICS — caderno do gestor
 
-**Estado:** 2026-11-29 · MVP medido na fonte (56/57 testes; servidor 200; 30 eventos; `.ics` com 30 `VEVENT` e `VTIMEZONE`); falta o fechamento (docs + commit) — brief `t001c` despachado.
+**Estado:** 2026-11-29 · **T-P09-001 entregue e aceita** (medição independente: 57/57 testes; servidor 200; 30 eventos; `.ics` com 30 `VEVENT` e `VTIMEZONE`; commit `aeca068`). T-P09-002 (captura ao vivo e importação do `.ics`) depende do teste do Marlon.
 
 ## Nomeação
 
@@ -49,23 +49,23 @@ controlado. O app recebe o HTML por um script de console; não automatiza login.
   protege o ingest e o download; `/api/ics` não tem CORS aberto.
 - Sem Playwright, sem API interna do Exchange, sem login automatizado, sem enviar dados
   para fora da máquina. O link é segredo: não vai para o git nem para log.
-- Gabarito do parser: `calendar46.txt` (amostra real, 85.591 B, **30 eventos**: 22 com
-  `aria-label` completo + 8 recuperados pelo fallback `inset`). O que falta provar é a
-  captura ao vivo no navegador e a importação do `.ics` — T-P09-002.
+- Gabarito do parser: `calendar46.txt` (amostra real, 85.591 B, **30 eventos, todos com
+  `aria-label` completo** — medido pelo parser: 30/30, 0 por geometria). O que falta
+  provar é a captura ao vivo no navegador e a importação do `.ics` — T-P09-002.
 
 ## Tarefas
 
 | ID | O que é | Estado |
 |---|---|---|
-| T-P09-001 | MVP: servidor local, captura por script no console do navegador do Marlon, parser com a amostra real + fixtures, ICS, testes, docs e commit | 🟡 em fechamento (56/57; docs/commit pendentes) |
-| T-P09-002 | Validação no navegador real (captura ao vivo) e importação do `.ics` na agenda do Marlon | ⚪ depende da 001 |
+| T-P09-001 | MVP: servidor local, captura por script no console do navegador do Marlon, parser com a amostra real + fixtures, ICS, testes, docs e commit | ✅ aceita 29/11 17:10 |
+| T-P09-002 | Validação no navegador real (captura ao vivo) e importação do `.ics` na agenda do Marlon | ⚪ depende do Marlon |
 
 ## Perguntas abertas
 
 - **Q-047** — **respondida em 29/11 16:30:** o Marlon salvou a amostra real em
-  `C:\MarlonScripts\80 - CTM\calendar46.txt` (85.591 B, **30 eventos**: 22 `aria-label` +
-  8 do fallback geométrico). O parser é calibrado contra ela; não há mais dependência de
-  fixture sintética para o caminho principal.
+  `C:\MarlonScripts\80 - CTM\calendar46.txt` (85.591 B, **30 eventos, 30/30 com
+  `aria-label` completo**; 0 por geometria). O parser é calibrado contra ela; não há mais
+  dependência de fixture sintética para o caminho principal.
 - Navegador: **decidido em 29/11** — o navegador padrão do Marlon, já aberto, com script
   no console; sem Playwright e sem perfil novo.
 - Fuso: `America/Sao_Paulo` por padrão, configurável na UI (decisão do Marlon).
@@ -88,8 +88,9 @@ controlado. O app recebe o HTML por um script de console; não automatiza login.
 
 - **29/11 16:20:** porta 8790; `.ics` com TZID `America/Sao_Paulo`; uma semana por
   captura; sem API interna do Exchange.
-- **29/11 16:30:** amostra real `calendar46.txt` recebida; **30 eventos** (22 `aria-label`
-  + 8 do fallback); parser calibrado contra ela.
+- **29/11 16:30:** amostra real `calendar46.txt` recebida; **30 eventos, 30/30 com
+  `aria-label`**; parser calibrado contra ela. Minha contagem de 22 foi grep incompleto —
+  corrigida pelo executor na T-P09-001.
 - **29/11 16:35:** decisão do Marlon — navegador padrão já aberto; **sem Playwright**.
   Captura por script de console (`POST /api/ingest` com token). Fuso configurável na UI.
 - **29/11:** o projeto é P-09, mas a pasta continua `80 - CTM` (decisão do Marlon sobre

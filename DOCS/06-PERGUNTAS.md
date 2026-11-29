@@ -925,5 +925,6 @@ depois; (c) prefiro testar o app e gerar a amostra pela própria captura.
 
 **Resposta do Marlon (29/11 16:30):** **amostra entregue.** Salvou o HTML do calendário em
 `C:\MarlonScripts\80 - CTM\calendar46.txt` — 85.591 B, **30 eventos** da semana
-29/11–05/12/2026 (22 com `aria-label` completo + 8 recuperados pelo fallback geométrico).
-O parser é calibrado contra essa amostra; o teste ao vivo é a T-P09-002.
+29/11–05/12/2026, **30/30 com `aria-label` completo** (medido pelo parser; 0 por
+geometria). Minha contagem de 22 foi grep incompleto. O parser é calibrado contra essa
+amostra; o teste ao vivo é a T-P09-002.

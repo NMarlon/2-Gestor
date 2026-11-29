@@ -1575,7 +1575,7 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 
 ---
 
-## T-P09-001 · P-09: app local calendário Outlook → .ICS ⚪
+## T-P09-001 · P-09: app local calendário Outlook → .ICS ✅
 
 - **Aberta:** 2026-11-29 16:20.
 - **Brief:** `briefs/2026-11-29-p09-t001c-fechamento.md` (retomada) — o `t001b` entregou o
@@ -1591,6 +1591,13 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 - **Medido pelo gestor (29/11 17:0x):** 56/57 (falha só `test_meses_pt`, dia 30 de
   fevereiro); servidor 200; ingest 403/200; `/api/ics` 12.464 B, 30 `VEVENT`,
   `VTIMEZONE=True`, primeiro `30/11 10:15-03:00`. Corpus real = **30 eventos**, não 22.
-- **Estado:** 🟡 **em fechamento**; falta corrigir o teste, criar docs/README/
-  `requirements.txt`, limpar probes e commitar.
+- **Estado:** ✅ **entregue e aceita em 29/11 17:10.** Medição independente do gestor:
+  `unittest` **57/57 OK**; `home=200`; ingest sem token **403** e com token **200**
+  (30 eventos, 0 não interpretados, 7 ignorados); `/api/ics` **12.464 B**, **30 `VEVENT`**,
+  `VTIMEZONE` `America/Sao_Paulo`, primeiro `Ir pro CTM` `30/11 10:15–11:30`, 0
+  `Fora do horário`/`Meu plano`; `capture.js` 200; bind `127.0.0.1:8790`; commit
+  `aeca068` (OPENCODE-P09), árvore limpa, 20 arquivos.
+- **Correção da contagem:** são **30 eventos, 30/30 com `aria-label`** (parser medido;
+  0 por geometria). A contagem de 22 foi grep incompleto meu; não foi divergência do
+  executor.
 - **Fora de escopo:** API interna do Exchange, login programático, deploy, push.
