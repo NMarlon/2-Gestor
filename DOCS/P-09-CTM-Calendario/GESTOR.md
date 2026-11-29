@@ -95,6 +95,16 @@ controlado. O app recebe o HTML por um script de console; não automatiza login.
 - **29/11:** o projeto é P-09, mas a pasta continua `80 - CTM` (decisão do Marlon sobre
   o caminho). Numeração de tarefa `T-P09-NNN`.
 
+## Entrave de canal (29/11 17:05)
+
+O `scripts/oc-brief.ps1` **não repassa `--model`**; o default do CLI é
+`opencode/seaglass-alpha-free`, cuja cota free estourou (*"Free usage limit reached"*), e
+o wrapper sai **exit 1 sem log** (o stderr também fica vazio). O canal foi restabelecido
+chamando o CLI direto com `--model opencode-go/deepseek-v4.1-flash` (plano Go do Marlon),
+no mesmo diretório e com o brief por stdin. Enquanto o wrapper não tiver `-Model`, o
+despacho do P-09 usa esse caminho; registrar no relatório. **Não é falha do código do
+app.**
+
 ## Onde está o resto
 
 - Brief: `briefs/2026-11-29-p09-t001b-app-calendario-ics.md` (versão que vale; o

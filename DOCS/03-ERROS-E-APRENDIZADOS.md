@@ -958,3 +958,20 @@ técnico.
 
 **Lição.** A regra é absoluta: Hermes não escreve código em lugar nenhum — ferramenta,
 medição e script também são do OpenCode, por brief. Gate `pre_tool_call` bloqueia.
+
+## E-045 — OpenCode com exit 1 silencioso quando a cota free estoura
+
+**Data.** 2026-11-29, P-09.
+
+**O erro.** `scripts/oc-brief.ps1` despachou o mesmo brief duas vezes e o executor saiu
+**exit 1 sem nenhuma saída** (log de 0 bytes, stderr vazio). O código do app estava
+correto: 56/57 testes e servidor 200. O CLI, chamado direto, respondeu
+`Error: Free usage limit reached...`; o modelo era `opencode/seaglass-alpha-free`.
+
+**A causa.** O wrapper **não repassa `--model`**; o default do CLI é o modelo free, e a
+cota free da conta acabou. O erro do provider não chega ao log do wrapper.
+
+**Lição.** Antes de culpar o brief ou o código, rodar o CLI direto com um prompt mínimo e
+`--print-logs`/`--model`. No P-09 o canal é o CLI com
+`--model opencode-go/deepseek-v4.1-flash` (plano Go). O wrapper precisa de um `-Model`
+(testar antes do próximo despacho); enquanto não tiver, chamar o CLI direto e registrar.
