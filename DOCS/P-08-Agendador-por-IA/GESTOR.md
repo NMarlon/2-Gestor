@@ -136,6 +136,13 @@ local e UI simples. v1 somente leitura. Google Agenda é projeto separado, em pa
   estabilizador `t004b` despachado. O app está pronto para o login real do Marlon.
 - **T-P08-004 aceita (18:47):** **37/37 em 3 execuções**; probe cru 10/10; settings inválido
   fail-closed; commit `2d63630`. App estável e pronto; falta o login do Marlon.
+- **Login real (18:55):** token salvo e válido até fev/2027; `keepalive --check` exit 0;
+  `list_todo_lists` leu **39 listas** reais; `/health` → `logged_in: true`. O “server_error” foi
+  uma segunda tentativa; o token da primeira está salvo.
+- **Problemas achados:** `/` >60 s porque conta tarefas das 39 listas (N+1); `account` vazio
+  porque o app chama `/me` sem pedir `User.Read`; duplo clique no login gera a segunda tentativa.
+- **T-P08-005 despachada (19:00):** listas sem contagem, `User.Read`, anti-duplo-clique,
+  medição read-only em 8899; brief `briefs/2026-11-29-p08-t005-performance.md`.
 
 ## Persistência da conexão (pedido do Marlon, 29/11 16:05)
 

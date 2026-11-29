@@ -1591,6 +1591,21 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
   MCP `✓ todo connected`; settings inválido **fail-closed** (4 escritas bloqueadas, leitura
   mantida, arquivo não sobrescrito). Commits `795b022` + `2d63630` (EXECUTOR-P08). **Login real
   pendente do Marlon** (permissão `Tasks.ReadWrite` + public client flow).
+  **Atualização 18:55:** login real concluído — token válido até fev/2027, **39 listas** lidas;
+  o painel lento e o `server_error` de segunda tentativa estão na T-P08-005.
+
+---
+
+## T-P08-005 · P-08: painel rápido + User.Read + anti-duplo-clique 🟡
+
+- **Aberta:** 2026-11-29 19:00.
+- **Brief:** `briefs/2026-11-29-p08-t005-performance.md`.
+- **Contexto:** login real OK (token válido, 39 listas); `/` >60 s por contagem N+1; conta vazia
+  por falta de `User.Read`; duplo clique gerou `server_error`.
+- **Escopo:** listas sem contagem (1 chamada), `User.Read` no escopo, botão desabilitado,
+  medição read-only em 8899.
+- **Aceite:** `/` <3 s com 39 listas; 37/37; `todo connected`; commit.
+- **Estado:** despachada 29/11.
 
 ---
 
