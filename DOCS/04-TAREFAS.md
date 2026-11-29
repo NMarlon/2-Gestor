@@ -1576,7 +1576,7 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 
 ---
 
-## T-P08-004 · P-08: escrita no To Do — tools, checkboxes e audit 🟡
+## T-P08-004 · P-08: escrita no To Do — tools, checkboxes e audit ✅
 
 - **Aberta:** 2026-11-29 18:35.
 - **Brief:** `briefs/2026-11-29-p08-t004-write.md`.
@@ -1586,12 +1586,11 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
   **Sem login real.**
 - **Aceite:** todos os testes; escrita bloqueada no modo leitura; delete bloqueado sem
   `allow_delete`; audit; `opencode mcp list`; nenhum segredo; commit.
-- **Estado:** 🟡 **entregue em 29/11 18:40, com ressalva.** **37/37 testes em duas de três
-  execuções**; uma execução falhou no `test_raw_stdio...` (`StopIteration` no `id=3`) — flake
-  do teste de probe cru, não do app/MCP (o probe SDK passa). Commit `795b022` (EXECUTOR-P08).
-  UI medida: `/health` 200, checkboxes `allow_write`/`allow_delete`, tutorial e 7 tools; MCP
-  `✓ todo connected`. Estabilizador `briefs/2026-11-29-p08-t004b-flake-failclosed.md` despachado.
-  **Login real pendente do Marlon** (permissão `Tasks.ReadWrite` + public client flow).
+- **Estado:** ✅ **T-P08-004 aceita em 29/11 18:47.** Medição independente: **37/37 em 3
+  execuções**; probe cru determinístico 10/10 (executor); `/health` 200; 7 tools; checkboxes;
+  MCP `✓ todo connected`; settings inválido **fail-closed** (4 escritas bloqueadas, leitura
+  mantida, arquivo não sobrescrito). Commits `795b022` + `2d63630` (EXECUTOR-P08). **Login real
+  pendente do Marlon** (permissão `Tasks.ReadWrite` + public client flow).
 
 ---
 

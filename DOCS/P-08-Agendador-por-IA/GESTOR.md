@@ -134,6 +134,8 @@ local e UI simples. v1 somente leitura. Google Agenda é projeto separado, em pa
 - **T-P08-004 entregue (18:40):** commit `795b022`; **37/37 em retry**, 7 tools, MCP conectado,
   checkboxes e audit. Uma execução da suíte falhou no probe cru (flake do teste, não do app);
   estabilizador `t004b` despachado. O app está pronto para o login real do Marlon.
+- **T-P08-004 aceita (18:47):** **37/37 em 3 execuções**; probe cru 10/10; settings inválido
+  fail-closed; commit `2d63630`. App estável e pronto; falta o login do Marlon.
 
 ## Persistência da conexão (pedido do Marlon, 29/11 16:05)
 
