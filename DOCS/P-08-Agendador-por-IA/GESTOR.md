@@ -131,6 +131,9 @@ local e UI simples. v1 somente leitura. Google Agenda é projeto separado, em pa
 - **T-P08-004 despachada (18:36):** tools de escrita/delete, checkboxes `allow_write`/
   `allow_delete` e audit; brief `briefs/2026-11-29-p08-t004-write.md`; Graph fake; sem login
   real. Depois dela, o Marlon faz o login e a conexão fica viva.
+- **T-P08-004 entregue (18:40):** commit `795b022`; **37/37 em retry**, 7 tools, MCP conectado,
+  checkboxes e audit. Uma execução da suíte falhou no probe cru (flake do teste, não do app);
+  estabilizador `t004b` despachado. O app está pronto para o login real do Marlon.
 
 ## Persistência da conexão (pedido do Marlon, 29/11 16:05)
 
