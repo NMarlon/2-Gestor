@@ -114,6 +114,17 @@ local e UI simples. v1 somente leitura. Google Agenda é projeto separado, em pa
   sem o Go, nada é despachado. Pacote na fila: fix F4 + tutorial no app + Client ID + escopo
   `Tasks.ReadWrite` + tools de escrita/delete + checkboxes.
 
+### 2026-11-29 — OpenCode Go restaurado (18:23)
+
+- O CLI estava no modelo free por falta do config global (E-045). Escrevi
+  `~/.config/opencode/opencode.jsonc` com `model` e `small_model` =
+  `opencode-go/deepseek-v4.1-flash`; o probe com `--standalone` voltou **OK** (não é mais free).
+- A causa e a lição estão em `DOCS/03-ERROS-E-APRENDIZADOS.md` (E-045): o wrapper não repassa
+  `--model`; o config global resolve sem tocar no wrapper.
+- **T-P08-003c** despachada às 18:24 (`fix F4 + tutorial no app + Client ID + escopo
+  ReadWrite`), `--standalone`; log `oc-20261129-182445.log`. As tools de escrita/delete ficam
+  para a T-P08-004.
+
 ## Persistência da conexão (pedido do Marlon, 29/11 16:05)
 
 "Manter o MCP/conexão ativo o máximo possível; não precisa logar sempre no To Do."
