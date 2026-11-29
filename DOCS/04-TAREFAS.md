@@ -1549,7 +1549,9 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 - **Aceite:** app 200; setup do Client ID; round-trip DPAPI; refresh proativo com substituição
   do token; keep-alive semanal provado em tarefa de teste; nenhum token no repo; login real
   explicitamente não testado até o Marlon entregar o Client ID.
-- **Estado:** despachada ao OpenCode em 29/11.
+- **Estado:** despacho #1 em 29/11 16:17 saiu exit 1 (serviço de fundo do OpenCode parado) e
+  deixou a base do app sem commit; probe com `--standalone` passou às 16:25 e o **despacho #2**
+  (16:26, `--standalone`, único escritor) está em andamento. Aguardando retorno.
 
 ---
 
@@ -1563,6 +1565,6 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
   `.ics` RFC 5545 com `America/Sao_Paulo`, docs do projeto, testes com fixtures e commit.
 - **Aceite:** `unittest` verde; `home=200` em modo fixture; ICS com ≥4 `VEVENT` e
   `VTIMEZONE`; bind só em `127.0.0.1`; commit `OPENCODE-P09`; árvore limpa.
-- **Estado:** ⚪ brief escrito em 29/11 16:20. Aguarda o "pode" do Marlon e, se houver, a
-  amostra de HTML real (`Q-047`). Nenhum código criado.
+- **Estado:** 🟡 **despachada ao OpenCode em 29/11 16:20**; aguardando entrega. Defaults
+  declarados: Edge, `America/Sao_Paulo`, fixtures. Nenhum código medido ainda.
 - **Fora de escopo:** API interna do Exchange, login programático, deploy, push.

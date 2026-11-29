@@ -41,6 +41,17 @@ local e UI simples. v1 somente leitura. Google Agenda é projeto separado, em pa
   + `todo_core.py`), token DPAPI em `%LOCALAPPDATA%\AgendadorToDo`, lock de arquivo,
   `Tasks.Read` delegado, `consumers` como authority.
 
+### 2026-11-29 — F3 (login + UI + keep-alive)
+
+- Despacho #1 às 16:17: wrapper saiu **exit 1** com log de **0 B** — o serviço de fundo do
+  OpenCode estava parado. O filho **não morreu junto**: criou a base do app entre 16:19 e 16:23
+  (`app.py`, `todo_core.py`, `keepalive.py`, `tests/`, `.venv`), mas não commitou nem reportou.
+- Probe read-only com `--standalone` às 16:25: **exit 0**, resposta correta em 7 s. Canal provado.
+- Despacho #2 às 16:26 com `--standalone`; único escritor (processo do #1 morto). Sem porta 8791
+  aberta, sem tarefa agendada e sem token no disco — nada a limpar.
+- Lição registrada na skill `cli-agent-delegation`: exit 1 com log vazio = serviço parado;
+  reenviar com `--standalone` **depois** de conferir se o filho anterior escreveu no repo.
+
 ## Persistência da conexão (pedido do Marlon, 29/11 16:05)
 
 "Manter o MCP/conexão ativo o máximo possível; não precisa logar sempre no To Do."
