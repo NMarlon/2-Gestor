@@ -1566,23 +1566,31 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
   `opencode mcp list`. Sem escrita no To Do; sem login real.
 - **Aceite:** todos os testes OK; `opencode mcp list` mostra `todo`; probe lista 3 tools; sem
   token = erro acionável; nenhum segredo no repo; commit.
-- **Estado:** despachada ao OpenCode em 29/11.
+- **Estado:** 🟡 **parcial em 29/11 16:55.** Medição: **23/25 testes OK**; falta
+  `core.LOGIN_MESSAGE` (1 símbolo) e `mcp==2.3.0` no `requirements.txt`. Código WIP
+  `1ef018e` (EXECUTOR-P08). Fix pronto em
+  `briefs/2026-11-29-p08-t003b-mcp-fix.md`, **bloqueado**: OpenCode está no modelo grátis e
+  a cota free estourou; `~/.config/opencode` está vazio desde 16:24. Aguardando o Marlon
+  reativar o plano Go no app.
 
 ---
 
 ## T-P09-001 · P-09: app local calendário Outlook → .ICS ⚪
 
 - **Aberta:** 2026-11-29 16:20.
-- **Brief:** `briefs/2026-11-29-p09-t001b-app-calendario-ics.md` (v2; o `t001` original
-  está supersedido). **Despachado.**
+- **Brief:** `briefs/2026-11-29-p09-t001c-fechamento.md` (retomada) — o `t001b` entregou o
+  código; o `t001` original está supersedido. **Despachado.**
 - **Escopo:** MVP em `C:\MarlonScripts\80 - CTM`: servidor `127.0.0.1:8790`, captura por
   script no console do navegador padrão já aberto (sem Playwright), parser calibrado
-  contra a amostra real `calendar46.txt` (22 eventos, semana 29/11–05/12/2026), fallback
-  geométrico por `inset`, `.ics` RFC 5545 com fuso configurável (padrão
+  contra a amostra real `calendar46.txt` (**30 eventos**, semana 29/11–05/12/2026),
+  fallback geométrico por `inset`, `.ics` RFC 5545 com fuso configurável (padrão
   `America/Sao_Paulo`), tabela de revisão, token local, docs do projeto, testes e commit.
-- **Aceite:** `unittest` verde; amostra real → 22 eventos e 0 não interpretados;
-  `home=200`; `POST /api/ingest` sem token 403 e com token 200; ICS com 22 `VEVENT` e
-  `VTIMEZONE`; bind só em `127.0.0.1`; commit `OPENCODE-P09`; árvore limpa.
-- **Estado:** 🟡 **despachada em 29/11 16:35**; aguardando entrega. Nenhum código medido
-  ainda.
+- **Aceite:** `unittest` verde (57/57); amostra real → **30 eventos** e 0 não
+  interpretados; `home=200`; `POST /api/ingest` sem token 403 e com token 200; ICS com
+  **30 `VEVENT`** e `VTIMEZONE`; bind só em `127.0.0.1`; commit `OPENCODE-P09`; árvore limpa.
+- **Medido pelo gestor (29/11 17:0x):** 56/57 (falha só `test_meses_pt`, dia 30 de
+  fevereiro); servidor 200; ingest 403/200; `/api/ics` 12.464 B, 30 `VEVENT`,
+  `VTIMEZONE=True`, primeiro `30/11 10:15-03:00`. Corpus real = **30 eventos**, não 22.
+- **Estado:** 🟡 **em fechamento**; falta corrigir o teste, criar docs/README/
+  `requirements.txt`, limpar probes e commitar.
 - **Fora de escopo:** API interna do Exchange, login programático, deploy, push.
