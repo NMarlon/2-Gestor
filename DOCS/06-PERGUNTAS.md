@@ -923,4 +923,7 @@ depois; (c) prefiro testar o app e gerar a amostra pela própria captura.
 
 **Default:** (b). O MVP não para por isso; a T-P09-002 fica aberta para a calibração.
 
-**Resposta do Marlon:** pendente.
+**Resposta do Marlon (29/11 16:30):** **amostra entregue.** Salvou o HTML do calendário em
+`C:\MarlonScripts\80 - CTM\calendar46.txt` — 85.591 B, 22 eventos reais da semana
+29/11–05/12/2026. O parser é calibrado contra essa amostra; a opção (c) fica para o teste
+ao vivo.

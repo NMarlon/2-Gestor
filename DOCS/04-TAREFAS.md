@@ -1560,13 +1560,16 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 ## T-P09-001 · P-09: app local calendário Outlook → .ICS ⚪
 
 - **Aberta:** 2026-11-29 16:20.
-- **Brief:** `briefs/2026-11-29-p09-t001-app-calendario-ics.md` — escrito e **não despachado**.
-- **Escopo:** MVP em `C:\MarlonScripts\80 - CTM`: servidor local em `127.0.0.1:8790`, link
-  colaborativo salvo (mascarado), Edge controlado por Playwright com perfil persistente,
-  captura do grid semanal, parser (`aria-label` + fallback geométrico), tabela de revisão,
-  `.ics` RFC 5545 com `America/Sao_Paulo`, docs do projeto, testes com fixtures e commit.
-- **Aceite:** `unittest` verde; `home=200` em modo fixture; ICS com ≥4 `VEVENT` e
+- **Brief:** `briefs/2026-11-29-p09-t001b-app-calendario-ics.md` (v2; o `t001` original
+  está supersedido). **Despachado.**
+- **Escopo:** MVP em `C:\MarlonScripts\80 - CTM`: servidor `127.0.0.1:8790`, captura por
+  script no console do navegador padrão já aberto (sem Playwright), parser calibrado
+  contra a amostra real `calendar46.txt` (22 eventos, semana 29/11–05/12/2026), fallback
+  geométrico por `inset`, `.ics` RFC 5545 com fuso configurável (padrão
+  `America/Sao_Paulo`), tabela de revisão, token local, docs do projeto, testes e commit.
+- **Aceite:** `unittest` verde; amostra real → 22 eventos e 0 não interpretados;
+  `home=200`; `POST /api/ingest` sem token 403 e com token 200; ICS com 22 `VEVENT` e
   `VTIMEZONE`; bind só em `127.0.0.1`; commit `OPENCODE-P09`; árvore limpa.
-- **Estado:** 🟡 **despachada ao OpenCode em 29/11 16:20**; aguardando entrega. Defaults
-  declarados: Edge, `America/Sao_Paulo`, fixtures. Nenhum código medido ainda.
+- **Estado:** 🟡 **despachada em 29/11 16:35**; aguardando entrega. Nenhum código medido
+  ainda.
 - **Fora de escopo:** API interna do Exchange, login programático, deploy, push.

@@ -1,6 +1,6 @@
 # P-09 · Calendário CTM → ICS — caderno do gestor
 
-**Estado:** 2026-11-29 · projeto aberto pelo Marlon; plano registrado, brief escrito e **não despachado** (aguardando aprovação da arquitetura e da amostra HTML).
+**Estado:** 2026-11-29 · T-P09-001 **despachada ao OpenCode** com a arquitetura v2 (navegador padrão já aberto + captura por console; sem Playwright), amostra real recebida (`calendar46.txt`, 22 eventos); aguardando entrega para medir.
 
 ## Nomeação
 
@@ -27,67 +27,75 @@ título, data, horário e local. O `.ics` publicado pelo Outlook não está disp
 (bloqueio da conta colaborativa), então o caminho é ler o DOM renderizado da semana
 visível e reconstruir os eventos.
 
-## Arquitetura proposta (para aprovação)
+## Arquitetura aprovada (v2, 29/11 16:35)
+
+Decisão do Marlon: **usar o navegador dele, que já está aberto** — nada de navegador
+controlado. O app recebe o HTML por um script de console; não automatiza login.
 
 ```
-[1] UI local          http://127.0.0.1:8790 (só loopback; 8787/8788 já são P-05/P-06)
+[1] UI local          http://127.0.0.1:8790 (só loopback; 8787/8788 são P-05/P-06)
 [2] Link             campo salvo em dados/config.json, mascarado na tela
-[3] Navegador        Edge do sistema via Playwright, perfil persistente em dados/navegador/
-                     (o Marlon loga UMA vez; cookies ficam no perfil local)
-[4] Captura          botão "Capturar semana exibida" → outerHTML do grid semanal
-                     salvo em dados/capturas/<timestamp>.html + eventos em .json
-[5] Parser           função pura html → eventos; prefere aria-label, fallback geométrico
-[6] Revisão          tabela na UI: dia, hora, título, local, e "não interpretados"
-[7] ICS              RFC 5545: VTIMEZONE America/Sao_Paulo, UID determinístico,
-                     escaping, dobra a 75 octetos, CRLF; dia inteiro = VALUE=DATE
+[3] Marlon           abre o calendário no navegador padrão, já logado, na semana desejada
+[4] Script           console (F12) → outerHTML de [data-app-section="Surface_Week"]
+                     → POST /api/ingest?token=... (text/plain, CORS liberado no ingest)
+[5] Parser           função pura html → eventos; aria-label + fallback geométrico (inset)
+[6] Revisão          tabela na UI: dia, hora, título, local, status, categoria
+[7] ICS              RFC 5545: VTIMEZONE (fuso configurável, padrão America/Sao_Paulo),
+                     UID determinístico, escaping, dobra a 75 octetos, CRLF
 [8] Download         arquivo ctm-AAAA-MM-DD.ics
 ```
 
-- Servidor em `http.server` (stdlib) + thread dedicada ao Playwright (uma instância,
-  sem headless no login). UI em HTML/CSS/JS vanilla, sem CDN.
-- Sem API interna do Exchange, sem login automatizado, sem enviar dados para fora da
-  máquina. O link é segredo: não vai para o git nem para log.
-- Entregável do MVP: funciona com fixtures offline (modo de teste) e com o link real
-  quando o Marlon logar. O DOM real do tenant dele é a única coisa que não dá para
-  provar sem a conta — por isso a T-P09-002.
+- Servidor stdlib `ThreadingHTTPServer`; UI vanilla, sem CDN. Token local de 32 hex
+  protege o ingest e o download; `/api/ics` não tem CORS aberto.
+- Sem Playwright, sem API interna do Exchange, sem login automatizado, sem enviar dados
+  para fora da máquina. O link é segredo: não vai para o git nem para log.
+- Gabarito do parser: `calendar46.txt` (amostra real, 85.591 B, 22 eventos). O que falta
+  provar é a captura ao vivo no navegador e a importação do `.ics` — T-P09-002.
 
 ## Tarefas
 
 | ID | O que é | Estado |
 |---|---|---|
-| T-P09-001 | MVP: servidor local, captura via Playwright/Edge, parser com fixtures, ICS, testes, docs e commit | ⚪ escrita, brief pronto, aguardando "pode" |
-| T-P09-002 | Calibração do parser contra o HTML real da conta (depende de amostra ou do teste do Marlon) | ⚪ depende da 001 |
+| T-P09-001 | MVP: servidor local, captura por script no console do navegador do Marlon, parser com a amostra real + fixtures, ICS, testes, docs e commit | 🟡 despachada 29/11 16:35 |
+| T-P09-002 | Validação no navegador real (captura ao vivo) e importação do `.ics` na agenda do Marlon | ⚪ depende da 001 |
 
 ## Perguntas abertas
 
-- **Q-047** — amostra do HTML real (Ctrl+S da página do calendário) para o OpenCode
-  calibrar sem a senha. Default se não houver: entrega com fixtures e calibração depois.
-- Navegador: Edge por padrão; Chrome só se ele pedir.
-- Fuso: `America/Sao_Paulo` por padrão; se o calendário do CTM estiver em outro fuso,
-  ajustar na T-P09-002 com a hora que o OWA mostra.
+- **Q-047** — **respondida em 29/11 16:30:** o Marlon salvou a amostra real em
+  `C:\MarlonScripts\80 - CTM\calendar46.txt` (85.591 B, 22 eventos). O parser é calibrado
+  contra ela; não há mais dependência de fixture sintética para o caminho principal.
+- Navegador: **decidido em 29/11** — o navegador padrão do Marlon, já aberto, com script
+  no console; sem Playwright e sem perfil novo.
+- Fuso: `America/Sao_Paulo` por padrão, configurável na UI (decisão do Marlon).
 
 ## Riscos conhecidos
 
-1. **DOM do OWA muda por tenant, idioma e versão.** Mitigação: `aria-label` +
-   fallback geométrico + amostra real + HTML de cada captura salvo para diagnóstico.
-2. **SSO/MFA.** Perfil persistente resolve o login manual; se o Edge controlado não
-   herdar o SSO do Windows, o login será digitado uma vez no perfil do app.
-3. **Link "colaborativo" pode não ser OWA puro** (pode ser página de publicação de
-   calendário). A amostra resolve antes de o parser ser fechado.
+1. **DOM do OWA muda por tenant, idioma e versão.** Mitigação: `aria-label` + fallback
+   geométrico (`inset`) + amostra real + HTML de cada captura salvo para diagnóstico.
+   A amostra é de 29/11/2026; uma mudança do OWA pode exigir recalibrar.
+2. **CSP pode bloquear bookmarklet no Outlook.** O caminho garantido é colar o script no
+   console (F12); o bookmarklet é oferta secundária. O app documenta os dois.
+3. **Token local:** o ingest aceita CORS aberto (o Outlook é outra origem), por isso
+   exige token. Sem ele, 403. `/api/ics` não expõe CORS aberto.
 4. **Eventos que atravessam a semana ou se sobrepõem.** Recortar na semana visível e
-   manter ambos; nunca inventar horário.
+   manter ambos; nunca inventar horário. A amostra não tem nenhum dos dois casos.
 5. **Privacidade:** capturas contêm a agenda. Ficam em `dados/` (gitignored) e o app
-   não sai do loopback.
+   não sai do loopback. `calendar46.txt` não vai para o git.
 
 ## Decisões registradas
 
-- **29/11:** porta 8790; Edge + Playwright; perfil em `dados/navegador/`; sem API
-  interna do Exchange; `.ics` com TZID `America/Sao_Paulo`; uma semana por captura.
+- **29/11 16:20:** porta 8790; `.ics` com TZID `America/Sao_Paulo`; uma semana por
+  captura; sem API interna do Exchange.
+- **29/11 16:30:** amostra real `calendar46.txt` recebida; 22 eventos; parser calibrado
+  contra ela.
+- **29/11 16:35:** decisão do Marlon — navegador padrão já aberto; **sem Playwright**.
+  Captura por script de console (`POST /api/ingest` com token). Fuso configurável na UI.
 - **29/11:** o projeto é P-09, mas a pasta continua `80 - CTM` (decisão do Marlon sobre
   o caminho). Numeração de tarefa `T-P09-NNN`.
 
 ## Onde está o resto
 
-- Brief: `briefs/2026-11-29-p09-t001-app-calendario-ics.md`.
+- Brief: `briefs/2026-11-29-p09-t001b-app-calendario-ics.md` (versão que vale; o
+  `t001` original está supersedido e fica como histórico).
 - Fila: `DOCS/04-TAREFAS.md`, bloco do P-09.
 - Painel: `DOCS/02-PROJETOS.md`, bloco P-09.

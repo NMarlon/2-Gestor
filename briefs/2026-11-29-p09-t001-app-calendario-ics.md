@@ -1,8 +1,12 @@
 # T-P09-001 · App local: calendário do Outlook Web → .ICS
 
-**Status do brief: APROVAÇÃO PENDENTE.** Este arquivo foi escrito e commitado, mas **não
-despachado**. Se você receber este brief sem a linha `APROVADO` no topo, pare e responda
-"aguardando aprovação" — não execute nada.
+**SUPERSEDIDO em 2026-11-29 16:35.** A amostra real (`calendar46.txt`) e a decisão do
+Marlon de usar o navegador padrão mudaram a arquitetura. **A versão que vale é
+`briefs/2026-11-29-p09-t001b-app-calendario-ics.md`.** Este arquivo fica como histórico.
+
+**Status do brief: APROVADO — despachado em 2026-11-29 16:20.** Arquitetura com os
+defaults declarados (Edge do sistema, `America/Sao_Paulo`, fixtures offline). Qualquer
+ajuste é reversível e será registrado no caderno do P-09.
 
 Projeto: **P-09 · Calendário CTM → ICS**
 Repo (a criar): `C:\MarlonScripts\80 - CTM`

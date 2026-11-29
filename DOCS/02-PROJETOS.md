@@ -290,11 +290,11 @@ hora visível se a mais nova falhar. Percentual é **do plano**, não consumo de
 | Repo | git local — a criar pelo executor, **sem remote** |
 | Objetivo do Marlon | Extrair a semana visível de um calendário colaborativo do Outlook Web (download bloqueado) e gerar um `.ics` para importar na agenda |
 | Fonte | link colaborativo do Outlook Web, com login do Marlon no navegador |
-| Estado | ⚪ 29/11 — projeto aberto, plano e brief registrados, **aguardando aprovação**; nenhum código ainda |
-| Stack proposta | Python 3.11 + Playwright (Edge do sistema, perfil local) + `icalendar`; UI vanilla em `127.0.0.1:8790` |
+| Estado | 🟡 29/11 — amostra real recebida (`calendar46.txt`, 22 eventos); T-P09-001 despachada, nenhum código medido ainda |
+| Stack proposta | Python 3.11 stdlib (`ThreadingHTTPServer` + `HTMLParser`) + `icalendar`; UI vanilla em `127.0.0.1:8790`; captura por script no console do navegador padrão (sem Playwright) |
 | Papel do gestor | esta sessão, nomeada por Marlon em 29/11; sem perfil dedicado |
 | Docs do projeto | `AGENTS.md`, `DOCS/00-INDICE.md` … `06-PERGUNTAS.md` (a criar pelo executor) |
-| Brief | `briefs/2026-11-29-p09-t001-app-calendario-ics.md` |
+| Brief | `briefs/2026-11-29-p09-t001b-app-calendario-ics.md` (v2; o `t001` está supersedido) |
 | Risco principal | DOM do OWA varia por tenant/idioma; calibração real na T-P09-002 |
 
 **Regra local:** o link colaborativo é segredo (dá acesso ao calendário). Não vai para
