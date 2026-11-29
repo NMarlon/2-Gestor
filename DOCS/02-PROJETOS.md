@@ -279,3 +279,24 @@ hora visível se a mais nova falhar. Percentual é **do plano**, não consumo de
 | Papel do gestor | Ainda não tem perfil próprio; o Gerente briefa o OpenCode direto até o projeto ter rotina |
 | Docs do projeto | `DOCS/00-INDICE.md`, `01-ESCOPO.md`, `02-ARQUITETURA.md`, `03-TAREFAS.md` |
 | Brief | `briefs/2026-11-25-p06-t001-motor-diff-planejamento.md` |
+
+---
+
+## P-09 · Calendário CTM → ICS
+
+| Campo | Valor |
+|---|---|
+| Caminho | `C:\MarlonScripts\80 - CTM` (existia vazia; o próprio diretório é o repo) |
+| Repo | git local — a criar pelo executor, **sem remote** |
+| Objetivo do Marlon | Extrair a semana visível de um calendário colaborativo do Outlook Web (download bloqueado) e gerar um `.ics` para importar na agenda |
+| Fonte | link colaborativo do Outlook Web, com login do Marlon no navegador |
+| Estado | ⚪ 29/11 — projeto aberto, plano e brief registrados, **aguardando aprovação**; nenhum código ainda |
+| Stack proposta | Python 3.11 + Playwright (Edge do sistema, perfil local) + `icalendar`; UI vanilla em `127.0.0.1:8790` |
+| Papel do gestor | esta sessão, nomeada por Marlon em 29/11; sem perfil dedicado |
+| Docs do projeto | `AGENTS.md`, `DOCS/00-INDICE.md` … `06-PERGUNTAS.md` (a criar pelo executor) |
+| Brief | `briefs/2026-11-29-p09-t001-app-calendario-ics.md` |
+| Risco principal | DOM do OWA varia por tenant/idioma; calibração real na T-P09-002 |
+
+**Regra local:** o link colaborativo é segredo (dá acesso ao calendário). Não vai para
+git, log ou relatório; fica em `dados/config.json`, gitignored. O app escuta só
+`127.0.0.1`.

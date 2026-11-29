@@ -904,3 +904,23 @@ com o trade-off aceito por escrito; (c) decidir depois da pesquisa.
 **Resposta do Marlon (29/11 15:55):** **app próprio no Entra** (recomendado).
 
 **Default:** (a). Terceiro só com ok explícito, porque o dado é a lista de tarefas dele.
+
+---
+
+## Q-047 · P-09 · Calendário CTM → ICS — amostra do HTML real ⚪ aberta 29/11
+
+**Contexto:** o app lê o DOM do Outlook Web e converte para `.ics`. O OpenCode não tem a
+conta do CTM; sem uma amostra, ele calibra o parser só com fixtures sintéticas e a
+validação real fica para uma segunda tarefa.
+
+**Pergunta:** você consegue, uma vez, abrir o link colaborativo logado e salvar a página
+(`Ctrl+S` → "Página da Web completa") em `C:\MarlonScripts\80 - CTM\dados\amostras\`, para
+o OpenCode calibrar contra o DOM real? A semana pode ser qualquer uma (de preferência a
+corrente).
+
+**Opções:** (a) sim, entrego a amostra; (b) não agora — entrega com fixtures e calibro
+depois; (c) prefiro testar o app e gerar a amostra pela própria captura.
+
+**Default:** (b). O MVP não para por isso; a T-P09-002 fica aberta para a calibração.
+
+**Resposta do Marlon:** pendente.

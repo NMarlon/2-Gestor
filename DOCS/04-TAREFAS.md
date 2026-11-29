@@ -1537,3 +1537,19 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
   (commit `3d7031d`, EXECUTOR-P08); nenhum código criado. Divergência do brief
   (`enabled` × `mcp.servers` + `disabled`) documentada pelo executor; correção de porta
   (8765 → 8791) anotada no caderno. Próxima fase depende do Client ID do Entra (Marlon).
+
+---
+
+## T-P09-001 · P-09: app local calendário Outlook → .ICS ⚪
+
+- **Aberta:** 2026-11-29 16:20.
+- **Brief:** `briefs/2026-11-29-p09-t001-app-calendario-ics.md` — escrito e **não despachado**.
+- **Escopo:** MVP em `C:\MarlonScripts\80 - CTM`: servidor local em `127.0.0.1:8790`, link
+  colaborativo salvo (mascarado), Edge controlado por Playwright com perfil persistente,
+  captura do grid semanal, parser (`aria-label` + fallback geométrico), tabela de revisão,
+  `.ics` RFC 5545 com `America/Sao_Paulo`, docs do projeto, testes com fixtures e commit.
+- **Aceite:** `unittest` verde; `home=200` em modo fixture; ICS com ≥4 `VEVENT` e
+  `VTIMEZONE`; bind só em `127.0.0.1`; commit `OPENCODE-P09`; árvore limpa.
+- **Estado:** ⚪ brief escrito em 29/11 16:20. Aguarda o "pode" do Marlon e, se houver, a
+  amostra de HTML real (`Q-047`). Nenhum código criado.
+- **Fora de escopo:** API interna do Exchange, login programático, deploy, push.
