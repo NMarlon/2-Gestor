@@ -287,7 +287,7 @@ hora visível se a mais nova falhar. Percentual é **do plano**, não consumo de
 | Campo | Valor |
 |---|---|
 | Caminho | `C:\MarlonScripts\80 - CTM` (existia vazia; o próprio diretório é o repo) |
-| Repo | git local — a criar pelo executor, **sem remote** |
+| Repo | **https://github.com/NMarlon/ctm-calendario-ics** (privado, criado 29/11; `master` em `aeca068`) |
 | Objetivo do Marlon | Extrair a semana visível de um calendário colaborativo do Outlook Web (download bloqueado) e gerar um `.ics` para importar na agenda |
 | Fonte | link colaborativo do Outlook Web, com login do Marlon no navegador |
 | Estado | 🟢 29/11 — **entregue e aceito** (57/57 testes; servidor 200; 30 eventos; `.ics` com 30 `VEVENT` e `VTIMEZONE`; commit `aeca068`); falta só o teste ao vivo/importação do Marlon (T-P09-002) |

@@ -1600,4 +1600,7 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 - **Correção da contagem:** são **30 eventos, 30/30 com `aria-label`** (parser medido;
   0 por geometria). A contagem de 22 foi grep incompleto meu; não foi divergência do
   executor.
-- **Fora de escopo:** API interna do Exchange, login programático, deploy, push.
+- **Publicação:** repositório **privado** `https://github.com/NMarlon/ctm-calendario-ics`
+  (criado 29/11, branch `master` em `aeca068`); `calendar46.txt`, `dados/` e `.venv`
+  ficaram fora do git por privacidade.
+- **Fora de escopo:** API interna do Exchange, login programático, deploy.

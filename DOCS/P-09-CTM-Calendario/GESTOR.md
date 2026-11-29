@@ -10,7 +10,8 @@
   porque a regra do workspace é um projeto, um gestor e um escritor.
 - **Escritor:** OpenCode, via `scripts/oc-brief.ps1`, um brief por vez.
 - **Projeto:** P-09, pasta `C:\MarlonScripts\80 - CTM` (existia vazia, criada 29/11 16:06;
-  medida com `ls -la`). Repo git próprio a ser iniciado pelo executor.
+  medida com `ls -la`). Repo git iniciado pelo executor (`aeca068`) e publicado em
+  **https://github.com/NMarlon/ctm-calendario-ics** (privado, 29/11).
 
 ## Pedido do Marlon (29/11/2026, verbatim resumido)
 
