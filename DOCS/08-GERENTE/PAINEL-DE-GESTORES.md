@@ -165,6 +165,6 @@ Migrado da memória do Gerente em 26/11 (regra do Marlon: nada de projeto espec�
 | P-05 | painel local em uso; cota oficial ao vivo |
 | P-06 | funcional ponta a ponta (leitura sem baixar, grade, bordas, diff, painel, agendador) |
 | PDF TTS | auditado e liberado para alunos; avisos: precisa internet, ~27 s até a primeira tela, só PDF com texto |
-| Mapa de Percepção (Pathway) | 5 mapas finais prontos (T-PTH-006, `12840e9`/`cadb905`), 2400×1600, determinísticos, 20/20 setas; parecer visual final "pronto para entregar" (8,0–9,0); aguardando o Marlon e as notas do par preço × desempenho |
+| Mapa de Percepção (Pathway) | conjunto 2026-11-28 arquivado em `conjuntos/` (commit `60eef42`); S03 devolvida — o mapa precisa da marca Tech Finder + 2 concorrentes reais e da parte C (3 razões + SWOT). Aguardando os dados do novo conjunto (T-PTH-008) |
 | P-08 Agendador por IA (To Do) | F1 aceita (proposta `3d7031d`, 614 linhas); arquitetura (A) recomendada; aguardando o Marlon criar o app no Entra e devolver o Client ID |
 | P-09 Calendário CTM → ICS | entregue e aceito em 29/11; falta o teste de captura ao vivo e a importação do `.ics` (Marlon) |
