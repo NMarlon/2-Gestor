@@ -1525,7 +1525,7 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 
 ---
 
-## T-P08-001 · P-08: pesquisa e proposta do MCP Microsoft To Do 🟡
+## T-P08-001 · P-08: pesquisa e proposta do MCP Microsoft To Do ✅
 
 - **Aberta:** 2026-11-29 16:00.
 - **Brief:** `briefs/2026-11-29-p08-t001-pesquisa-mcp-todo.md`.
@@ -1533,4 +1533,7 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
   **Sem código, sem instalação, sem alterar config do OpenCode.**
 - **Aceite:** 9 seções, ≥6 fontes com URL, passo a passo do Entra, formato de config do
   OpenCode com a versão verificada, nenhum arquivo de código.
-- **Estado:** despachada ao OpenCode em 29/11; aguardando retorno.
+- **Estado:** entregue em 29/11 16:00 e **aceita**. Proposta com 614 linhas e 30 fontes
+  (commit `3d7031d`, EXECUTOR-P08); nenhum código criado. Divergência do brief
+  (`enabled` × `mcp.servers` + `disabled`) documentada pelo executor; correção de porta
+  (8765 → 8791) anotada no caderno. Próxima fase depende do Client ID do Entra (Marlon).
