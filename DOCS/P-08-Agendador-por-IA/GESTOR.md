@@ -76,6 +76,17 @@ local e UI simples. v1 somente leitura. Google Agenda é projeto separado, em pa
 - Escopo: 3 tools de leitura, `mcp_server.py`, `opencode.json`, testes com Graph fake e
   `opencode mcp list`. Login real continua pendente do Client ID.
 
+### 2026-11-29 — Entra: tentativa no tenant errado (16:50)
+
+- Marlon abriu o Entra logado na conta **corporativa do Instituto Presbiteriano Mackenzie**
+  (tenant `51da9440-…`, domínio `mackenzie365.onmicrosoft.com`) e colou o **tenant ID** e o
+  **user object ID** (`42599058-…`). **Nenhum dos dois é o Application (client) ID.**
+- Nada foi criado. O caminho correto é a conta **pessoal**, no **Default Directory** dela; o
+  app registration do P-08 não pertence ao tenant da instituição (admin e políticas deles).
+- Se o To Do que ele quer conectar for o da conta Mackenzie (corporativa), o escopo muda:
+  exige app no tenant da instituição e consentimento do admin. **Confirmar antes.**
+- Instrução corrigida em `08-GERENTE/PARA-O-MARLON.md`, item 8.
+
 ## Persistência da conexão (pedido do Marlon, 29/11 16:05)
 
 "Manter o MCP/conexão ativo o máximo possível; não precisa logar sempre no To Do."
