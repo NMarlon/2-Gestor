@@ -75,6 +75,19 @@ local e UI simples. v1 somente leitura. Google Agenda é projeto separado, em pa
   `Git\bin` no PATH, `SHELL` do Git e `--standalone`.
 - Escopo: 3 tools de leitura, `mcp_server.py`, `opencode.json`, testes com Graph fake e
   `opencode mcp list`. Login real continua pendente do Client ID.
+- **F4 parcial (16:55):** run parou em `exit 1`. **23/25 testes**; falha única:
+  `mcp_server.py` usa `core.LOGIN_MESSAGE`, que não existe em `todo_core.py`;
+  `requirements.txt` ficou sem `mcp==2.3.0`. Código preservado no commit WIP `1ef018e`
+  (EXECUTOR-P08). Fix pronto em `briefs/2026-11-29-p08-t003b-mcp-fix.md`.
+- **Bloqueio de cota (16:58):** `~/.local/share/opencode/log/opencode.log` mostra
+  `AI.Error.QuotaExceeded: Free usage limit reached`; o CLI/serviço está no **modelo grátis**,
+  não no plano Go. `~/.config/opencode` está **vazio desde 16:24** (antes tinha
+  `opencode.jsonc` com `model` e `mcp.servers`). Sem restaurar o Go no app, nenhum run novo
+  executa — o fix não pode ser despachado agora.
+- **Colisão de arquivo (16:58):** o commit `fbb9f18` do GESTOR-P09 levou junto a minha
+  atualização de status da T-P08-003 no `04-TAREFAS.md`. O conteúdo confere no HEAD, mas a
+  assinatura é dele; não reescrevo histórico, registro aqui. Próxima vez: hunk isolado antes
+  de qualquer commit em arquivo compartilhado.
 
 ### 2026-11-29 — Entra: tentativa no tenant errado (16:50)
 
