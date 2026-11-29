@@ -4,7 +4,7 @@
 > dele como dono do projeto. Tudo o que dá para resolver sem ele, o Gerente resolve e não
 > entra aqui.
 >
-> Atualizado em **2026-11-29, 16:00**. Ordem: o que trava mais primeiro.
+> Atualizado em **2026-11-29, 16:58**. Ordem: o que trava mais primeiro.
 
 ## Aberto
 
@@ -18,6 +18,7 @@
 | 6 | **Domínio e hospedagem:** quem renova, onde está o backup do site | credencial sua | informar | auditoria de lançamento precisa saber o que existe |
 | 7 | **Committar `Definições Oficiais Manuais/Dos GERENTES.md`** — ou me autorizar a commitar com a sua assinatura | é edição sua, itens 17-25 | 30 s | fica fora do histórico e some num reset |
 | 8 | **P-08 Agendador por IA:** criar o app no Entra **na conta pessoal (Default Directory), não no tenant Mackenzie** (passo a passo §2.4 da proposta) e devolver o **Application (client) ID** | o app registration é da sua conta Microsoft pessoal; o tenant da instituição tem admin e políticas próprias | ~10 min, uma vez | sem o Client ID, a fase de login do MCP não começa |
+| 9 | **OpenCode Go:** abrir o app e garantir o modelo do plano Go (o CLI/serviço está no modelo grátis e a cota free estourou; `~/.config/opencode` está vazio desde 16:24) | é a sua conta/plano; sem isso nenhum run do OpenCode executa | 2 min | trava a correção final da F4 e qualquer execução nova |
 
 ## Resolvido por você (registro)
 
