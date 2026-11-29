@@ -100,6 +100,20 @@ local e UI simples. v1 somente leitura. Google Agenda é projeto separado, em pa
   exige app no tenant da instituição e consentimento do admin. **Confirmar antes.**
 - Instrução corrigida em `08-GERENTE/PARA-O-MARLON.md`, item 8.
 
+### 2026-11-29 — Escrita no To Do aprovada (18:20)
+
+- Decisões do Marlon: **sem janela de tempo**; escopo **`Tasks.ReadWrite`**; default **acesso
+  total** (leitura + escrita + delete); **checkbox no app** para limitar a IA no futuro;
+  delete com confirmação.
+- Desenho: `ai_access` = `full` (default) / `read_write` (sem delete) / `read`; caixas
+  “IA pode criar/editar/concluir” e “IA pode apagar”; delete marcado `destructiveHint` e
+  registrado em `audit.jsonl`; tools de escrita só quando o modo permite.
+- App registration: adicionar `Tasks.ReadWrite` delegado (ação do Marlon, item 10).
+- Client ID correto: `780ad287-54c0-483b-884b-6855eee704a8` (app no Diretório Padrão).
+- **Bloqueio:** OpenCode CLI no modelo grátis (`Free usage limit reached`, último probe 18:09);
+  sem o Go, nada é despachado. Pacote na fila: fix F4 + tutorial no app + Client ID + escopo
+  `Tasks.ReadWrite` + tools de escrita/delete + checkboxes.
+
 ## Persistência da conexão (pedido do Marlon, 29/11 16:05)
 
 "Manter o MCP/conexão ativo o máximo possível; não precisa logar sempre no To Do."
