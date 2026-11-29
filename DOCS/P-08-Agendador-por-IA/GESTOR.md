@@ -41,11 +41,28 @@ local e UI simples. v1 somente leitura. Google Agenda é projeto separado, em pa
   + `todo_core.py`), token DPAPI em `%LOCALAPPDATA%\AgendadorToDo`, lock de arquivo,
   `Tasks.Read` delegado, `consumers` como authority.
 
+## Persistência da conexão (pedido do Marlon, 29/11 16:05)
+
+"Manter o MCP/conexão ativo o máximo possível; não precisa logar sempre no To Do."
+
+- **Fato medido** na doc da Microsoft (`https://learn.microsoft.com/en-us/entra/identity-platform/refresh-tokens`):
+  o refresh token padrão dura **90 dias** para app nativo (nosso caso; SPA seria 24 h) e
+  **se substitui por um novo a cada uso**. Renovando pelo menos 1× a cada 90 dias, a sessão se
+  mantém — sujeita a revogação pelo serviço.
+- **Desenho:** refresh proativo no `todo_core` (5 min antes de expirar), gravação imediata do
+  novo token e remoção do antigo; tarefa semanal `AgendadorToDo-KeepAlive` (interativa, usuário
+  logado, `StartWhenAvailable`) força uma renovação. Se ficar >90 dias sem máquina/renovação,
+  cai no login de novo — limite honesto.
+- O MCP é stdio: não fica residente; o OpenCode o lança a cada uso e não pede login. O que
+  precisa sobreviver é o token.
+
 ## Aberto
 
-- **F2 (Marlon):** aprovar a arquitetura (A) e criar o app no Entra (~10 min, §2.4), devolvendo
-  o **Application (client) ID**. Sem ele, F3 não começa.
-- F3 (login + UI), F4 (MCP + wiring), F5 (medição) — só depois do Client ID.
+- **F2 (Marlon):** criar o app no Entra (~10 min, §2.4) e devolver o **Application (client) ID**.
+  O app terá uma tela para colar o Client ID; não precisa editar arquivo à mão.
+- **F3 (executando):** login + UI + token store + keep-alive, com o Client ID configurável.
+  A prova de login real fica pendente do Client ID.
+- F4 (MCP + wiring) e F5 (medição) — depois da F3.
 
 ## Escalonamento
 

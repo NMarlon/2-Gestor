@@ -1540,6 +1540,19 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 
 ---
 
+## T-P08-002 · P-08: login + UI + persistência do token (F3) 🟡
+
+- **Aberta:** 2026-11-29 16:10.
+- **Brief:** `briefs/2026-11-29-p08-t002-login-ui-keepalive.md`.
+- **Escopo:** app local em `127.0.0.1:8791`, OAuth PKCE, token DPAPI com lock, UI com setup do
+  Client ID, `keepalive.py` e instalador da tarefa semanal. **MCP fica para a F4.**
+- **Aceite:** app 200; setup do Client ID; round-trip DPAPI; refresh proativo com substituição
+  do token; keep-alive semanal provado em tarefa de teste; nenhum token no repo; login real
+  explicitamente não testado até o Marlon entregar o Client ID.
+- **Estado:** despachada ao OpenCode em 29/11.
+
+---
+
 ## T-P09-001 · P-09: app local calendário Outlook → .ICS ⚪
 
 - **Aberta:** 2026-11-29 16:20.
