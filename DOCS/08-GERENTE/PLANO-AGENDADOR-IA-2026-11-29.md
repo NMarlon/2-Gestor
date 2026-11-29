@@ -3,6 +3,9 @@
 **Status:** AGUARDANDO APROVAÇÃO DO MARLON. Nada criado no `1-Mini-Projetos`, nenhum
 brief despachado, nenhum perfil de gestor aberto.
 **Data:** 2026-11-29 15:50 (America/Sao_Paulo).
+**Papel desta sessão (definição do Marlon, 29/11 15:52):** **esta sessão atua como GESTOR
+do P-08.** Não se cria perfil `agendador-p08`; aqui o gestor briefa o OpenCode, mede e
+reporta, e o Gerente do conjunto continua sendo o mesmo perfil.
 **Pedido:** pasta nova em `1-Mini-Projetos` para um plugin MCP que ligue o OpenCode à
 conta Microsoft To Do do Marlon, com login feito por ele e um visual local simples.
 O OpenCode pesquisa e apresenta as ideias antes de construir. O Google Agenda fica
@@ -63,7 +66,7 @@ Escrita (criar/concluir tarefa) fica para uma fase posterior, se ele pedir.
 | Fase | O quê | Quem | Custo |
 |---|---|---|---|
 | F0 | Este plano + perguntas | Gerente | feito |
-| F1 | Pesquisa e proposta: API Graph To Do, OAuth PKCE, SDK MCP, config do OpenCode, 2–3 arquiteturas comparadas, passos manuais exatos | gestor P-08 briefing o OpenCode (1 run) | 1 sessão de gestor + 1 run |
+| F1 | Pesquisa e proposta: API Graph To Do, OAuth PKCE, SDK MCP, config do OpenCode, 2–3 arquiteturas comparadas, passos manuais exatos | esta sessão (gestor P-08) briefing o OpenCode (1 run) | 1 run |
 | F2 | Marlon lê a proposta e decide | Marlon | — |
 | F3 | App de login + token + UI, termina em "logou e listou" | OpenCode (2–3 runs) | 2–3 runs |
 | F4 | Servidor MCP + wiring no OpenCode + probe, termina em leitura real | OpenCode (1–2 runs) | 1–2 runs |
@@ -94,7 +97,7 @@ Os itens 1 e 3 dependem do login dele. Enquanto ele não logar, o aceite para em
 ## 7. Defaults (valem se ele não disser o contrário)
 
 - Nome da pasta: `C:\MarlonScripts\1-Mini-Projetos\Agendador por IA - Microsoft To Do`.
-- Código do projeto: **P-08**; perfil do gestor: `agendador-p08`.
+- Código do projeto: **P-08**; gestor: **esta sessão** (definição do Marlon em 29/11).
 - Este projeto = só Microsoft To Do; Google em pasta irmã, outro gestor.
 - Conta pessoal no desenho; app próprio; v1 somente leitura.
 
@@ -110,6 +113,6 @@ Os itens 1 e 3 dependem do login dele. Enquanto ele não logar, o aceite para em
 
 ## 9. Próximo passo
 
-Aguardar o "pode" do Marlon. Ao aprovar: criar o perfil `agendador-p08`, registrar a
-ordem em `08-GERENTE/PARA-GESTORES.md` (M-030), o gestor abre o caderno
-`DOCS/P-08-Agendador-por-IA/GESTOR.md` e emite o brief de pesquisa ao OpenCode.
+Aguardar o "pode" do Marlon. Ao aprovar: abrir o caderno `DOCS/P-08-Agendador-por-IA/GESTOR.md`
+nesta sessão (papel de gestor), emitir o brief de pesquisa e despachar pelo
+`scripts/oc-brief.ps1`. Nenhum perfil Hermes novo.
