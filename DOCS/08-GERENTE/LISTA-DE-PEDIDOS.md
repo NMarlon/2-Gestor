@@ -3,7 +3,7 @@
 > Arquivo de continuidade do GERENTE. Se eu sumir, quem chegar lê **este** arquivo,
 > depois `PAINEL-DE-GESTORES.md`, depois `DOCS/04-TAREFAS.md`. Cada linha tem estado,
 > evidência e próximo passo — não é ata de conversa, é fila de trabalho.
-> Atualizado: **24/11/2026, 10:20** (America/Sao_Paulo).
+> Atualizado: **29/11/2026, 15:50** (America/Sao_Paulo).
 
 ## Decisões dele em 24/11 (turno das 21 respostas)
 
@@ -65,6 +65,7 @@
 | 26 | **Projeto do planejamento missionário (P-06)** | 🟢 criado 25/11 | pasta `81 - Alerta Planejamento Missionario CTM`, docs `00-INDICE/01-ESCOPO/02-ARQUITETURA/03-TAREFAS`, git local, brief `2026-11-25-p06-t001` | **bloqueio externo:** dono do PDF desativou download (`Q-040`); motor em construção com PDFs de teste |
 | 27 | **Página 404 personalizada** | 🟢 autorizada por ele 25/11 | `M-016-A`; hoje a URL errada cai no 404 genérico (148 KB, medido) | gestor do P-03 executa, com deploy medido antes/depois |
 | 28 | **Texto do WhatsApp por página (Q-038)** | ✅ decidido: um adaptado para cada | `M-016-B`, 4 textos literais na tabela | gestor do P-03 aplica e confere no HTML servido |
+| 29 | **Projeto "Agendador por IA" (P-08): MCP do Microsoft To Do** | 🟡 **plano registrado 29/11, aguardando "pode"** | `08-GERENTE/PLANO-AGENDADOR-IA-2026-11-29.md`; Q-045/Q-046 | aprovar F1 (pesquisa do OpenCode); depois perfil `agendador-p08` e brief |
 
 ## Regras que ele deu e valem sempre
 
