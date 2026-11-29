@@ -124,6 +124,13 @@ local e UI simples. v1 somente leitura. Google Agenda é projeto separado, em pa
 - **T-P08-003c** despachada às 18:24 (`fix F4 + tutorial no app + Client ID + escopo
   ReadWrite`), `--standalone`; log `oc-20261129-182445.log`. As tools de escrita/delete ficam
   para a T-P08-004.
+- **F4 aceita (18:32):** **25/25 testes**; `/health` 200 com `client_id_configured:true`;
+  `/` e `/como-conectar` 200 com tutorial e `Tasks.ReadWrite`; `opencode mcp list` →
+  `✓ todo connected`; commit `03a7ecb`. O run corrigiu o brief (23/25 era o WIP; o import do
+  `mcp_server` escondia 17 testes) e restaurou funções F4 de `be7d8d9`.
+- **T-P08-004 despachada (18:36):** tools de escrita/delete, checkboxes `allow_write`/
+  `allow_delete` e audit; brief `briefs/2026-11-29-p08-t004-write.md`; Graph fake; sem login
+  real. Depois dela, o Marlon faz o login e a conexão fica viva.
 
 ## Persistência da conexão (pedido do Marlon, 29/11 16:05)
 

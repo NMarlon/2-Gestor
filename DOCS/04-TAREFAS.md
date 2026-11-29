@@ -1557,21 +1557,36 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 
 ---
 
-## T-P08-003 · P-08: servidor MCP + wiring no OpenCode (F4) 🟡
+## T-P08-003 · P-08: servidor MCP + wiring no OpenCode (F4) ✅
 
 - **Aberta:** 2026-11-29 16:45.
-- **Brief:** `briefs/2026-11-29-p08-t003-mcp-wiring.md`.
+- **Brief:** `briefs/2026-11-29-p08-t003-mcp-wiring.md`; correção/tutorial em
+  `briefs/2026-11-29-p08-t003c-fix-tutorial.md`.
 - **Escopo:** 3 tools de leitura (`todo_list_lists`, `todo_list_tasks`, `todo_get_task`),
   `mcp_server.py` stdio, `opencode.json` com `mcp.servers.todo`, testes com Graph fake e
   `opencode mcp list`. Sem escrita no To Do; sem login real.
 - **Aceite:** todos os testes OK; `opencode mcp list` mostra `todo`; probe lista 3 tools; sem
   token = erro acionável; nenhum segredo no repo; commit.
-- **Estado:** 🟡 **parcial em 29/11 16:55.** Medição: **23/25 testes OK**; falta
-  `core.LOGIN_MESSAGE` (1 símbolo) e `mcp==2.3.0` no `requirements.txt`. Código WIP
-  `1ef018e` (EXECUTOR-P08). Fix pronto em
-  `briefs/2026-11-29-p08-t003b-mcp-fix.md`, **bloqueado**: OpenCode está no modelo grátis e
-  a cota free estourou; `~/.config/opencode` está vazio desde 16:24. Aguardando o Marlon
-  reativar o plano Go no app.
+- **Estado:** ✅ **F4 aceita em 29/11 18:32.** Medição independente: **25/25 testes**;
+  `/health` **200** com `client_id_configured: true`; `/` e `/como-conectar` **200** com o
+  tutorial e `Tasks.ReadWrite`; `opencode mcp list` → `✓ todo connected`; probe 3 tools; sem
+  token = erro acionável. Commit `03a7ecb` (EXECUTOR-P08). O run corrigiu a medição do brief
+  (23/25 era o WIP; o import do `mcp_server` escondia 17 testes) e restaurou funções F4 de
+  `be7d8d9`. Login real ainda pendente da permissão `Tasks.ReadWrite` e da ação do Marlon.
+
+---
+
+## T-P08-004 · P-08: escrita no To Do — tools, checkboxes e audit 🟡
+
+- **Aberta:** 2026-11-29 18:35.
+- **Brief:** `briefs/2026-11-29-p08-t004-write.md`.
+- **Escopo:** `Tasks.ReadWrite` (já no app), 4 tools de escrita (`todo_create_task`,
+  `todo_update_task`, `todo_complete_task`, `todo_delete_task`), checkboxes de limite no app
+  (`allow_write`, `allow_delete`; default true), `audit.jsonl` e testes com Graph fake.
+  **Sem login real.**
+- **Aceite:** todos os testes; escrita bloqueada no modo leitura; delete bloqueado sem
+  `allow_delete`; audit; `opencode mcp list`; nenhum segredo; commit.
+- **Estado:** despachada ao OpenCode em 29/11.
 
 ---
 
