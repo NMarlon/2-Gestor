@@ -1557,6 +1557,19 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 
 ---
 
+## T-P08-003 · P-08: servidor MCP + wiring no OpenCode (F4) 🟡
+
+- **Aberta:** 2026-11-29 16:45.
+- **Brief:** `briefs/2026-11-29-p08-t003-mcp-wiring.md`.
+- **Escopo:** 3 tools de leitura (`todo_list_lists`, `todo_list_tasks`, `todo_get_task`),
+  `mcp_server.py` stdio, `opencode.json` com `mcp.servers.todo`, testes com Graph fake e
+  `opencode mcp list`. Sem escrita no To Do; sem login real.
+- **Aceite:** todos os testes OK; `opencode mcp list` mostra `todo`; probe lista 3 tools; sem
+  token = erro acionável; nenhum segredo no repo; commit.
+- **Estado:** despachada ao OpenCode em 29/11.
+
+---
+
 ## T-P09-001 · P-09: app local calendário Outlook → .ICS ⚪
 
 - **Aberta:** 2026-11-29 16:20.

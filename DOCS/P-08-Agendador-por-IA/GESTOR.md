@@ -66,6 +66,15 @@ local e UI simples. v1 somente leitura. Google Agenda é projeto separado, em pa
   `C:\Program Files\WindowsApps\...` (access denied). O wrapper só coloca `Git\cmd` na frente.
   A F4 será despachada com `Git\bin` + `SHELL` no PATH da chamada; se não bastar, vira brief
   para corrigir `scripts/oc-brief.ps1`.
+- **Probe de shell com o PATH corrigido (16:38):** `git version 2.56.0.windows.4` voltou do
+  shell do executor — canal utilizável para a F4.
+
+### 2026-11-29 — F4 (MCP + wiring)
+
+- T-P08-003 aberta; brief `briefs/2026-11-29-p08-t003-mcp-wiring.md`; despacho às 16:46 com
+  `Git\bin` no PATH, `SHELL` do Git e `--standalone`.
+- Escopo: 3 tools de leitura, `mcp_server.py`, `opencode.json`, testes com Graph fake e
+  `opencode mcp list`. Login real continua pendente do Client ID.
 
 ## Persistência da conexão (pedido do Marlon, 29/11 16:05)
 
