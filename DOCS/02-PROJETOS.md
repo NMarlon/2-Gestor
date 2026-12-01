@@ -181,13 +181,15 @@ Commit `79013d5`. Verificação independente depois do commit:
 
 | Campo | Valor |
 |---|---|
-| Caminho | `C:\MarlonScripts\4-Portfolio` (a criar) |
+| Caminho | `C:\MarlonScripts\4-Portfolio` |
 | Repo | Próprio (git), sem remote ainda — **não publicar sem aprovação** |
 | Objetivo do Marlon | Site próprio para divulgar trabalho e atrair contratação: software, jogos, sites |
-| Estado | 🟡 Em construção — conteúdo levantado, brief v1 escrito, executor ainda não acionado |
-| Stack | HTML + CSS + JS estáticos, sem build; alvo de publicação GitHub Pages |
+| Estado | 🟢 Construído e revisado — **não publicado**; alvo mudou para HostGator |
+| Stack | HTML + CSS + JS estáticos, sem build |
+| Publicação | **HostGator + `www.techfinder.dev.br`** — DNS não resolve em 2026-11-30. Ver `DOCS/P-04-Portfolio/DEPLOY.md` |
 | Papel do gestor | Inventário, copy, direção de arte, verificação. **Não escreve o código** — o OpenCode escreve |
 | Caderno do gestor | `DOCS/P-04-Portfolio/GESTOR.md` (inventário verificado e decisões) |
+| Plano de publicação | `DOCS/P-04-Portfolio/DEPLOY.md` |
 | Brief | `briefs/2026-11-20-p04-portfolio-v1.md` |
 
 **Levantamento (2026-11-20, verificado):**
