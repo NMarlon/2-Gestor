@@ -143,7 +143,7 @@ Migrado da memória do Gerente em 26/11 (regra do Marlon: nada de projeto espec�
 | Projeto | Perfil Hermes | Repositório |
 |---|---|---|
 | P-03 Jessica Haguiwara | `jessica-p03` | `C:\MarlonScripts\Jessica Haguiwara` |
-| P-04 Portfólio | — (sem gestor) | `C:\MarlonScripts\4-Portfolio` |
+| P-04 Portfólio | — (sem gestor) | `C:\MarlonScripts\Site TechFinder Servicos` |
 | P-05 Painel Hermes | `painel-p05` | `C:\MarlonScripts\5-Painel-Hermes` |
 | P-06 Alerta CTM | `ctm-p06` | `C:\MarlonScripts\81 - Alerta Planejamento Missionario CTM` |
 | PDF TTS (Pathway) | `pdf-tts` | `C:\MarlonScripts\1-Mini-Projetos\PDF TTS` |

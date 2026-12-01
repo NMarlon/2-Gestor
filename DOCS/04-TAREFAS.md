@@ -10,7 +10,7 @@ Legenda: 🟢 feito e verificado · 🟡 em andamento · 🔴 bloqueado · ⚪ n
 ## T-050 · P-04: construir o site de portfólio 🟢
 
 **Brief:** `briefs/2026-11-20-p04-portfolio-v1.md`
-**Dir:** `C:\MarlonScripts\4-Portfolio` (criado 2026-11-20)
+**Dir:** `C:\MarlonScripts\Site TechFinder Servicos` (movido de `4-Portfolio` em 2026-11-30)
 **Executor:** OpenCode via `scripts/oc-brief.ps1`
 
 **Feito até aqui (gestor):** inventário verificado em
@@ -28,7 +28,7 @@ autorização dos clientes (Q-020).
 
 **Histórico:** v1 `84e5a59` (13 arquivos). v2 `dd561fb` — seis correções da
 revisão visual (bloco vazio do case, réguas, ficha de números, hero, campo Ano,
-fallback do reveal). Ver `DOCS/P-04-Portfolio/GESTOR.md` §7.
+fallback do reveal). Ver `Site TechFinder Servicos\docs\GESTOR.md` §7.
 
 ---
 

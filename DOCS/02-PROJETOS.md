@@ -170,13 +170,12 @@ Commit `79013d5`. Verificação independente depois do commit:
 
 ## P-04 · Portfólio Profissional Marlon Viana
 
-> **Medição do GERENTE · 2026-11-23:** o site **existe e está construído**, ao
-> contrário do que diz a linha "executor ainda não acionado" abaixo. Repo
-> `C:\MarlonScripts\4-Portfolio`, árvore limpa em `047be25`; home + 6 cases; quatro
-> briefs (`v1`…`v4`); 4 commits no repo; `grep PENDENTE` = **0**. **Não publicado:**
-> o repositório não tem `git remote` — o "GitHub Pages" do brief v1 não tem destino. Pendências:
-> `Q-016` (decidir publicação), `Q-018` (foto), `Q-020` (autorização dos clientes),
-> `Q-021` (GitHub privado).
+> **Mudança de casa · 2026-11-30:** o projeto saiu de `2-Gestor\DOCS` e de
+> `4-Portfolio`. Agora vive inteiro em **`C:\MarlonScripts\Site TechFinder Servicos`**
+> — código, caderno (`docs/GESTOR.md`), plano de deploy (`docs/DEPLOY.md`),
+> briefs, prints e original do retrato, tudo num repo git só, com o histórico dos
+> 4 commits anteriores preservado. `2-Gestor` guarda apenas o registro (esta
+> ficha, T-050 e as perguntas).
 
 
 | Campo | Valor |
@@ -186,11 +185,11 @@ Commit `79013d5`. Verificação independente depois do commit:
 | Objetivo do Marlon | Site próprio para divulgar trabalho e atrair contratação: software, jogos, sites |
 | Estado | 🟢 Construído e revisado — **não publicado**; alvo mudou para HostGator |
 | Stack | HTML + CSS + JS estáticos, sem build |
-| Publicação | **HostGator + `www.techfinder.dev.br`** — DNS não resolve em 2026-11-30. Ver `DOCS/P-04-Portfolio/DEPLOY.md` |
+| Publicação | **HostGator + `www.techfinder.dev.br`** — DNS não resolve em 2026-11-30. Ver `Site TechFinder Servicos\docs\DEPLOY.md` |
 | Papel do gestor | Inventário, copy, direção de arte, verificação. **Não escreve o código** — o OpenCode escreve |
-| Caderno do gestor | `DOCS/P-04-Portfolio/GESTOR.md` (inventário verificado e decisões) |
-| Plano de publicação | `DOCS/P-04-Portfolio/DEPLOY.md` |
-| Brief | `briefs/2026-11-20-p04-portfolio-v1.md` |
+| Caderno do gestor | `C:\MarlonScripts\Site TechFinder Servicos\docs\GESTOR.md` |
+| Plano de publicação | `C:\MarlonScripts\Site TechFinder Servicos\docs\DEPLOY.md` |
+| Briefs | `C:\MarlonScripts\Site TechFinder Servicos\briefs\` |
 
 **Levantamento (2026-11-20, verificado):**
 
