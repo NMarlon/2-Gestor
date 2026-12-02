@@ -5,7 +5,8 @@
 **Executor:** OpenCode
 **Emitido por:** GESTOR (sessão de 2026-12-02)
 **Dependência:** core do tray do **T-052** (P-06, commit `5f03a4d`)
-**Estado:** plano apresentado ao Marlon; **execução só depois da aprovação dele**.
+**Estado:** **APROVADO pelo Marlon em 2026-12-02.** Executar F0–F6; repo git
+local aprovado.
 
 ## Resultado esperado
 
@@ -198,8 +199,7 @@ manual). O tray é o caminho normal; o `.bat` é fallback.
 
 O projeto não é repo. Criar **repo local** (`git init`, sem remote) com `.gitignore`
 para `__pycache__/`, `build/`, `dist/`, `*.pyc`; commitar com
-`OPENCODE-T053`. Se o Marlon preferir não ter `.git` no OneDrive, pular o commit e
-registrar no 2-Gestor — decisão dele na aprovação.
+`OPENCODE-T053`. **Aprovado pelo Marlon:** repo local, sem remote; sem push.
 
 ## Fases
 

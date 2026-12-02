@@ -47,7 +47,9 @@ Legenda: 🟢 feito e verificado · 🟡 em andamento · 🔴 bloqueado · ⚪ n
   JSONL fora da pasta de prints; janela Tkinter com filtros; tray com o core do
   T-052 (heartbeat, ações Abrir janela/Limpar agora); autostart; 5º projeto no hub.
 - **Dependência:** core do T-052 (P-06, `5f03a4d`).
-- **Estado:** 🟡 plano apresentado; aguarda aprovação do Marlon.
+- **Estado:** 🟡 **aprovado em 02/12; OpenCode despachado às 11:02** (PID 3664,
+  log `C:\MarlonScripts\logs\oc-t053-20261202-1102.log`; sessão
+  `T-053 ScreenShot Monitor tray`). Git local aprovado.
 
 ---
 
