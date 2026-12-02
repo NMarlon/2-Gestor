@@ -1,7 +1,8 @@
 # P-07 · Pathway PDF TTS — caderno do gestor
 
-**Estado:** 2026-11-26 · **pacote 0.3.1 buildado, aberto e convertendo** — pronto para enviar aos
-alunos, com os avisos abaixo.
+**Estado:** 2026-12-02 · pacote 0.3.1 **re-verificado hoje** (`/api/health` 200 e `{"ok":true}`); o
+erro “Failed to load Python DLL” era abrir o exe da pasta de trabalho `build\pdf_tts\` — o correto é
+`dist\Pathway PDF TTS\Pathway PDF TTS.exe`.
 
 **Perfil:** `pdf-tts` · **Repo:** `C:\MarlonScripts\1-Mini-Projetos\PDF TTS` (repo compartilhado
 com outros mini-projetos — commit só por caminho explícito).
@@ -54,3 +55,23 @@ Relatório completo: `briefs/2026-11-26-p07-relatorio-build-031.md`.
   assinado; a regra do Marlon é não trocar a build principal por PyInstaller sem esse teste.
 - **Não testado em PC sem Python e sem VC++** — `vcruntime140.dll` e `python311.dll` vão no
   pacote, mas não houve máquina virgem para provar.
+
+## Sessão de 2026-12-02 — “Failed to load Python DLL”
+
+- Sintoma trazido pelo DEV: `Failed to load Python DLL '...\build\pdf_tts\_internal\python311.dll'`
+  (`Não foi possível encontrar o módulo especificado`). O exe em `build\pdf_tts\` é o **artefato
+  intermediário** do PyInstaller; ele espera `_internal\`, que esse work dir não recebe — a
+  distribuição fica em `dist\`. `build/` e `dist/` são gitignored.
+- Pacote correto: `dist\Pathway PDF TTS\Pathway PDF TTS.exe` (pythonw assinado pela PSF,
+  `Status: Valid`; o app entra por `sitecustomize.py`). Medido hoje pelo gestor: `/api/health` →
+  **200** `{"ok":true,"app":"pathway-pdf-tts","version":"0.3.1"}`; `launcher.log` registra
+  “servidor iniciado na porta 8765”.
+- Contexto de máquina: o Smart App Control estava **enforçando** às 12:00
+  (`VerifiedAndReputablePolicyState=1`; bloqueio do exe de `build\` às 12:01:35) e às 12:25 media
+  **0x0** (desligado) — não fui eu quem alterou o valor. Com o estado 0, um `.pyd` **não assinado**
+  (`pydantic_core`, `NotSigned`) carregou no pacote e nenhum evento CodeIntegrity 3077/3033/3118
+  apareceu depois de 12:05.
+- Continua **não testado com SAC enforçando**: a assinatura PSF cobre o runtime, mas não há prova
+  em máquina com a política ligada — o aviso de pendência acima permanece.
+- Ação para o DEV: abrir somente `dist\Pathway PDF TTS\Pathway PDF TTS.exe`; a pasta `build\` é
+  descartável e não é executável.
