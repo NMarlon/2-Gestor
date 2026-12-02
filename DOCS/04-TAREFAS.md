@@ -1695,3 +1695,16 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
   (criado 29/11, branch `master` em `aeca068`); `calendar46.txt`, `dados/` e `.venv`
   ficaram fora do git por privacidade.
 - **Fora de escopo:** API interna do Exchange, login programático, deploy.
+
+---
+
+## T-P02-020 · P-02: boot quebrado pelo Smart App Control (DLL do SQLAlchemy) ✅
+
+- **Aberta:** 2026-12-02 (ordem direta do DEV: "verifique esse bug e corrija-o").
+- **Sintoma:** uvicorn morria no import com `ImportError: DLL load failed while importing _result_cy: Uma política de Controle de Aplicativo bloqueou este arquivo.`
+- **Causa raiz (medida):** Smart App Control ativo (`HKLM\SYSTEM\CurrentControlSet\Control\CI\Policy\VerifiedAndReputablePolicyState = 1`, política `VerifiedAndReputableDesktop`). CodeIntegrity 02/12 11:55:40, eventos 3077/3033/3118, bloqueando o `python.exe` do `.venv` ao carregar `sqlalchemy\engine\_result_cy.cp311-win_amd64.pyd`. Bloqueio intermitente; não era defeito do app. A mesma política já barrou `Pathway PDF TTS.exe` (02/12 11:59), instalador do FileZilla (30/11) e `browse.exe` carregado pelo `opencode-cli` (19/11).
+- **Briefs:** `briefs/2026-12-02-p02-sac-sqlalchemy-plano.md` (modo plano), `...-build.md` (build aprovado) e `...-fix-heading.md` (correção de doc).
+- **Entrega (OpenCode):** `e505f44` — os 8 `.pyd` do SQLAlchemy renomeados para `.pyd.disabled` na venv, passo idempotente em `scripts/setup.ps1` (filtro `*.pyd`, só com irmão `.py`, falha alto se travado), `DOCS/ERRORS_LEARNINGS.md` e `DOCS/SETUP.md`; `21decca` — restaura cabeçalho perdido na seção de screenshot.
+- **Medição independente do gestor:** `pyd=0`, `pyd.disabled=8`; `import app.main` → `IMPORT OK`; `_result_cy` resolvido de `_result_cy.py`; SQLAlchemy 2.1.8; uvicorn `--reload` porta 8015 → `Application startup complete`; `git status --short` só com `?? .scan_pass2_done` (pré-existente, intocado); autor `OPENCODE-P02 <p02@2gestor.local>`.
+- **Aberto:** decisão sobre manter/desligar o SAC é do DEV → `Q-048`.
+- **Fora de escopo:** reconstruir a venv, mudar política do Windows, DLLs de outras dependências (sem fallback puro-Python).

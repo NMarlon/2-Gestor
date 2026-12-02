@@ -928,3 +928,26 @@ depois; (c) prefiro testar o app e gerar a amostra pela própria captura.
 29/11–05/12/2026, **30/30 com `aria-label` completo** (medido pelo parser; 0 por
 geometria). Minha contagem de 22 foi grep incompleto. O parser é calibrado contra essa
 amostra; o teste ao vivo é a T-P09-002.
+
+---
+
+## Q-048 · P-02 (máquina) · Smart App Control bloqueia binários de desenvolvimento ⚪ aberta 02/12
+
+**Contexto:** em 02/12/2026 11:55:40 o Smart App Control (`VerifiedAndReputablePolicyState = 1`,
+política `VerifiedAndReputableDesktop`) bloqueou o `python.exe` do `.venv` do P-02 ao carregar
+`sqlalchemy\engine\_result_cy.cp311-win_amd64.pyd` (CodeIntegrity 3077/3033/3118). O bloqueio é
+intermitente e recai sobre binários sem assinatura/reputação: a mesma política já barrou
+`Pathway PDF TTS.exe` (02/12 11:59), o instalador do FileZilla (30/11) e o `browse.exe` carregado
+pelo `opencode-cli` (19/11). O P-02 recebeu mitigação (`T-P02-020`: SQLAlchemy em puro-Python),
+mas DLLs de opencv/onnxruntime/numpy/scipy/sklearn não têm fallback equivalente.
+
+**Pergunta:** manter o Smart App Control ligado, aceitando bloqueios intermitentes de ferramentas
+de desenvolvimento, ou desligá-lo?
+
+**Opções:** (a) manter ligado — postura mais segura, com mitigação onde houver fallback; (b) desligar
+em Segurança do Windows → "Controle de aplicativo e navegador" → "Controle inteligente de
+aplicativos" → Desativado — **irreversível sem reset/reinstalação do Windows**, segundo a Microsoft;
+(c) decidir depois.
+
+**Default:** (a) manter ligado. Nenhuma tarefa depende desta resposta; se outro bloqueio travar
+projeto, volta como prioridade.
