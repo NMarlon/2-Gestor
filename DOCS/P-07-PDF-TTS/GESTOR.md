@@ -75,3 +75,48 @@ Relatório completo: `briefs/2026-11-26-p07-relatorio-build-031.md`.
   em máquina com a política ligada — o aviso de pendência acima permanece.
 - Ação para o DEV: abrir somente `dist\Pathway PDF TTS\Pathway PDF TTS.exe`; a pasta `build\` é
   descartável e não é executável.
+
+## Distribuição e Smart App Control — como “passar” (pesquisa de 02/12)
+
+**Como o SAC decide** (FAQ oficial da Microsoft): ele manda hash/assinatura do binário para a
+nuvem (Intelligent Security Graph). Se a nuvem prevê “seguro” → roda; “malicioso/PUA” → bloqueia;
+se **não consegue prever** → só roda com **assinatura válida de CA confiável**; sem assinatura →
+bloqueia. Ele avalia **cada binário no carregamento** (exe, DLL, `.pyd` — não só o exe principal) e
+**não existe allowlist por app, “executar assim” nem submissão para entrar na lista**. A Microsoft
+respondeu explicitamente que **não aceita** pedidos de “known list” de desenvolvedores.
+
+**No pacote atual:** `pythonw.exe`, `python311.dll` e a stdlib são assinados pela PSF → passam.
+Os `.pyd` de terceiros em `Lib/site-packages` e `ffmpeg.exe`/`ffprobe.exe` **não** são assinados →
+dependem da reputação na nuvem. Reputação é por hash de arquivo e global (mesmo arquivo, mesmo
+veredito em qualquer máquina), mas o veredito pode mudar com o tempo. Conclusão: a única previsão
+confiável é **rodar o pacote com o SAC enforçando** — não testado até hoje.
+
+**Três caminhos, na ordem de custo:**
+
+1. **Testar sob SAC** antes de enviar: numa VM Windows 11 nova (ou máquina com SAC ligado), rodar o
+   fluxo completo — abrir, PDF → áudio, exportar — e ler CodeIntegrity 3077/3078. Se passar limpo, a
+   mesma build tende a passar nos alunos; se bloquear, o arquivo culpado está nomeado no evento.
+   *Não recomendo ligar o SAC na máquina do DEV só para testar:* os docs da Microsoft se contradizem
+   sobre a volta (FAQ diz que religar/desligar é suportado em builds recentes; o artigo de developer
+   ainda diz que a troca pelo painel é one-way fora do modo Evaluation).
+2. **Assinar tudo que o SAC carrega** com certificado de CA confiável (autoassinado não serve; o doc
+   oficial aceita RSA e ECC): no Brasil, OV/EV com token físico (custo de centenas de dólares/ano,
+   varia por CA). Microsoft **Artifact Signing** (~US$ 9,99/mês, sem token) é o caminho barato, mas a
+   validação de identidade hoje cobre organizações de uma lista de países que **não inclui o Brasil**
+   (pessoa física só EUA/Canadá) — conferir elegibilidade no cadastro. Assinar `.pyd` de terceiros é
+   atestado do distribuidor e precisa ser refeito a cada atualização de dependência — pesado para
+   um pacote de curso.
+3. **Instruir o aluno a desligar o SAC** (e religar depois): é o único override que existe, e o SAC
+   só existe no Windows 11 (Windows 10 não tem). O LEIA-ME ainda não traz essa seção.
+
+**Recomendação para o envio atual:** caminho 3 no LEIA-ME + um teste no caminho 1 se houver como
+(VM), porque assinar dezenas de binários de terceiros por ano é desproporcional para uma turma
+pequena. Se a distribuição crescer, aí o caminho 2 se paga.
+
+**SmartScreen ≠ SAC:** o SmartScreen (“O Windows protegeu seu PC”) tem “Mais informações →
+Executar assim”, e o LEIA-ME já cobre; o SAC não tem override.
+
+Fontes: FAQ oficial (`support.microsoft.com` → Smart App Control FAQ); Microsoft Learn “Sign your
+app for Smart App Control compliance”, “Test your app with Smart App Control” (política audit
+NoISG) e “Artifact Signing” (preço/elegibilidade); Defender XDR developer FAQ (recusa de “known
+list”).
