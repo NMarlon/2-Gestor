@@ -27,9 +27,27 @@ Legenda: 🟢 feito e verificado · 🟡 em andamento · 🔴 bloqueado · ⚪ n
   resolve com retry; script do projeto intocado.
 - **Pré-requisito corrigido:** `AGENTS.md` agora diz que o papel (Gerente/Gestor) é
   definido pelo Marlon por sessão, não pelo nome do perfil.
-- **Estado:** 🟡 **aprovado em 02/12; OpenCode despachado às 09:39** (PID 28716,
-  log `C:\MarlonScripts\logs\oc-t052-20261202-0938.log`). P-08 fora do escopo: o
-  Marlon não disse “inclui”.
+- **Estado:** 🟡 **entregue em 02/12 10:37, com 1 bloqueio.** 4 projetos no hub;
+  P-05/P-06/P-01 com tarefas desabilitadas; 8787/8788/80/28894 = 200; 0 consoles
+  em 30 min (4 handles WinForms do próprio hub, não consoles). Relatório completo
+  no log `C:\MarlonScripts\logs\oc-t052-20261202-0938.log`. **Pendente:** desabilitar
+  `OpenCode Mobile - Iniciar` em prompt elevado (ACL), teste visual dos menus e
+  reboot para o P-01 assumir.
+
+---
+
+## T-053 · ScreenShot Monitor: tray + janela de eventos + limpeza 🟡
+
+- **Aberta:** 2026-12-02.
+- **Brief:** `briefs/2026-12-02-t053-screenshot-tray.md`.
+- **Problema medido:** o monitor não está rodando; `C:/ScreenShotsMONITOR` não
+  existe; `mss` não está no Python 3.11 usado pelo `.bat`. O script já tem a
+  limpeza diária (24 h) e o limite de 7 dias; o CMD só mostra os eventos, sem log.
+- **Solução:** venv em `%LOCALAPPDATA%\ScreenShotMonitor` com `mss`/`pillow`; log
+  JSONL fora da pasta de prints; janela Tkinter com filtros; tray com o core do
+  T-052 (heartbeat, ações Abrir janela/Limpar agora); autostart; 5º projeto no hub.
+- **Dependência:** core do T-052 (P-06, `5f03a4d`).
+- **Estado:** 🟡 plano apresentado; aguarda aprovação do Marlon.
 
 ---
 
