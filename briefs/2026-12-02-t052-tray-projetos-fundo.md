@@ -51,9 +51,10 @@ usar `Get-Command hermes` e esse fallback.
 senha (43 caracteres) e o Tailscale Serve já aponta a raiz do tailnet para 28894
 (e 8443 para a porta 80 do Hermes, 8444 para 9120). O CLI está em
 `%APPDATA%\ai.opencode.desktop\cli\2.4.2-x64\opencode-cli.exe`; o projeto resolve
-a maior versão em `scripts\lib\common.ps1`. O exit 1 da tarefa de 25/11 é falha de
-**ordem de boot** (serviço/Tailscale ainda não prontos no logon), não defeito do
-projeto. A correção é o tray com retry; **não alterar** `Iniciar-Mobile.ps1`.
+a maior versão em `scripts\lib\common.ps1`. O exit 1 da tarefa de 25/11 tem como
+**hipótese** falha de ordem de boot (serviço/Tailscale ainda não prontos no logon);
+a tarefa não guarda log, então o motivo exato **não foi provado**. A correção é o
+tray com retry; **não alterar** `Iniciar-Mobile.ps1`.
 
 O Startup tem `Hermes_Gateway.vbs` (gateway do próprio Hermes Agent, VBS oculto,
 não pisca) e `liga-hotspot.ps1` (não é executado pelo Startup). **Fora do escopo.**

@@ -22,8 +22,9 @@ Legenda: 🟢 feito e verificado · 🟡 em andamento · 🔴 bloqueado · ⚪ n
   o projeto num hub em `%LOCALAPPDATA%\TrayProjects`, que mostra um ícone só com a
   lista dos projetos. Tarefas de 5/15 min desabilitadas com backup XML.
 - **Diagnóstico OpenCode Mobile (02/12):** serviço no ar em `127.0.0.1:28894`;
-  `service.json` com senha; Tailscale Serve na raiz do tailnet; exit 1 de 25/11 foi
-  ordem de boot, não defeito. O tray resolve com retry; script do projeto intocado.
+  `service.json` com senha; Tailscale Serve na raiz do tailnet. Exit 1 de 25/11:
+  **hipótese** de ordem de boot, não defeito — a tarefa não guarda log. O tray
+  resolve com retry; script do projeto intocado.
 - **Pré-requisito corrigido:** `AGENTS.md` agora diz que o papel (Gerente/Gestor) é
   definido pelo Marlon por sessão, não pelo nome do perfil.
 - **Estado:** 🟡 plano v2 apresentado ao Marlon em 02/12; execução bloqueada até a
