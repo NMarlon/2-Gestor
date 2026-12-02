@@ -7,6 +7,25 @@ Legenda: 🟢 feito e verificado · 🟡 em andamento · 🔴 bloqueado · ⚪ n
 
 ---
 
+## T-052 · Infra: bandeja (tray) para os processos de fundo 🟡
+
+- **Aberta:** 2026-12-02.
+- **Brief:** `briefs/2026-12-02-t052-tray-projetos-fundo.md`.
+- **Escopo:** P-01 Hermes Mobile, P-05 Painel Hermes, P-06 Vigia CTM; P-08 To Do
+  (ajuste de launcher) e OpenCode Mobile (diagnóstico) só se o Marlon aprovar.
+- **Problema medido:** `Hermes Mobile - Servidor` e `- Watchdog` repetem a cada 5 min;
+  `PainelHermes-Coletor` a cada 15 min; todos com `powershell.exe`/`python.exe` de
+  console. É a origem do CMD piscando. `VigiaP06` e `PainelHermes-Painel` já usam
+  `pythonw` e não piscam, mas entram no controle por bandeja.
+- **Solução:** TraySuite em `C:\MarlonScripts\_infra\tray` (um `pythonw` + um ícone
+  por projeto, VBS oculto no Startup, watchdog interno); desabilitar as tarefas
+  repetidas com backup XML, sem apagar.
+- **Estado:** 🟡 **plano apresentado ao Marlon em 02/12; execução bloqueada até a
+  aprovação dele.** Decisões pendentes: ícone por projeto (recomendado), incluir ou
+  não OpenCode Mobile, ajustar ou não o launcher do P-08.
+
+---
+
 ## T-050 · P-04: construir o site de portfólio 🟢
 
 **Brief:** `briefs/2026-11-20-p04-portfolio-v1.md`
