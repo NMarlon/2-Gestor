@@ -7,22 +7,27 @@ Legenda: 🟢 feito e verificado · 🟡 em andamento · 🔴 bloqueado · ⚪ n
 
 ---
 
-## T-052 · Infra: bandeja (tray) para os processos de fundo 🟡
+## T-052 · Infra: bandeja (tray) por projeto + hub 🟡
 
 - **Aberta:** 2026-12-02.
-- **Brief:** `briefs/2026-12-02-t052-tray-projetos-fundo.md`.
-- **Escopo:** P-01 Hermes Mobile, P-05 Painel Hermes, P-06 Vigia CTM; P-08 To Do
-  (ajuste de launcher) e OpenCode Mobile (diagnóstico) só se o Marlon aprovar.
+- **Brief:** `briefs/2026-12-02-t052-tray-projetos-fundo.md` (v2).
+- **Escopo:** P-01 Hermes Mobile, P-05 Painel Hermes, P-06 Vigia CTM e OpenCode
+  Mobile. P-08 To Do só no ajuste de launcher, se o Marlon aprovar.
 - **Problema medido:** `Hermes Mobile - Servidor` e `- Watchdog` repetem a cada 5 min;
   `PainelHermes-Coletor` a cada 15 min; todos com `powershell.exe`/`python.exe` de
   console. É a origem do CMD piscando. `VigiaP06` e `PainelHermes-Painel` já usam
   `pythonw` e não piscam, mas entram no controle por bandeja.
-- **Solução:** TraySuite em `C:\MarlonScripts\_infra\tray` (um `pythonw` + um ícone
-  por projeto, VBS oculto no Startup, watchdog interno); desabilitar as tarefas
-  repetidas com backup XML, sem apagar.
-- **Estado:** 🟡 **plano apresentado ao Marlon em 02/12; execução bloqueada até a
-  aprovação dele.** Decisões pendentes: ícone por projeto (recomendado), incluir ou
-  não OpenCode Mobile, ajustar ou não o launcher do P-08.
+- **Solução v2:** cada projeto tem `tray/` próprio (PowerShell + WinForms, sem
+  dependências): `Iniciar-Tray.vbs` para uso sozinho; `Instalar-Tray.ps1` registra
+  o projeto num hub em `%LOCALAPPDATA%\TrayProjects`, que mostra um ícone só com a
+  lista dos projetos. Tarefas de 5/15 min desabilitadas com backup XML.
+- **Diagnóstico OpenCode Mobile (02/12):** serviço no ar em `127.0.0.1:28894`;
+  `service.json` com senha; Tailscale Serve na raiz do tailnet; exit 1 de 25/11 foi
+  ordem de boot, não defeito. O tray resolve com retry; script do projeto intocado.
+- **Pré-requisito corrigido:** `AGENTS.md` agora diz que o papel (Gerente/Gestor) é
+  definido pelo Marlon por sessão, não pelo nome do perfil.
+- **Estado:** 🟡 plano v2 apresentado ao Marlon em 02/12; execução bloqueada até a
+  aprovação dele. Pendente: incluir ou não o ajuste do P-08.
 
 ---
 
