@@ -27,8 +27,9 @@ Legenda: 🟢 feito e verificado · 🟡 em andamento · 🔴 bloqueado · ⚪ n
   resolve com retry; script do projeto intocado.
 - **Pré-requisito corrigido:** `AGENTS.md` agora diz que o papel (Gerente/Gestor) é
   definido pelo Marlon por sessão, não pelo nome do perfil.
-- **Estado:** 🟡 plano v2 apresentado ao Marlon em 02/12; execução bloqueada até a
-  aprovação dele. Pendente: incluir ou não o ajuste do P-08.
+- **Estado:** 🟡 **aprovado em 02/12; OpenCode despachado às 09:39** (PID 28716,
+  log `C:\MarlonScripts\logs\oc-t052-20261202-0938.log`). P-08 fora do escopo: o
+  Marlon não disse “inclui”.
 
 ---
 

@@ -5,7 +5,8 @@ OpenCode Mobile. P-08 To Do entra só no ajuste de launcher, se o Marlon aprovar
 **Executor:** OpenCode
 **Emitido por:** GESTOR (sessão de 2026-12-02)
 **Natureza:** infraestrutura local. Sem deploy, sem cliente, sem mudança visível.
-**Estado:** plano v2 apresentado ao Marlon; **execução só depois da aprovação dele**.
+**Estado:** **APROVADO pelo Marlon em 2026-12-02.** Executar F0–F5 e F7.
+F6 (P-08 To Do) fica **fora**: o Marlon não disse “inclui”.
 
 > **v2 (02/12, resposta do Marlon):** cada projeto é independente — o tray mora
 > dentro do repo do projeto e funciona sozinho se o projeto for baixado sozinho.
@@ -285,8 +286,10 @@ motivo registrado se ficar em VBS.
 2. `schtasks /query` das tarefas: `Disabled` (exceto P-08, se aprovado).
 3. HTTP 200 em 80, 8787, 8788 e 28894; queda/retorno em P-05 e P-06.
 4. VBS no Startup; hub vivo; ícones (teste visual do Marlon).
-5. Commit em cada repo tocado (P-06, P-05, 1-Mini-Projetos/P-01, OpenCode Mobile)
-   com assinatura do executor; `git status` limpo. Sem push.
+5. Commit em cada repo tocado, com `git add` por caminho explícito (nunca
+   `git add -A`/`commit -a`) e assinatura própria por repo:
+   `OPENCODE-TRAY-P06`, `OPENCODE-TRAY-P05`, `OPENCODE-TRAY-P01`,
+   `OPENCODE-TRAY-MOBILE`. Nunca a identidade do Marlon. Sem push.
 
 **Aceite:** 0 janelas novas; serviços no ar; hub com a lista; logs sem segredo;
 commits por repo.
@@ -297,7 +300,8 @@ commits por repo.
 - `hermes_cleanup_conversa.*`, `liga-hotspot.ps1`, `Ollama.lnk`, `ShareX.lnk`.
 - Código de serviço dos projetos (só adicionar `tray/`); não alterar
   `Iniciar-Mobile.ps1`, `vigia.py`, `painel.py`, `coletor.py`, `hermes serve`.
-- Tarefas agendadas: **desabilitar**, nunca apagar; sem `--amend`/`push`.
+- Tarefas agendadas: **desabilitar**, nunca apagar; sem `--amend`/`push`; sem
+  `git add -A`; sem commit com a identidade do Marlon.
 - Não matar o PID 16144 (Hermes Mobile) nem o serviço OpenCode do celular.
 - Não usar `python.exe`/`powershell.exe` visível; nada de `Start-Process` sem
   `CreateNoWindow`/VBS oculto.
