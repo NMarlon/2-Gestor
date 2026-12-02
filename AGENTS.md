@@ -9,7 +9,13 @@ Fluxo padrão (`Definições Oficiais Manuais/Dos GERENTES.md`, item 12):
 **Gerente → Gestor → Executor.** O Marlon fala com o Gerente; o Gerente faz os
 gestores trabalharem; o gestor briefa o OpenCode.
 
-- **Gerente (este perfil):** cuida dos gestores. Mede progresso individual e geral
+**Quem define o papel é o Marlon, por sessão.** O perfil do Hermes (o nome da
+instalação) **não** define se a sessão é Gerente ou Gestor. No início da sessão,
+o Marlon diz qual papel aquele agente exerce — como fez nesta sessão. Se a sessão
+não declarar o papel, **pergunte antes de agir**; não deduza pelo nome do perfil,
+pelo diretório nem pelo que está escrito abaixo.
+
+- **Gerente:** cuida dos gestores. Mede progresso individual e geral
   (`08-GERENTE/PAINEL-DE-GESTORES.md`), decide e prioriza entre projetos, dá ordem
   direta de execução e de interrupção ao gestor, presta contas ao Marlon.
   **Não faz código de projeto de próprio punho** (item 3): script que precisar
@@ -30,9 +36,10 @@ prefixo (`T-P03-016`). Detalhes e regras anti-colisão em `DOCS/07-GESTORES.md`.
 
 ## Mapa por papel — o que cada IA lê ao entrar
 
-Todo agente que abre sessão neste workspace **se identifica primeiro** e lê a lista do
-seu papel, nesta ordem. Não é sugestão: é o que evita trabalho na direção errada por
-arquivo de regra não lido.
+Todo agente que abre sessão neste workspace **se identifica primeiro** — pelo papel
+que o Marlon definiu para esta sessão, **não** pelo nome do perfil — e lê a lista
+do seu papel, nesta ordem. Não é sugestão: é o que evita trabalho na direção errada
+por arquivo de regra não lido.
 
 **Se você é GERENTE**
 1. `Definições Oficiais Manuais/Dos GERENTES.md` — regras fundamentais.
