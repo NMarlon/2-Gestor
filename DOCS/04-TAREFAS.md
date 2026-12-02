@@ -47,9 +47,14 @@ Legenda: 🟢 feito e verificado · 🟡 em andamento · 🔴 bloqueado · ⚪ n
   JSONL fora da pasta de prints; janela Tkinter com filtros; tray com o core do
   T-052 (heartbeat, ações Abrir janela/Limpar agora); autostart; 5º projeto no hub.
 - **Dependência:** core do T-052 (P-06, `5f03a4d`).
-- **Estado:** 🟡 **aprovado em 02/12; OpenCode despachado às 11:02** (PID 3664,
-  log `C:\MarlonScripts\logs\oc-t053-20261202-1102.log`; sessão
-  `T-053 ScreenShot Monitor tray`). Git local aprovado.
+- **Estado:** 🟡 **entregue funcional em 02/12 11:52; medido.** 21 PNGs (monitor
+  vivo, último 11:55:09), 76 eventos no JSONL, `viewer-print.png` 1016×689,
+  **0 consoles em 15,01 min**, restart 2,3 s / health 3,1 s, `--limpar` apagou o
+  fixture de 8 dias e manteve o de 6, hub com 5 projetos, 4 serviços do T-052 em
+  200. **Desvio:** o commit `7cb7704` tem autor **Marlon**, não `OPENCODE-T053`
+  (o brief proibia); não reescrevi a história — fica registrado. **Não testado:**
+  limpeza real de 24 h, autostart com logoff/logon, clique humano no menu,
+  `-Remover`.
 
 ---
 
