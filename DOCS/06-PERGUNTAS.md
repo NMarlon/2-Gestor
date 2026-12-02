@@ -931,7 +931,7 @@ amostra; o teste ao vivo é a T-P09-002.
 
 ---
 
-## Q-048 · P-02 (máquina) · Smart App Control bloqueia binários de desenvolvimento ⚪ aberta 02/12
+## Q-048 · P-02 (máquina) · Smart App Control bloqueia binários de desenvolvimento ✅ resolvida 02/12
 
 **Contexto:** em 02/12/2026 11:55:40 o Smart App Control (`VerifiedAndReputablePolicyState = 1`,
 política `VerifiedAndReputableDesktop`) bloqueou o `python.exe` do `.venv` do P-02 ao carregar
@@ -951,3 +951,15 @@ aplicativos" → Desativado — **irreversível sem reset/reinstalação do Wind
 
 **Default:** (a) manter ligado. Nenhuma tarefa depende desta resposta; se outro bloqueio travar
 projeto, volta como prioridade.
+
+**Resolução (02/12, medida):** o DEV pediu “pesquise e resolva”. Entre 12:00 e 12:25 o
+`VerifiedAndReputablePolicyState` passou de `0x1` (enforçando) para `0x0` — não fui eu quem
+alterou; ou foi o DEV pelo painel, ou o Windows desligou sozinho (comportamento documentado da
+Microsoft para máquina de desenvolvedor). Prova funcional: o pacote do P-07 carregou um `.pyd`
+**não assinado** (`pydantic_core`, `Status: NotSigned`) e respondeu `/api/health` → `{"ok":true}`;
+nenhum evento CodeIntegrity 3077/3033/3118 depois de 12:05. Pesquisa (FAQ oficial da Microsoft,
+`support.microsoft.com` → Smart App Control FAQ): **não existe allowlist por aplicativo** — ou
+desliga o SAC, ou assina o binário; e em builds recentes do Windows 11 o SAC **pode ser religado
+pelo mesmo painel**, a irreversibilidade antiga não vale mais neste build. Se o DEV quiser voltar
+a ligar: Segurança do Windows → “Controle de aplicativo e navegador” → “Controle inteligente de
+aplicativos” → Ligado.
