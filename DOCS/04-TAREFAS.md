@@ -1763,9 +1763,11 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 - **Escopo:** consentimento, escolha da conta/calendário, inserção idempotente dos
   eventos, token em `dados/` e aviso do refresh token em modo Testing (~7 dias).
 - **Brief:** `briefs/2026-12-06-p09-t005-google-agenda.md`.
-- **Estado:** 🟡 **despachada em 06/12**; o executor implementa e testa com mock. O Marlon
-  cria o OAuth client Desktop e salva `dados/google_client.json`; a autorização real é
-  dele no navegador.
+- **Estado:** 🟢 **código entregue e aceito em 06/12.** Medição independente: **92/92
+  testes**; `google_agenda` importa; `/api/google/status` responde `configurado:false` sem
+  quebrar; UI com "Conectar Google" e "Adicionar esta semana ao Google"; commit
+  `75ea433` (OPENCODE-P09), push para `ctm-calendario-ics`. **Falta o OAuth real:** o Marlon
+  cria `dados/google_client.json`, autoriza a conta e testa a inserção.
 
 ---
 
