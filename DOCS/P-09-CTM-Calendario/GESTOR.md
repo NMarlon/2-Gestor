@@ -1,6 +1,6 @@
 # P-09 · Calendário CTM → ICS — caderno do gestor
 
-**Estado:** 2026-12-06 · T-P09-001 aceita (57/57; 30 eventos; `aeca068`). A captura no navegador falhou no Outlook (`Failed to fetch`): o CORS do app está correto, mas o Chromium bloqueia `fetch` de página pública para `127.0.0.1` (PNA/CSP). **T-P09-002 (header PNA + fallback por HTML colado) despachada.** T-P09-003 (captura ao vivo + importação) depende do Marlon.
+**Estado:** 2026-12-06 · T-P09-001 aceita (57/57; 30 eventos; `aeca068`). T-P09-002 **aceita** (63/63; header PNA; fallback por HTML colado; commit `37be79a`, já no GitHub). **T-P09-003 (extensão do Dia) despachada.** T-P09-004 (captura ao vivo + importação) depende do Marlon.
 
 ## Nomeação
 
@@ -59,8 +59,9 @@ controlado. O app recebe o HTML por um script de console; não automatiza login.
 | ID | O que é | Estado |
 |---|---|---|
 | T-P09-001 | MVP: servidor local, captura por script no console do navegador do Marlon, parser com a amostra real + fixtures, ICS, testes, docs e commit | ✅ aceita 29/11 17:10 |
-| T-P09-002 | Captura: header `Access-Control-Allow-Private-Network` + fallback por HTML colado na UI + script de clipboard | 🟡 despachada 06/12 |
-| T-P09-003 | Validação no navegador real (captura ao vivo) e importação do `.ics` na agenda do Marlon | ⚪ depende do Marlon |
+| T-P09-002 | Captura: header `Access-Control-Allow-Private-Network` + fallback por HTML colado na UI + script de clipboard | ✅ aceita 06/12 (63/63; `37be79a`) |
+| T-P09-003 | Extensão MV3 para o **Dia**: botão flutuante "Enviar semana para o CTM", service worker → `/api/ingest` | 🟡 despachada 06/12 |
+| T-P09-004 | Validação no navegador real (captura ao vivo) e importação do `.ics` na agenda do Marlon | ⚪ depende do Marlon |
 
 ## Perguntas abertas
 
@@ -106,8 +107,10 @@ POST 200 por `curl`), mas um navegador local não consegue `fetch` de `https://e
 para `http://127.0.0.1:8790` — **Private Network Access** e/ou CSP do Outlook. O console
 (F12) não é garantia; o texto do app que dizia isso estava errado. A correção é o header
 PNA **e** o fallback por HTML colado (same-origin), que não depende de `fetch` cross-origin.
-Automação total (sem copiar/colar) exige extensão de navegador ou navegador controlado
-(Playwright) — decisão do Marlon, fora do escopo da T-P09-002.
+Coberto na T-P09-002: header PNA + fallback por HTML colado (63/63, commit `37be79a`).
+Automação total (sem copiar/colar): o Marlon escolheu a **extensão para o Dia** em 06/12;
+T-P09-003 despachada. O navegador dele é o **Dia** (`TheBrowserCompany.Dia 1.9.0.292`),
+Chromium com extensões MV3 (`dia://extensions`).
 
 ## Entrave de canal (29/11 17:05)
 

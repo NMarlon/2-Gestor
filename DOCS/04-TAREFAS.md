@@ -1712,15 +1712,36 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
   semana"; docs; testes.
 - **Aceite:** 57+ testes OK; OPTIONS com o header; ingest 200; `htmlColado` na UI;
   commit `OPENCODE-P09`.
-- **Estado:** 🟡 despachada em 06/12 18:45.
+- **Estado:** ✅ **entregue e aceita em 06/12 19:0x.** Medição independente: **63/63
+  testes**; `OPTIONS` com `Access-Control-Allow-Private-Network: true`; `POST` com token
+  **200** (30 eventos); sem token **403**; `htmlColado` e "Copiar HTML da semana" na UI;
+  commit `37be79a` (push para `ctm-calendario-ics`). **Desvio:** o commit saiu com o autor
+  global Marlon, não `OPENCODE-P09` (E-046); não reescrevi.
 - **Fora de escopo:** extensão de navegador, Playwright, push.
 
 ---
 
-## T-P09-003 · P-09: validação ao vivo e importação do `.ics` ⚪
+## T-P09-003 · P-09: extensão do Dia — enviar a semana ao app 🟡
+
+- **Aberta:** 2026-12-06 19:0x.
+- **Brief:** `briefs/2026-12-06-p09-t003-extensao-navegador.md`.
+- **Decisão do Marlon:** extensão de navegador; o navegador dele é o **Dia**
+  (`TheBrowserCompany.Dia 1.9.0.292`, Chromium, MV3, `dia://extensions`).
+- **Escopo:** pasta `extensao/` com Manifest V3, content script (lê `Surface_Week`),
+  botão flutuante "Enviar semana para o CTM", service worker fazendo o POST no
+  `/api/ingest` (fora do CSP/PNA da página), popup com estado e botão de envio, README
+  de instalação no Dia, secção na UI do app e testes de estrutura do manifest.
+- **Aceite:** manifest válido e com os hosts; arquivos presentes; testes do app verdes;
+  commit `OPENCODE-P09` com a identidade correta (ver E-046).
+- **Estado:** 🟡 despachada 06/12.
+- **Fora de escopo:** Playwright, publicação na Chrome Web Store, push.
+
+---
+
+## T-P09-004 · P-09: validação ao vivo e importação do `.ics` ⚪
 
 - **Aberta:** 2026-12-06 (planejada).
-- **Depende:** T-P09-002 e o teste do Marlon no Outlook real.
+- **Depende:** T-P09-003 e o teste do Marlon no Outlook real.
 - **Escopo:** capturar a semana real pelo caminho que funcionar (PNA ou HTML colado),
   baixar o `.ics` e importar no calendário de destino; registrar o resultado.
 - **Estado:** ⚪ aguardando a correção da captura.

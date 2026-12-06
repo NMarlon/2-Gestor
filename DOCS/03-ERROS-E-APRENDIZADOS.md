@@ -975,3 +975,19 @@ cota free da conta acabou. O erro do provider não chega ao log do wrapper.
 `--print-logs`/`--model`. No P-09 o canal é o CLI com
 `--model opencode-go/deepseek-v4.1-flash` (plano Go). O wrapper precisa de um `-Model`
 (testar antes do próximo despacho); enquanto não tiver, chamar o CLI direto e registrar.
+
+## E-046 — Commit do executor com a identidade do Marlon
+
+**Data.** 2026-12-06, P-09, commit `37be79a`.
+
+**O erro.** O OpenCode commitou o fechamento da T-P09-002 com
+`Marlon Rebello Viana <marlonrviana@gmail.com>` — a identidade global do git — em vez de
+`OPENCODE-P09 <p09@2gestor.local>`. A mensagem tinha `(OPENCODE-P09)`, o autor não.
+
+**A causa.** O `git commit` foi chamado sem `-c user.name`/`-c user.email`; a config
+global preencheu. O brief pedia a identidade, mas o executor não a fixou no comando.
+
+**Lição.** Todo brief de commit deve trazer o comando útil completo, com
+`git -c user.name=... -c user.email=... commit`, e o aceite deve conferir
+`git log -1 --format="%an <%ae>"`. Não se corrige com `--amend` em commit alheio: registra
+(e o próximo commit usa a identidade certa).
