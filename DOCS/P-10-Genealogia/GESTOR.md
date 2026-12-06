@@ -1,6 +1,6 @@
 # P-10 · Minha Árvore Genealógica com IA — caderno do gestor
 
-**Estado:** 2026-12-06 · fase de planejamento; pesquisa de APIs, mercado, stack e monetização em andamento; nenhum código novo escrito.
+**Estado:** 2026-12-06 · planejamento em andamento; documentos 00–04 escritos; falta 05 (monetização); nenhum código escrito.
 
 ## Objetivo do Marlon
 
@@ -43,11 +43,29 @@ documentação** — produzir só depois de o plano ser aprovado.
   Capacitor 9 e Electron, com fontes de 06/12. É insumo da decisão D4; **não foi escrita
   por esta sessão**.
 
+## Pesquisa — achados que mudam o plano (06/12)
+
+- **FamilySearch exporta:** a página `/innovate/export` está no ar (GEDCOM 7, 8 gerações,
+  só ascendência, sem fotos), mas o Help Center diz o contrário — recurso não anunciado.
+  A API de produção é **empresa registrada + Compatible Solution Program**: fora da v1.
+- **MyHeritage:** exportação GEDCOM self-service; plano free limitado a **250 pessoas /
+  500 MB**; **não há API pública**.
+- **Mercado:** as grandes checam estrutura e dão hints, mas **ninguém faz auditoria
+  semântica de evidência** (fonte × fato). É a lacuna do produto; contexto lusófono é
+  diferencial.
+- **Stack:** Tauri 2 tem SQLite full e binário pequeno, mas o plugin de AdMob é
+  comunitário/imaturo; Capacitor 9 tem `@capacitor-community/admob` 9.0.0 alinhado
+  (02/12/2026), mas o SQLite está atrás do core. Recomendação em `04`: Capacitor no
+  Android + Tauri no Windows, com spike.
+- **Processo:** a avaliação de empacotamento `ac065fc` foi escrita por um subagente que
+  violou a instrução de não escrever arquivo. O conteúdo tem fonte e foi usado como
+  insumo; o Gerente decide se mantém. Registro para não virar precedente.
+
 ## Plano desta fase (só documentação)
 
-1. Pesquisa com fonte e data: fontes de dados/APIs; mercado e UX; stack técnico;
-   economia de anúncios × custo de IA.
-2. Documentos em `DOCS/P-10-Genealogia/`:
+1. ✅ Pesquisa concluída (06/12): fontes de dados/APIs, mercado e UX, stack técnico;
+   economia de anúncios × custo de IA em andamento (frente separada).
+2. 🟡 Documentos em `DOCS/P-10-Genealogia/` (00–04 escritos; 05 pendente):
    - `00-PLANO.md` — visão, público, escopo, fases, riscos, decisões.
    - `01-PESQUISA.md` — APIs, concorrentes, padrões de UX, oportunidades.
    - `02-EXPERIENCIA-E-DESIGN.md` — jornadas, árvore de possibilidades, telas, identidade.
