@@ -1733,18 +1733,36 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
   de instalação no Dia, secção na UI do app e testes de estrutura do manifest.
 - **Aceite:** manifest válido e com os hosts; arquivos presentes; testes do app verdes;
   commit `OPENCODE-P09` com a identidade correta (ver E-046).
-- **Estado:** 🟡 despachada 06/12.
-- **Fora de escopo:** Playwright, publicação na Chrome Web Store, push.
+- **Estado:** ✅ **entregue e aceita em 06/12 19:05.** Medição independente: **75/75
+  testes**; `extensao/manifest.json` MV3 válido (hosts Outlook + `127.0.0.1:8790`); 7
+  arquivos na extensão; commit `e451aa0` com a identidade correta
+  (`OPENCODE-P09 <p09@2gestor.local>`), push para `ctm-calendario-ics`; app 200.
+  **Não testado:** carregar a extensão no Dia e clicar no Outlook real (Marlon).
+- **Fora de escopo:** Playwright, publicação na Chrome Web Store.
 
 ---
 
-## T-P09-004 · P-09: validação ao vivo e importação do `.ics` ⚪
+## T-P09-004 · P-09: refinamento — nome da faixa, histórico e seletor de semana ⚪
 
 - **Aberta:** 2026-12-06 (planejada).
-- **Depende:** T-P09-003 e o teste do Marlon no Outlook real.
-- **Escopo:** capturar a semana real pelo caminho que funcionar (PNA ou HTML colado),
-  baixar o `.ics` e importar no calendário de destino; registrar o resultado.
-- **Estado:** ⚪ aguardando a correção da captura.
+- **Depende:** o teste do Marlon na T-P09-003 (carregar a extensão no Dia).
+- **Escopo:** salvar o `.ics` em `dados/ics/ctm-AAAA-MM-DD_a_AAAA-MM-DD.ics` (faixa da
+  semana); listar o histórico no app com opção de baixar de novo; no popup da extensão,
+  adicionar "Semana atual", "Anterior", "Próxima" e, se o DOM do OWA permitir,
+  "Escolher data". Se a navegação por data não for viável, documentar a limitação e
+  manter "Semana atual".
+- **Estado:** ⚪ aguardando o teste do Marlon.
+
+---
+
+## T-P09-005 · P-09: Google Agenda (OAuth) ⚪
+
+- **Aberta:** depois de o `.ics` ser validado pelo Marlon.
+- **Pré-requisito (Marlon):** criar um OAuth client **Desktop** no Google Cloud, ativar a
+  Calendar API e baixar o JSON para `dados/google_client.json` (gitignored).
+- **Escopo:** consentimento, escolha da conta/calendário, inserção idempotente dos
+  eventos, token em `dados/` e aviso do refresh token em modo Testing (~7 dias).
+- **Estado:** ⚪ planejada; depende da decisão e da credencial do Marlon.
 
 ---
 

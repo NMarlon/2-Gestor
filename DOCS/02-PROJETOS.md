@@ -291,7 +291,7 @@ hora visível se a mais nova falhar. Percentual é **do plano**, não consumo de
 | Repo | **https://github.com/NMarlon/ctm-calendario-ics** (privado, criado 29/11; `master` em `aeca068`) |
 | Objetivo do Marlon | Extrair a semana visível de um calendário colaborativo do Outlook Web (download bloqueado) e gerar um `.ics` para importar na agenda |
 | Fonte | link colaborativo do Outlook Web, com login do Marlon no navegador |
-| Estado | 🟡 06/12 — T-P09-001 aceita (57/57; 30 eventos; `aeca068`); a captura no navegador falhou por PNA/CSP — **T-P09-002 (header PNA + fallback por HTML colado) despachada**; validação/importação na T-P09-003 |
+| Estado | 🟢 06/12 — T-P09-003 aceita: extensão MV3 para o Dia (75 testes; `e451aa0`), fallback PNA/HTML colado aceito (`37be79a`); próximos: T-P09-004 (nome da faixa/histórico/seletor) e T-P09-005 (Google OAuth, depois da validação do `.ics`) |
 | Stack proposta | Python 3.11 stdlib (`ThreadingHTTPServer` + `HTMLParser`) + `icalendar`; UI vanilla em `127.0.0.1:8790`; captura por script no console do navegador padrão (sem Playwright) |
 | Papel do gestor | esta sessão, nomeada por Marlon em 29/11; sem perfil dedicado |
 | Docs do projeto | `AGENTS.md`, `DOCS/00-INDICE.md` … `06-PERGUNTAS.md` (a criar pelo executor) |

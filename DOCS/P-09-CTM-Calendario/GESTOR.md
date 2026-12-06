@@ -1,6 +1,6 @@
 # P-09 · Calendário CTM → ICS — caderno do gestor
 
-**Estado:** 2026-12-06 · T-P09-001 aceita (57/57; 30 eventos; `aeca068`). T-P09-002 **aceita** (63/63; header PNA; fallback por HTML colado; commit `37be79a`, já no GitHub). **T-P09-003 (extensão do Dia) despachada.** T-P09-004 (captura ao vivo + importação) depende do Marlon.
+**Estado:** 2026-12-06 · T-P09-003 **aceita** (75 testes; extensão MV3 para o Dia; commit `e451aa0`, já no GitHub). Próxima: T-P09-004 (nome da faixa + histórico + seletor de semana no popup). Google Agenda: T-P09-005, só depois de o `.ics` ser validado pelo Marlon.
 
 ## Nomeação
 
@@ -60,8 +60,9 @@ controlado. O app recebe o HTML por um script de console; não automatiza login.
 |---|---|---|
 | T-P09-001 | MVP: servidor local, captura por script no console do navegador do Marlon, parser com a amostra real + fixtures, ICS, testes, docs e commit | ✅ aceita 29/11 17:10 |
 | T-P09-002 | Captura: header `Access-Control-Allow-Private-Network` + fallback por HTML colado na UI + script de clipboard | ✅ aceita 06/12 (63/63; `37be79a`) |
-| T-P09-003 | Extensão MV3 para o **Dia**: botão flutuante "Enviar semana para o CTM", service worker → `/api/ingest` | 🟡 despachada 06/12 |
-| T-P09-004 | Validação no navegador real (captura ao vivo) e importação do `.ics` na agenda do Marlon | ⚪ depende do Marlon |
+| T-P09-003 | Extensão MV3 para o **Dia**: botão flutuante "Enviar semana para o CTM", service worker → `/api/ingest` | ✅ aceita 06/12 (75 testes; `e451aa0`) |
+| T-P09-004 | Refinamento local: `.ics` salvo com nome da faixa, histórico em `dados/ics/` e seletor de semana no popup | ⚪ próxima |
+| T-P09-005 | Google Agenda: OAuth, escolha da conta e inserção dos eventos | ⚪ depois do `.ics` validado |
 
 ## Perguntas abertas
 
