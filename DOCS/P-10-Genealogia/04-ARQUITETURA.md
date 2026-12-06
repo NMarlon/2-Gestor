@@ -316,7 +316,8 @@ preflight em 06/12/2026.
 - Play: conta US$ 25; conta pessoal exige 12 testadores por 14 dias antes de produção.
 - Windows: assinatura de código (HSM/Azure ~US$ 9,99/mês); SmartScreen leva tempo para
   reputação; instalador NSIS.
-- Open source: o repo já é MIT; decidir se o código do app também será.
+- **Licença:** **código fechado** (decisão de 06/12). O repo atual é MIT e o que já foi
+  publicado continua MIT; o código novo nasce em repositório privado.
 
 ---
 

@@ -85,11 +85,11 @@ paroquiais) é diferencial — as grandes são EUA/Reino Unido-centradas.
 
 | # | Decisão | Default proposto |
 |---|---|---|
-| D4 | Empacotamento | Capacitor 9 (Android) + Tauri 2 (Windows); ver `04` |
-| D7 | Editar a árvore no app? | Não na v1; só anotar/tarefas; exportar GEDCOM |
-| D8 | Nome do produto | "GenealogIA" como nome de trabalho |
-| D9 | Mercado do anúncio | Brasil primeiro; medir eCPM antes de prometer receita |
-| D10 | Código aberto? | Repo já é MIT; decidir se o app também será |
+| D4 | Empacotamento | **Em aberto** — comparação nesta conversa; recomendação no `04` |
+| D7 | Editar a árvore no app? | **Não na v1**: somente leitura + anotações/tarefas; exportar GEDCOM |
+| D8 | Nome do produto | **GenealogIA** |
+| D9 | Mercado do anúncio | **Global desde o início** (pt-BR + en) |
+| D10 | Código aberto? | **Tudo fechado** — código novo em repo privado; o que já é MIT continua MIT |
 | D11 | Preço do plano pago | Definir depois dos números de `05` |
 
 ---
@@ -189,14 +189,16 @@ criadas" e "relatórios exportados", que são sinais de valor real.
 
 ## 8. O que o DEV precisa decidir
 
-1. **Empacotamento:** aceitar Capacitor (Android) + Tauri (Windows) ou insistir em um
-   shell só (Tauri-both) com spike de anúncio?
-2. **Edição:** v1 só leitura + anotações, ou edição completa?
-3. **Nome:** GenealogIA é o nome final?
-4. **Mercado do anúncio:** Brasil primeiro ou global desde o início?
-5. **Open source:** o app inteiro é MIT ou só o núcleo?
-6. **Preço:** plano pago mensal, anual, vitalício ou só doação?
-7. **iOS:** entra no roadmap ou fica fora até haver Mac?
+**Decididas em 06/12:** nome **GenealogIA**; v1 **somente leitura + anotações/tarefas**;
+mercado **global** (pt-BR + en); **código fechado** (o repo atual é MIT e o que já foi
+publicado continua MIT; o código novo nasce em repo privado).
+
+**Em aberto:**
+
+1. **Empacotamento:** Capacitor (Android) + Tauri (Windows) ou Tauri-both com spike de
+   anúncio?
+2. **Preço:** plano pago mensal, anual, vitalício ou só doação?
+3. **iOS:** entra no roadmap ou fica fora até haver Mac?
 
 ---
 

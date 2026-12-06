@@ -19,6 +19,10 @@ documentação** — produzir só depois de o plano ser aprovado.
 | D4 | Empacotamento | **Em aberto** — pediu prós e contras de Tauri 2, PWA+TWA e Capacitor |
 | D5 | MVP | Importar GEDCOM + diagnóstico da árvore; **máximo de funções de análise** (lista de ideias a produzir, incluindo botão de detectar erros/duplicatas) |
 | D6 | Monetização | Quer planos de receita; app Android gratuito sustentado por anúncios; pesquisar custo de IA × receita de anúncio |
+| D7 | Edição | v1 **somente leitura + anotações/tarefas** |
+| D8 | Nome | **GenealogIA** |
+| D9 | Mercado | **Global desde o início** (pt-BR + en) |
+| D10 | Licença | **Tudo fechado** — código novo em repo privado; o que já é MIT continua MIT |
 
 ## Contexto já verificado (não re-investigar)
 

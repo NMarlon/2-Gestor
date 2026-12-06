@@ -168,7 +168,7 @@ Abas:
 
 - **IA:** provedor, chave (mascarada), modelo, teto de custo, "testar conexão".
 - **Privacidade:** mascarar vivos, incluir vivos na IA, exportar vivos.
-- **Idioma:** pt-BR / en.
+- **Idioma:** pt-BR + en desde a v1.
 - **Tema:** claro (padrão), escuro (fase 2).
 - **Dados:** backup, restaurar, apagar tudo.
 - **Sobre:** versão, licença, fontes.
