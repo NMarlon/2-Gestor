@@ -16,7 +16,7 @@ documentação** — produzir só depois de o plano ser aprovado.
 | D1 | Público | App público, **local-first**: dados no aparelho, sem conta nem servidor |
 | D2 | Importação v1 | Arquivo **GEDCOM/GEDZIP**; integração direta (FamilySearch OAuth) fica para fase posterior. Já existe `gedcom_to_json.py` no repo como referência |
 | D3 | IA | **Híbrido**: BYOK + modelo local opcional; Android gratuito com anúncios — economia a estudar com números |
-| D4 | Empacotamento | **Em aberto** — pediu prós e contras de Tauri 2, PWA+TWA e Capacitor |
+| D4 | Empacotamento | **Default recomendado:** Capacitor 9 (Android) + Tauri 2 (Windows); spike F1 valida; confirmação do DEV pendente |
 | D5 | MVP | Importar GEDCOM + diagnóstico da árvore; **máximo de funções de análise** (lista de ideias a produzir, incluindo botão de detectar erros/duplicatas) |
 | D6 | Monetização | Quer planos de receita; app Android gratuito sustentado por anúncios; pesquisar custo de IA × receita de anúncio |
 | D7 | Edição | v1 **somente leitura + anotações/tarefas** |

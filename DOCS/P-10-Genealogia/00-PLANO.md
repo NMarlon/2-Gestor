@@ -85,7 +85,7 @@ paroquiais) é diferencial — as grandes são EUA/Reino Unido-centradas.
 
 | # | Decisão | Default proposto |
 |---|---|---|
-| D4 | Empacotamento | **Em aberto** — comparação nesta conversa; recomendação no `04` |
+| D4 | Empacotamento | **Default recomendado:** Capacitor 9 (Android) + Tauri 2 (Windows); spike F1 valida; confirmação do DEV pendente |
 | D7 | Editar a árvore no app? | **Não na v1**: somente leitura + anotações/tarefas; exportar GEDCOM |
 | D8 | Nome do produto | **GenealogIA** |
 | D9 | Mercado do anúncio | **Global desde o início** (pt-BR + en) |
