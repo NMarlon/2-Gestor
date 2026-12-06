@@ -1698,6 +1698,35 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 
 ---
 
+## T-P09-002 · P-09: captura — PNA + fallback por HTML colado 🟡
+
+- **Aberta:** 2026-12-06 18:45.
+- **Brief:** `briefs/2026-12-06-p09-t002-captura-fallback.md`.
+- **Sintoma medido:** o Marlon tentou o bookmarklet no Outlook e recebeu
+  `CTM: falha ao enviar — Failed to fetch`. O CORS do app está correto (OPTIONS 204 +
+  `Access-Control-Allow-Origin: *`; POST 200 por `curl`), mas o navegador bloqueia
+  `fetch` de página pública para `127.0.0.1` (PNA/CSP). Reproduzido com `example.com` no
+  navegador local; o console não é garantia.
+- **Escopo:** header `Access-Control-Allow-Private-Network` no ingest; fallback na UI
+  (`textarea` + "Converter HTML colado") por POST same-origin; botão "Copiar HTML da
+  semana"; docs; testes.
+- **Aceite:** 57+ testes OK; OPTIONS com o header; ingest 200; `htmlColado` na UI;
+  commit `OPENCODE-P09`.
+- **Estado:** 🟡 despachada em 06/12 18:45.
+- **Fora de escopo:** extensão de navegador, Playwright, push.
+
+---
+
+## T-P09-003 · P-09: validação ao vivo e importação do `.ics` ⚪
+
+- **Aberta:** 2026-12-06 (planejada).
+- **Depende:** T-P09-002 e o teste do Marlon no Outlook real.
+- **Escopo:** capturar a semana real pelo caminho que funcionar (PNA ou HTML colado),
+  baixar o `.ics` e importar no calendário de destino; registrar o resultado.
+- **Estado:** ⚪ aguardando a correção da captura.
+
+---
+
 ## T-P02-020 · P-02: boot quebrado pelo Smart App Control (DLL do SQLAlchemy) ✅
 
 - **Aberta:** 2026-12-02 (ordem direta do DEV: "verifique esse bug e corrija-o").
