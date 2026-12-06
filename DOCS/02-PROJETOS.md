@@ -301,3 +301,19 @@ hora visível se a mais nova falhar. Percentual é **do plano**, não consumo de
 **Regra local:** o link colaborativo é segredo (dá acesso ao calendário). Não vai para
 git, log ou relatório; fica em `dados/config.json`, gitignored. O app escuta só
 `127.0.0.1`.
+
+---
+
+## P-10 · Minha Árvore Genealógica com IA
+
+| Campo | Valor |
+|---|---|
+| Caminho | `C:\MarlonScripts\Minha-Arvore-Genealogica-Com-IA` |
+| Repo | `https://github.com/NMarlon/Minha-Arvore-Genealogica-Com-IA` (MIT) |
+| Objetivo do Marlon | App Windows + Android, local-first, que importa a árvore (GEDCOM/GEDZIP) e roda análises de IA: qualidade, erros, duplicatas, lacunas e sugestões de pesquisa |
+| Estado | 🟡 06/12 — **só planejamento**; pesquisa de APIs, mercado, stack e monetização em andamento; nenhum código novo |
+| Stack proposta | SvelteKit (decidido pelo DEV); empacotamento Windows/Android em aberto (Tauri 2 × PWA+TWA × Capacitor) |
+| Papel do gestor | esta sessão, nomeada por Marlon em 06/12 |
+| Docs do projeto | `planning/` no repo (`Sobre GenealogIA.md`, `For AI/API do FamilySearch...`); docs novos em `DOCS/P-10-Genealogia/` |
+| Caderno | `DOCS/P-10-Genealogia/GESTOR.md` |
+| Risco principal | "Extrair do FamilySearch" depende de aprovação/certificação da API; exportação GEDCOM oficial descontinuada |

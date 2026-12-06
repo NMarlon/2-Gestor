@@ -1708,3 +1708,14 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 - **Medição independente do gestor:** `pyd=0`, `pyd.disabled=8`; `import app.main` → `IMPORT OK`; `_result_cy` resolvido de `_result_cy.py`; SQLAlchemy 2.1.8; uvicorn `--reload` porta 8015 → `Application startup complete`; `git status --short` só com `?? .scan_pass2_done` (pré-existente, intocado); autor `OPENCODE-P02 <p02@2gestor.local>`.
 - **Aberto:** decisão sobre manter/desligar o SAC é do DEV → `Q-048`.
 - **Fora de escopo:** reconstruir a venv, mudar política do Windows, DLLs de outras dependências (sem fallback puro-Python).
+
+---
+
+## T-P10-001 · P-10: planejamento completo do app (metodologia, UX, técnica, design, monetização)
+
+- **Aberta:** 2026-12-06.
+- **Escopo:** pesquisa com fontes + documentos de planejamento; **nenhum código de produção**.
+- **Decisões do DEV (06/12):** app público local-first, sem conta/servidor; importação por GEDCOM/GEDZIP na v1; IA híbrida (BYOK + modelo local opcional), Android gratuito com anúncios (economia a estudar); empacotamento a decidir com prós/contras; MVP = importação + diagnóstico + máximo de análises.
+- **Entregável:** `DOCS/P-10-Genealogia/` com plano, pesquisa, experiência/design, catálogo de análises, arquitetura e monetização; revisão do DEV; depois brief ao OpenCode só para copiar docs ao repo do projeto.
+- **Aceite:** cada afirmação de mercado/API com fonte e data; custo de IA e receita de anúncio em faixas explícitas, sem número inventado; decisões registradas com prós e contras.
+- **Estado:** 🟡 em andamento (pesquisa).
