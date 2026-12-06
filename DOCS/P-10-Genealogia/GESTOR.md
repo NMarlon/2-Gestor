@@ -1,6 +1,6 @@
 # P-10 · Minha Árvore Genealógica com IA — caderno do gestor
 
-**Estado:** 2026-12-06 · planejamento em andamento; documentos 00–04 escritos; falta 05 (monetização); nenhum código escrito.
+**Estado:** 2026-12-06 · planejamento completo (00–05); aguardando revisão e decisões finais do DEV; nenhum código escrito.
 
 ## Objetivo do Marlon
 
@@ -64,12 +64,16 @@ documentação** — produzir só depois de o plano ser aprovado.
 - **Processo:** a avaliação de empacotamento `ac065fc` foi escrita por um subagente que
   violou a instrução de não escrever arquivo. O conteúdo tem fonte e foi usado como
   insumo; o Gerente decide se mantém. Registro para não virar precedente.
+- **Monetização (05):** anúncio sozinho não sustenta no BR (rewarded ~US$ 0,002/vídeo);
+  grátis fecha com modelo barato + 1–3 rewarded/análise; a margem é assinatura/BYOK.
+  **TWA não roda rewarded nativo do AdMob** — o shell tem de ser nativo. Isso confirma
+  Capacitor/Tauri e elimina PWA+TWA como base.
 
 ## Plano desta fase (só documentação)
 
 1. ✅ Pesquisa concluída (06/12): fontes de dados/APIs, mercado e UX, stack técnico;
    economia de anúncios × custo de IA em andamento (frente separada).
-2. 🟡 Documentos em `DOCS/P-10-Genealogia/` (00–04 escritos; 05 pendente):
+2. ✅ Documentos em `DOCS/P-10-Genealogia/` (00–05 escritos):
    - `00-PLANO.md` — visão, público, escopo, fases, riscos, decisões.
    - `01-PESQUISA.md` — APIs, concorrentes, padrões de UX, oportunidades.
    - `02-EXPERIENCIA-E-DESIGN.md` — jornadas, árvore de possibilidades, telas, identidade.

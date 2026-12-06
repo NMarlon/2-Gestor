@@ -68,7 +68,7 @@ paroquiais) é diferencial — as grandes são EUA/Reino Unido-centradas.
 | Exportação | Relatório PDF/HTML; GEDCOM de volta |
 | Plataformas | Windows (Tauri 2) e Android (Capacitor 9) |
 | IA | BYOK (OpenAI/Anthropic/Gemini/OpenRouter) + Ollama local no Windows |
-| Monetização | Android grátis com anúncio rewarded; plano sem anúncio/mais IA (definir em `05`) |
+| Monetização | Android grátis com **rewarded por análise**; 3 análises/mês grátis; BYOK ilimitado; premium anual sem anúncio; números em `05` |
 
 ### 4.2 Fora do MVP
 
@@ -90,7 +90,7 @@ paroquiais) é diferencial — as grandes são EUA/Reino Unido-centradas.
 | D8 | Nome do produto | **GenealogIA** |
 | D9 | Mercado do anúncio | **Global desde o início** (pt-BR + en) |
 | D10 | Código aberto? | **Tudo fechado** — código novo em repo privado; o que já é MIT continua MIT |
-| D11 | Preço do plano pago | Definir depois dos números de `05` |
+| D11 | Preço do plano pago | Proposta em `05`: premium US$ 2,99/mês ou US$ 24,99/ano; créditos US$ 1,99/20; founder US$ 39,90 — decidir |
 
 ---
 

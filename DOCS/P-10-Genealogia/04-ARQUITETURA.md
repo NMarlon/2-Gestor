@@ -121,7 +121,7 @@ trivial com SvelteKit.
 | Android | Sim, segunda linha | **Sim, first-class** | Sim, via Chrome | Não |
 | SQLite nativo | **Sim (sql full)** | Sim (plugin atrás do core) | Não | Sim |
 | Arquivo local | Parcial (SAF) | Sim (plugin FS) | Seletor web | **Total** |
-| Anúncio nativo | Comunitário/imaturo | **AdMob 9 alinhado** | AdSense/TWA (risco) | Não se aplica |
+| Anúncio nativo | Comunitário/imaturo | **AdMob 9 alinhado** | AdSense web; rewarded nativo **não** | Não se aplica |
 | Play Store | Sim | **Sim, app normal** | Sim, com DAL | Não |
 | Tamanho | **~1–3 MB Win / 10–14 MiB APK** | WebView + assets | Mínimo | ~244 MiB |
 | Um dev solo | Médio (Rust) | **Médio-baixo** | Baixo para publicar | Médio |
@@ -145,8 +145,9 @@ provar o plugin de AdMob com anúncio de teste, consentimento UMP e receita de e
 aparelho real. Sem essa prova, o risco de receita é maior que o custo de manter dois
 shells.
 
-**O que não recomendo:** PWA+TWA como produto principal (não atende local-first) e
-Electron (não atende mobile). Podem existir como complemento, nunca como base.
+**O que não recomendo:** PWA+TWA como produto principal (não atende local-first e não
+roda rewarded nativo do AdMob) e Electron (não atende mobile). Podem existir como
+complemento, nunca como base.
 
 ---
 
@@ -268,6 +269,10 @@ preflight em 06/12/2026.
 
 ## 9. Anúncios e monetização (arquitetura)
 
+- **TWA + AdMob não funciona:** o SDK nativo do AdMob exige view nativa; o TWA é uma
+  instância do Chrome em tela cheia e só aceita **AdSense/Ad Manager web**. Para
+  rewarded, o shell tem de ser nativo (Capacitor/Tauri) com WebView + SDK. Isso elimina
+  PWA+TWA como base do plano gratuito com rewarded.
 - **AdMob 9** no Capacitor: banner discreto, interstitial em transição natural,
   **rewarded** para créditos de análise, app open opcional.
 - **UMP** obrigatório para consentimento; sem consentimento, anúncio não personalizado
