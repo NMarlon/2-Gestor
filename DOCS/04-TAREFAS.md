@@ -1751,7 +1751,7 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
   adicionar "Semana atual", "Anterior", "Próxima" e, se o DOM do OWA permitir,
   "Escolher data". Se a navegação por data não for viável, documentar a limitação e
   manter "Semana atual".
-- **Estado:** ⚪ aguardando o teste do Marlon.
+- **Estado:** ⚪ adiada; o Marlon priorizou o Google (T-P09-005).
 
 ---
 
@@ -1762,7 +1762,10 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
   Calendar API e baixar o JSON para `dados/google_client.json` (gitignored).
 - **Escopo:** consentimento, escolha da conta/calendário, inserção idempotente dos
   eventos, token em `dados/` e aviso do refresh token em modo Testing (~7 dias).
-- **Estado:** ⚪ planejada; depende da decisão e da credencial do Marlon.
+- **Brief:** `briefs/2026-12-06-p09-t005-google-agenda.md`.
+- **Estado:** 🟡 **despachada em 06/12**; o executor implementa e testa com mock. O Marlon
+  cria o OAuth client Desktop e salva `dados/google_client.json`; a autorização real é
+  dele no navegador.
 
 ---
 
