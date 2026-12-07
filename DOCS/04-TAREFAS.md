@@ -1771,6 +1771,17 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 
 ---
 
+## T-P09-006 · P-09: tutorial do Google dentro do app + upload do JSON 🟡
+
+- **Aberta:** 2026-12-06 19:4x (pedido do Marlon: o passo a passo tem de estar no app).
+- **Brief:** `briefs/2026-12-06-p09-t006-tutorial-google-ui.md`.
+- **Escopo:** tutorial de 5 passos com links dentro da seção Google; upload do
+  `client_secret.json` pela UI (rota `POST /api/google/client`, validação, gravação atômica);
+  testes e docs.
+- **Estado:** 🟡 despachada 06/12.
+
+---
+
 ## T-P02-020 · P-02: boot quebrado pelo Smart App Control (DLL do SQLAlchemy) ✅
 
 - **Aberta:** 2026-12-02 (ordem direta do DEV: "verifique esse bug e corrija-o").

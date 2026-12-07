@@ -1,6 +1,6 @@
 # P-09 · Calendário CTM → ICS — caderno do gestor
 
-**Estado:** 2026-12-06 · T-P09-005 **implementada e aceita no código** (92 testes; `google_agenda.py`; `/api/google/status` sem client não quebra; commit `75ea433`, no GitHub). **Falta o OAuth real:** o Marlon cria `dados/google_client.json` e autoriza a conta no navegador. T-P09-004 (nome da faixa + histórico + seletor) fica para depois.
+**Estado:** 2026-12-06 · T-P09-005 aceita no código (92 testes; `75ea433`, no GitHub). **T-P09-006 despachada:** o passo a passo do Google Cloud vai para dentro do app, com upload do `client_secret.json` (o Marlon não achou no README). Falta o OAuth real (JSON + autorização). T-P09-004 (nome da faixa + histórico + seletor) fica para depois.
 
 ## Nomeação
 
@@ -63,6 +63,7 @@ controlado. O app recebe o HTML por um script de console; não automatiza login.
 | T-P09-003 | Extensão MV3 para o **Dia**: botão flutuante "Enviar semana para o CTM", service worker → `/api/ingest` | ✅ aceita 06/12 (75 testes; `e451aa0`) |
 | T-P09-004 | Refinamento local: `.ics` salvo com nome da faixa, histórico em `dados/ics/` e seletor de semana no popup | ⚪ próxima |
 | T-P09-005 | Google Agenda: OAuth, escolha da conta/calendário e inserção dos eventos | 🟢 código aceito 06/12 (92 testes; `75ea433`); falta o OAuth do Marlon |
+| T-P09-006 | UI: tutorial do Google Cloud dentro do app + upload do `client_secret.json` | 🟡 despachada 06/12 |
 
 ## Perguntas abertas
 
