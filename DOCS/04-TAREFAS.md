@@ -1771,14 +1771,19 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 
 ---
 
-## T-P09-006 · P-09: tutorial do Google dentro do app + upload do JSON 🟡
+## T-P09-006 · P-09: tutorial do Google dentro do app + upload do JSON ✅
 
 - **Aberta:** 2026-12-06 19:4x (pedido do Marlon: o passo a passo tem de estar no app).
 - **Brief:** `briefs/2026-12-06-p09-t006-tutorial-google-ui.md`.
 - **Escopo:** tutorial de 5 passos com links dentro da seção Google; upload do
   `client_secret.json` pela UI (rota `POST /api/google/client`, validação, gravação atômica);
   testes e docs.
-- **Estado:** 🟡 despachada 06/12.
+- **Estado:** ✅ **entregue e aceita em 06/12.** Medição independente: **110/110 testes**;
+  tutorial “Como configurar o Google (uma vez)” e `googleClientFile` na UI;
+  `GET /dados/google_client.json` → **404**; `POST /api/google/client` com JSON sintético
+  200 e arquivo removido ao final; commit `2233d07` (OPENCODE-P09), push para
+  `ctm-calendario-ics`. **Falta:** o Marlon criar o cliente no Google Cloud, carregar o JSON
+  e autorizar.
 
 ---
 
