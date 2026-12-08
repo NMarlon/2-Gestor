@@ -1808,3 +1808,21 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 - **Entregável:** `DOCS/P-10-Genealogia/` com plano, pesquisa, experiência/design, catálogo de análises, arquitetura e monetização; revisão do DEV; depois brief ao OpenCode só para copiar docs ao repo do projeto.
 - **Aceite:** cada afirmação de mercado/API com fonte e data; custo de IA e receita de anúncio em faixas explícitas, sem número inventado; decisões registradas com prós e contras.
 - **Estado:** 🟡 em andamento (pesquisa).
+
+---
+
+## T-P01-001 · P-01: "Live" do Hermes Agent não funciona no app mobile
+
+- **Aberta:** 2026-12-08 (pedido do DEV).
+- **Sintoma:** no Mono Hermes via Tailscale, a função "Live" do compositor não inicia.
+- **Causa raiz medida:** o "Live" é o **GPT-Live** (voz full-duplex) e exige chave
+  OpenAI direta; `resolve_gpt_live_status()` devolve `available:false` com
+  `reason="no OpenAI API key"` nos perfis `manager-developer-hermes` e default.
+  Não há `OPENAI_API_KEY`/`VOICE_TOOLS_OPENAI_KEY` em `.env` algum nem entrada
+  `openai-api` no pool. O fallback `chained` também falha: `stt.provider=deepinfra`
+  sem `DEEPINFRA_API_KEY`.
+- **Decisão pendente (Q-049):** A) chave OpenAI e GPT-Live; B) sem custo, trocar STT
+  para `local`; C) os dois.
+- **Brief:** a emitir conforme a escolha.
+- **Caderno:** `P-01-Hermes-Mobile/GESTOR.md`.
+- **Estado:** 🔴 bloqueada na decisão de custo do DEV; nenhuma alteração feita no PC.

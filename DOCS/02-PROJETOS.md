@@ -11,6 +11,12 @@
 > respondeu**. O bloco abaixo é o registro de 2026-11-20, quando a API respondia
 > `200`. Estado real: arquivado, API parada. Reabrir só a pedido do Marlon.
 
+> **Reaberto em 2026-12-08 (pedido do DEV):** o "Live" do app mobile não funciona.
+> Medição do gestor: GPT-Live `available:false` no perfil `manager-developer-hermes`
+> e no default por falta de chave OpenAI; o fallback `chained` também falha porque
+> `stt.provider=deepinfra` sem `DEEPINFRA_API_KEY`. Plano A/B/C, evidência e a
+> pergunta de custo em `P-01-Hermes-Mobile/GESTOR.md` (`Q-049`).
+
 
 | Campo | Valor |
 |---|---|

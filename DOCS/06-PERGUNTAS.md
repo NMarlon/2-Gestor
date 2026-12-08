@@ -963,3 +963,24 @@ desliga o SAC, ou assina o binário; e em builds recentes do Windows 11 o SAC **
 pelo mesmo painel**, a irreversibilidade antiga não vale mais neste build. Se o DEV quiser voltar
 a ligar: Segurança do Windows → “Controle de aplicativo e navegador” → “Controle inteligente de
 aplicativos” → Ligado.
+
+---
+
+## Q-049 · P-01 (custo) · "Live" do app mobile exige chave OpenAI
+
+**Contexto:** o "Live" do compositor mobile é o **GPT-Live** (voz full-duplex). Medido em
+2026-12-08: `resolve_gpt_live_status()` devolve `available:false` com motivo `"no OpenAI API key"`
+nos perfis `manager-developer-hermes` e default; nenhuma `OPENAI_API_KEY`,
+`VOICE_TOOLS_OPENAI_KEY` ou `voice.gpt_live.api_key` em `.env`, config ou pool. O modo é
+**direct-key only** — o proxy de áudio do Nous não serve. Custo OpenAI: **US$ 0,05 por minuto de
+sessão, tempo ocioso incluso**. O fallback "chained" também está sem STT
+(`stt.provider=deepinfra` sem `DEEPINFRA_API_KEY`).
+
+**Pergunta:** habilitar o GPT-Live com uma chave OpenAI (custo por minuto) ou ficar na voz normal
+sem custo?
+
+**Opções:** (a) chave OpenAI e GPT-Live; (b) sem custo — trocar `stt.provider` para `local`
+(faster-whisper já instalado, modelo `base`/`pt`) e usar a voz normal; (c) os dois — B agora, A
+quando a chave existir.
+
+**Default:** (b) sem custo. A chave, se houver, entra por `.env` — nunca pelo chat, commit ou print.
