@@ -984,3 +984,8 @@ sem custo?
 quando a chave existir.
 
 **Default:** (b) sem custo. A chave, se houver, entra por `.env` — nunca pelo chat, commit ou print.
+
+**Aplicado (2026-12-08):** o formulário expirou; vale o default (b). `stt.provider=local` nos
+perfis default e `manager-developer-hermes`; o motor local transcreveu o WAV de teste no PC
+("Teste de voz do Hermes.", 2,65 s). **A** (GPT-Live) segue aberta — depende da chave OpenAI do
+DEV. Falta testar a voz no celular.

@@ -1,7 +1,7 @@
 # P-01 · Hermes-Mobile — caderno do gestor
 
-**Estado:** 2026-12-08 · investigação do "Live" concluída. **Nada foi alterado no PC.**
-Bloqueio: falta uma chave OpenAI; o resto do caminho está mapeado.
+**Estado:** 2026-12-08 · **B aplicado** — STT local nos dois perfis, motor testado no PC.
+GPT-Live segue bloqueado na chave OpenAI (Q-049). Docs do P-01 atualizados.
 
 ## Pedido do DEV (08/12, nas palavras dele)
 
@@ -51,9 +51,24 @@ define `voice.voice_chat_mode=gpt-live` (opcional; o app também troca), valida
 
 **C · Os dois.** B agora, para a voz funcionar hoje; A quando a chave existir.
 
+## Execução (2026-12-08)
+
+- **B foi aplicado como default** porque o formulário da Q-049 expirou sem resposta
+  (regra do workspace: default reversível e segue).
+- Briefs: `briefs/2026-12-08-p01-t001-voz-local.md` e `...-t001b-correcao-doc.md`.
+- OpenCode: commit `af46fc7` (config + docs) e `a89a75f` (correção medição x hipótese),
+  autor `OPENCODE-P01`.
+- **Medição independente do gestor:** `hermes config get stt.provider` e
+  `hermes -p manager-developer-hermes config get stt.provider` → `local`;
+  `voice.voice_chat_mode` → `chained`; transcrição local do WAV de guarda →
+  `Teste de voz do Hermes.` em **2,65 s** (`language=pt`, prob 1.0). Modelo em cache
+  (142 MB). Repo pai sem arquivo nosso fora dos commits.
+- **Não testado:** a chamada autenticada de voz a partir do celular.
+
 ## Pergunta aberta
 
-**Q-049:** qual caminho — A, B ou C? Se A/C, a chave entra por `.env`, nunca pelo chat.
+**Q-049:** A (chave OpenAI + GPT-Live) segue aberta. O default **B** já está aplicado;
+se o DEV quiser A, a chave entra por `.env`, nunca pelo chat.
 
 ## Riscos e limites
 

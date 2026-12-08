@@ -1821,8 +1821,10 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
   Não há `OPENAI_API_KEY`/`VOICE_TOOLS_OPENAI_KEY` em `.env` algum nem entrada
   `openai-api` no pool. O fallback `chained` também falha: `stt.provider=deepinfra`
   sem `DEEPINFRA_API_KEY`.
-- **Decisão pendente (Q-049):** A) chave OpenAI e GPT-Live; B) sem custo, trocar STT
-  para `local`; C) os dois.
-- **Brief:** a emitir conforme a escolha.
+- **Decisão (Q-049):** o formulário expirou; default **B** aplicado em 08/12 —
+  `stt.provider=local` nos perfis default e `manager-developer-hermes`; GPT-Live segue
+  indisponível (falta chave OpenAI). A opção A segue aberta.
+- **Briefs:** `briefs/2026-12-08-p01-t001-voz-local.md` e `...-t001b-correcao-doc.md`.
 - **Caderno:** `P-01-Hermes-Mobile/GESTOR.md`.
-- **Estado:** 🔴 bloqueada na decisão de custo do DEV; nenhuma alteração feita no PC.
+- **Estado:** 🟡 config + motor local medidos em 08/12 (WAV → "Teste de voz do Hermes.", 2,65 s).
+  **Falta:** testar a voz no celular e, se o DEV quiser GPT-Live, a chave OpenAI.
