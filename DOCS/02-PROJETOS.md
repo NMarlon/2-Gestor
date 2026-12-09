@@ -323,3 +323,19 @@ git, log ou relatório; fica em `dados/config.json`, gitignored. O app escuta s�
 | Docs do projeto | `planning/` no repo (`Sobre GenealogIA.md`, `For AI/API do FamilySearch...`); docs novos em `DOCS/P-10-Genealogia/` |
 | Caderno | `DOCS/P-10-Genealogia/GESTOR.md` |
 | Risco principal | "Extrair do FamilySearch" depende de aprovação/certificação da API; exportação GEDCOM oficial descontinuada |
+
+---
+
+## P-11 · Problema Erdős 711
+
+| Campo | Valor |
+|---|---|
+| Caminho | `C:\MarlonScripts\Problemas-Matem-ticos` |
+| Repo | **https://github.com/NMarlon/Problemas-Matem-ticos** (`master`; HEAD em 09/12 = `6f75ef6`) |
+| Objetivo do Marlon | Resolver o **problema 711** (Erdős–Pomerance): provar `max_m f(n,m) ≤ n^{1+o(1)}` |
+| Estado | 🟡 **ABERTO** (0 proof claims oficiais). 56 fases registradas (P25–P56); 11 rotas fechadas com prova em `HANDOFF.md` §2; barreira: `711 ⟹ Kakeya` (P15/P36) |
+| Papel do gestor | esta sessão, nomeada por Marlon em 09/12 |
+| Docs do projeto | `README.md` (mapa), `HANDOFF.md` (contrato de continuação — ler primeiro), `PLAN.md`, `PROGRESS.md`, `LEARNINGS.md` (M79–M120), `proofs/pNN_*.md` |
+| Caderno | `DOCS/P-11-Erdos-711/GESTOR.md` |
+| Banco de casos | `Problemas-Matem-ticos/Erdos-Resolvidos/` — princípios de Erdős resolvidos, para orientar rotas (T-P11-001) |
+| Risco principal | O 711 é moralmente equivalente a Kakeya aritmético: não é lacuna de cálculo, é parede de teoria. Não prometer prazo |
