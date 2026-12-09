@@ -4,6 +4,24 @@
 **Repo:** `C:\MarlonScripts\Problemas-Matem-ticos` (branch `master`)
 **Tipo:** documentação. **Não há código de projeto a escrever** — só um verificador de fontes.
 
+## 0.1 ADENDO — plano revisto e aprovado (build autorizado)
+
+O plano do OpenCode foi lido e aprovado em 09/12/2026, com **uma correção** e três decisões.
+
+1. **Derrogação autorizada (substitui o §2.4, trecho do apêndice):** no
+   `APENDICE-ABERTOS.md`, escreva **`2026 (OpenAI, preprint de 24/11/2026)`** — e não
+   `preprint 24/11`. O fato é o mesmo, a data já consta do próprio bloco, e sem isso o
+   gate §5.3 não passa. Esta é a **única** alteração de texto permitida em relação aos
+   blocos literais.
+2. **Mensagem de commit:** `P-11: banco de casos Erdos resolvidos (T-P11-001)`.
+3. **Verificador:** rodar com cwd = `Erdos-Resolvidos\` e, como prova extra, também da
+   raiz do repo. `PDF-SEM-EXTRATOR` conta como **não-OK** (mas `pypdf` está instalado,
+   então não deve ocorrer).
+4. **Nada além disto no repo:** não criar arquivo de plano, relatório ou log dentro do
+   repo do projeto; a evidência vai no retorno, não em arquivo novo.
+
+Confirmado o resto do plano como está. **Executar agora.**
+
 ## 0. Missão
 
 Criar a pasta `Erdos-Resolvidos/` na raiz do repo, com **12 fichas** de problemas de
