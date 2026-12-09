@@ -47,7 +47,31 @@ do 711, dentro de `Problemas-Matem-ticos`, com ponteiro na doc do 711.
 
 | Tarefa | Estado |
 |---|---|
-| T-P11-001 · Banco de casos `Erdos-Resolvidos` + ponteiro no 711 | 🟡 plano aprovado 09/12; pesquisa e brief em andamento |
+| T-P11-001 · Banco de casos `Erdos-Resolvidos` + ponteiro no 711 | 🟢 entregue 09/12 — commit `7f6362d` |
+| T-P11-001b · Verificador de fontes reprodutível (stub curl MSIX) | 🟢 entregue 09/12 — commit `9462f65` |
+
+## T-P11-001 — o que foi entregue e o que eu medi
+
+Pasta `Erdos-Resolvidos/` no repo do projeto (commit `7f6362d`, autor `OPENCODE-P11`):
+`README`, `PRINCIPIOS` (10 princípios + leitura do 711), `MATRIZ` (12 casos),
+`APENDICE-ABERTOS`, `FONTES`, `fontes.json` (32 citações) e 12 fichas em `FICHAS/`,
+mais `scripts/verificar_fontes.py`. Ponteiro inserido no `README.md` (item `0.`) e no
+`HANDOFF.md` (aviso antes do §1) do 711 — +3 e +5 linhas, nada mais.
+
+Medição minha, não relato:
+
+- 17/17 arquivos são cópia literal do brief (similaridade 1,0000); único desvio é a
+  derrogação autorizada no apêndice.
+- 12/12 fichas com as 8 seções na ordem; todos os greps de conteúdo passam.
+- Fontes: **32/32** com HTTP 200 + trecho literal presente, duas execuções seguidas,
+  `exit 0` (`curl: C:\WINDOWS\System32\curl.exe`).
+- DOIs conferidos no Crossref (título, revista, volume, páginas, ano).
+- Branch do repo é `main` (o brief dizia `master` — erro meu, sem efeito).
+
+O que **não** está garantido: as páginas podem mudar (o verificador acusa, mas não
+conserta); o caso f12 (girassol) é **preprint de 24/11/2026 sem verificação independente**;
+o "como" de quase todos os casos é reconstruído da prova, não relato do autor — está
+marcado `[inferido da prova]` nas fichas.
 
 ## Próximo passo sugerido (não executar sem ordem)
 

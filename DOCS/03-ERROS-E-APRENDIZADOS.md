@@ -991,3 +991,25 @@ global preencheu. O brief pedia a identidade, mas o executor não a fixou no com
 `git -c user.name=... -c user.email=... commit`, e o aceite deve conferir
 `git log -1 --format="%an <%ae>"`. Não se corrige com `--amend` em commit alheio: registra
 (e o próximo commit usa a identidade certa).
+
+## E-047 — Gate que depende do PATH de quem chama não é gate
+
+**Data.** 2026-12-09, P-11, commit `7f6362d`.
+
+**O erro.** O verificador de fontes do banco `Erdos-Resolvidos` foi entregue com
+`TOTAL 32 · OK 32 · EXIT=0` no relatório do OpenCode. A mesma execução, no ambiente do
+gestor, deu `OK 29 · ERRO 3 · EXIT=1`: as três URLs da Springer caíam em "desafio
+anti-bot" e o fallback `curl` morria com `WinError 5 — Acesso negado`.
+
+**A causa.** `shutil.which("curl")` resolvia para um `curl.EXE` dentro do pacote MSIX do
+Hermes (`...\WindowsApps\...\app-payload\...`), que o Windows recusa executar fora do
+pacote. No ambiente do executor o `oc-brief.ps1` reescreve o `PATH` (põe o Git for Windows
+na frente), então lá o `curl` funcionava. O aceite era reprodutível só para quem tinha
+aquele `PATH`.
+
+**Lição.** Um gate precisa passar no ambiente **de quem audita**, com o comando literal do
+brief — não no ambiente em que o executor o rodou. Ferramenta de medição não deve depender
+de resolução implícita no `PATH`: escolher binário por lista de candidatos, testar cada um,
+e descartar caminhos sob `\WindowsApps\` e `app-payload`. Quando o número do relatório
+diverge do meu, a diferença quase sempre é ambiente, não conteúdo — e é o conteúdo que
+está em jogo.
