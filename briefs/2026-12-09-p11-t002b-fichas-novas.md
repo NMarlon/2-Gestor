@@ -2,13 +2,13 @@
 
 **De:** GESTOR-P11 · **Para:** OpenCode · **Data:** 2026-12-09
 **Repo:** `C:\MarlonScripts\Problemas-Matem-ticos` · **Base:** commit `9462f65`
-**Escopo:** criar 18 fichas em `Erdos-Resolvidos/FICHAS/` e acrescentar 38 citações
+**Escopo:** criar 18 fichas em `Erdos-Resolvidos/FICHAS/` e acrescentar 41 citações
 verificadas a `Erdos-Resolvidos/fontes.json`. **Nada mais.**
 
 ## 0. Contexto já verificado (não re-investigue)
 
 - Toda citação deste brief foi medida por mim: HTTP 200 + trecho literal presente na
-  página, com normalização de acentos/ligaduras/quotes. **38 pares**, todos OK.
+  página, com normalização de acentos/ligaduras/quotes. **41 pares**, todos OK. (Os 3 últimos — f15, f24, f28 — foram verificados depois da primeira redação; não há pendente.)
 - Dois casos do material de pesquisa **ficaram de fora** por duplicidade: discrepância de
   Erdős (já é a f05) e um segundo dossiê de Erdős–Fuchs (fica só um).
 - Status declarado em cada ficha é o que a fonte sustenta. **Não promova** "anunciado"
@@ -26,7 +26,7 @@ Criar, em `Erdos-Resolvidos/FICHAS/`:
 `f25-szekeres-17-pontos.md`, `f26-hexagono-30-sat.md`, `f27-erdos-827-lean.md`,
 `f28-erdos-125-deepmind.md`, `f29-erdos-1051-aletheia.md`, `f30-erdos-1196-gpt.md`.
 
-Editar **só** `Erdos-Resolvidos/fontes.json` (acrescentar 38 objetos ao final do array,
+Editar **só** `Erdos-Resolvidos/fontes.json` (acrescentar 41 objetos ao final do array,
 mantendo os 32 existentes intactos).
 
 ## 2. Template (idêntico ao das f12 primeiras)
@@ -1067,6 +1067,10 @@ matemáticos. As fontes não dizem qual prompt exato produziu a prova.
 ```
 
 ---
+
+## 0.1 Plano aprovado
+
+A dúvida foi respondida: **os 41 entram**, e os 3 que faltavam já foram medidos por mim (f15, f24, f28 — todos OK). O `fontes.json` final tem **73** objetos. Mantenha a estratégia de um único `edit` ancorado no último objeto, e o `documento` `json.load` conferindo 73.
 
 ## 3. `fontes.json` — acrescentar 41 objetos
 
