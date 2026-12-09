@@ -4,6 +4,14 @@
 **Repo:** `C:\MarlonScripts\Problemas-Matem-ticos` · **Commit anterior:** `7f6362d`
 **Escopo:** **um arquivo** — `Erdos-Resolvidos/scripts/verificar_fontes.py`. Nada mais.
 
+> **PLANO APROVADO em 09/12/2026 — executar agora.** O plano do OpenCode (função
+> `escolher_curl()` acima de `baixar_curl`, candidatos com probe de `curl --version`,
+> filtro duro em `\WindowsApps\`/`app-payload`, linha `curl: <caminho>` em stderr) está
+> aceito. Duas exigências extras: (a) se o `curl` do System32 falhar em TLS/`--compressed`,
+> **não** contorne silenciosamente — reporte; (b) se o teste negativo do §3.2 não provar
+> nada por causa da conversão de `PATH` do Git Bash, use o caminho alternativo e **diga**
+> no relatório que usou.
+
 ## 1. O defeito, medido
 
 Você reportou `TOTAL 32 · OK 32 · EXIT=0`. Eu rodei o mesmo comando, no mesmo repo,
