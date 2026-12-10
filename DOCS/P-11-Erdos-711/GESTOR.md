@@ -53,6 +53,21 @@ do 711, dentro de `Problemas-Matem-ticos`, com ponteiro na doc do 711.
 | T-P11-002c · 30 princípios + `NAO-USADOS.md` | 🟢 entregue 09/12 — commit `bfd2534` |
 | T-P11-003 · Ataque P57–P60 com os princípios não usados | 🟢 entregue 09/12 — commit `4d6def3` + `505ac42` |
 
+## T-P11-011 — P66: por que a série cancela (medido por mim, 10/12 01h45)
+
+- **P66-1 REFUTADA:** a mediana de `T4/T3` nos 31 densos é **0,167** (0,247 entre os 18 com
+  `T4 > 0`) — eu esperava ≥ 0,50. **A série decai**, não cancela de forma uniforme.
+- **P66-2 CONFIRMADA (19/19):** nos esparsos, `T3 = T4 = 0`. A união é de dois termos, mesmo.
+- **P66-3 CONFIRMADA mas degenerada:** dispara em `k=1` (`T2/T1 ≥ 0,56`) em 31/31 — a letra
+  passa, o conteúdo não mede cancelamento de ordem alta. **Terceira predição mal desenhada da
+  noite** (E-056); o dado útil está nos extremos:
+  - **cancelam forte (`T4/T3 ≥ 0,50`): 5 densos** — `gran-31`, `gran-34`, `gran-35`,
+    `komi-44`, `komi-46`;
+  - **decaem:** os outros 26.
+- **Consequência:** truncar em ordem 4 serve para o grosso (19/31), **não** serve para 12 (que
+  precisam de `k ≥ 5`) e o ninho `gran-31/34/35 + komi-41/44/46` continua exigindo invariante
+  global.
+
 ## T-P11-008/009 — P63 e P64 (medidos por mim, 10/12 01h)
 
 **P63 — de que o violador perde.**
