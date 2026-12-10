@@ -47,6 +47,25 @@ alta no caminho.
 Se `ρ ≥ 0,30` em ≥ 20/50 → ordens altas pesam, truncar não é legítimo, e a rota viva é a de
 FGKT (segunda camada aleatória), não a contagem exata.
 
+## 2.1 Decisões do plano aprovadas (10/12 00h25)
+
+1. **Convenção de `T_2`.** `T_2 = Σ_t C(κ(t),2)` conta pares **não-ordenados**; o `P` do P59 é
+   ordenado, logo `P = 2·T_2`. O número comparável a 0,692 é **`2T2/D`**, não `T2/D`. Use
+   `2T2/D` e diga a convenção em uma linha no `.md`.
+2. **Custo:** medido, `Σ|A_d| ≤ 3 210` e `Σ H/d ≤ 2 729` — **50/50 computáveis** em ~0,1 s cada.
+   O corte `H > 3·10⁶` **não se aplica**; rode os 50. (O corte fica no código apenas como
+   salvaguarda, e se disparar, o `.md` diz.)
+3. **Regra de decisão — declarada agora, antes do resultado final:** as predições do §2
+   mantêm-se como estão e serão reportadas **como refutadas** se não atingirem 45/50. O plano
+   já mediu `ρ ≤ 0,30` em 33/50 e erro `≤ 5%` em 33/50, então o veredito será
+   `P62-1 REFUTADA (33/50) · P62-2 REFUTADA (33/50)`. **Não** se ajusta a predição.
+4. **O que fazer com o empate (é o achado, não um problema):** os 17/50 que não decaem rápido
+   são a informação. Acrescente ao script e ao `.md` a **estratificação por família** (extremos,
+   campeões, grandes, Kominers) com `ρ` mediano, erro mediano e `2T2/D` por família. A conclusão
+   passa a ser: *a redução à cota de `T_2` é legítima na família X e não na família Y* — e a
+   próxima fase ataca a família em que é legítima.
+5. `U = len(Γ)` e `S_3 = T1 − T2 + T3` sem crivo separado: aprovado.
+
 ## 3. Método (e o custo, que é o risco)
 
 `κ(t)` por crivo de múltiplos: para cada `d ∈ S`, somar 1 em `t = d, 2d, 3d, … ≤ H`.
