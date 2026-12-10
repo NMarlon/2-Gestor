@@ -86,6 +86,12 @@ do 711, dentro de `Problemas-Matem-ticos`, com ponteiro na doc do 711.
 - O próprio executor classificou o teste como **quase tautológico** (a caixa é o complementar
   exato das arestas de P41). Vale como consistência, **não** como evidência independente.
 
+**Achado do P64, verificado por mim no `data/p64_janela.json`:** **9 dos 50** violadores
+satisfazem `q = 6κ` **exatamente** (todos `κ = 1`, `q = 6`, `u ≈ 1,88–2,5`). A condição R4 da
+janela CK é `q ≤ 6κ` (ou `q < 6κ`, conforme a leitura); esses 9 estão **na aresta**. Ou seja: a
+fronteira do problema é o **caso de igualdade** da cota conhecida — o único que uma cota estrita
+não cobre. É o alvo mais bem definido que a noite produziu.
+
 **Fronteira em uma frase (é o que fica para a próxima sessão):** os violadores têm densidade de
 sobra e erram por **uma posição** no `H` crítico; nos casos densos os termos de inclusão-exclusão
 são enormes e quase se cancelam (`R` até 239× o déficit). Provar exige controlar esse
