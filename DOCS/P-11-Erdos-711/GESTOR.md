@@ -53,6 +53,29 @@ do 711, dentro de `Problemas-Matem-ticos`, com ponteiro na doc do 711.
 | T-P11-002c · 30 princípios + `NAO-USADOS.md` | 🟢 entregue 09/12 — commit `bfd2534` |
 | T-P11-003 · Ataque P57–P60 com os princípios não usados | 🟢 entregue 09/12 — commit `4d6def3` + `505ac42` |
 
+## T-P11-008/009 — P63 e P64 (medidos por mim, 10/12 01h)
+
+**P63 — de que o violador perde.**
+- `T1/q ≥ 1,00` em **50/50** → densidade nunca é o problema; somando as densidades sempre passa
+  de `q`. Predição P63-1 **confirmada**.
+- `D = 1` em **50/50** → mas isso é **definição** do `H` crítico, não descoberta (E-056 de novo:
+  a predição `D/q ≤ 0,10` media `1/q`, ou seja, tamanho de `q`, não finura). **Refutada.**
+- `R/D ≥ 0,15` nos 31 densos, em **31/31**, com `R/D` chegando a **239** (Kominers). Predição
+  P63-3 **confirmada**. Tradução: a correção de ordem ≥3 é **muito maior** que o déficit.
+  A inclusão-exclusão sofre **cancelamento quase total** — é esse o obstáculo, não a densidade.
+
+**P64 — os 50 contra a janela k=4.**
+- **0/50 dentro**, nas duas leituras de constante (conservadora e literal). Predição P64-1
+  **confirmada**; P64-2 **refutada** (a cláusula que reprova todos é `C2`, a de densidade, não a
+  de `L`/`M`). Margem mediana: C1 1,354 · C2 0,333 · C3 0,901.
+- O próprio executor classificou o teste como **quase tautológico** (a caixa é o complementar
+  exato das arestas de P41). Vale como consistência, **não** como evidência independente.
+
+**Fronteira em uma frase (é o que fica para a próxima sessão):** os violadores têm densidade de
+sobra e erram por **uma posição** no `H` crítico; nos casos densos os termos de inclusão-exclusão
+são enormes e quase se cancelam (`R` até 239× o déficit). Provar exige controlar esse
+cancelamento — não a densidade, não a estrutura dos primos, não o `gcd`.
+
 ## T-P11-007 — P62: inclusão-exclusão (medido por mim, 10/12 00h35)
 
 **Predições declaradas antes:** `ρ = T3/T2 ≤ 0,30` em ≥45/50 e erro do truncamento `|U−S3|/U ≤ 5%`
