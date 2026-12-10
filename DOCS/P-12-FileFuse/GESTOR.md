@@ -1,6 +1,6 @@
 # GESTOR — P-12 FileFuse (app desktop)
 
-**Estado:** 2026-12-10 12:55 · feedback corrigido de ponta a ponta: endpoint no ar e medido (T-P12-001a) e app commitado e compilado (T-P12-001b). Falta o teste visual da UI e a decisão sobre release.
+**Estado:** 2026-12-10 15:20 · feedback corrigido e validado pela UI (clique real → "Feedback enviado" e linha no banco). Restam decisões do DEV: release, toolchain instalado e `planning/` fora do git.
 
 > Número **provisório**: este projeto não tinha caderno nem `P-XX` em `02-PROJETOS.md`.
 > P-12 é o primeiro livre depois de P-11. O Gerente confirma na próxima auditoria.
@@ -101,9 +101,16 @@ qualquer HTTP** e nada é enviado.
 tela principal, `appwindow.slint:1044`), mas a view mostra `feedback-status-message`, que
 nenhum código alimenta (`grep set_feedback_status_message` = 0).
 
-Correção briefada em T-P12-001c: `<=>` nos 5 campos de dados e o status do feedback
-escrito em `feedback-status-message`. `FeedbackWindow` legado (linha 3105 e handlers em
-`main.rs` ~2100) fica fora de escopo — dívida registrada.
+Correção T-P12-001c entregue no commit `8407d01` (`OPENCODE-P12`): 5 bindings `<=>` em
+`ui/appwindow.slint` e 3 chamadas para `feedback-status-message` em `src/main.rs`.
+
+**Medido depois do fix, com clique real de mouse no binário novo:**
+- `cargo test`: 67 passaram, 1 ignorado (o teste real), + 39 + 2 + 2 nos demais alvos.
+- preencher Título e Descrição → botão habilita → clique em "Enviar feedback" →
+  a view volta para a main com **"Status: Feedback enviado. Obrigado por ajudar o
+  FileFuse!"** e o banco foi de **3 para 4 linhas**.
+- O `FeedbackWindow` legado (`appwindow.slint:3105`, handlers em `main.rs`) continua no
+  repo sem uso — dívida registrada, fora do escopo.
 
 ## Execução — T-P12-001b (app), concluída em 10/12
 

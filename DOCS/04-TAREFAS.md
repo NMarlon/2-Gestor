@@ -1847,6 +1847,11 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 - **T-P12-001b (app) — CONCLUÍDA em 10/12:** commit `aa53caa` (`OPENCODE-P12`);
   `cargo test` 39 verdes; teste real no endpoint `Ok`; banco em 2 linhas; binário em
   `target/release/filefuse.exe`. Falta o teste visual da UI (clique) e a decisão de release.
+- **T-P12-001c (UI) — CONCLUÍDA e validada pelo gestor em 10/12:** commit `8407d01`;
+  a FeedbackView usava bindings one-way e o Rust lia os campos vazios (o clique falhava
+  na validação sem mostrar nada). Correção: `<=>` nos 5 campos e status em
+  `feedback-status-message`. Clique real no binário novo → "Feedback enviado" na barra e
+  banco de 3 para 4 linhas.
 - **Riscos abertos:** Rust/SDK/Build Tools instalados na máquina pelo executor;
   `planning/frases_bemvindo.json` exigido por `include_str!` e fora do git — checkout limpo
   não compila.
