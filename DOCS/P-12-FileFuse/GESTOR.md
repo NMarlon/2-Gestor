@@ -1,6 +1,6 @@
 # GESTOR — P-12 FileFuse (app desktop)
 
-**Estado:** 2026-12-10 11:00 · endpoint de feedback no ar e gravando (T-P12-001a, `38212bb`, publicado); app em build (T-P12-001b).
+**Estado:** 2026-12-10 12:55 · feedback corrigido de ponta a ponta: endpoint no ar e medido (T-P12-001a) e app commitado e compilado (T-P12-001b). Falta o teste visual da UI e a decisão sobre release.
 
 > Número **provisório**: este projeto não tinha caderno nem `P-XX` em `02-PROJETOS.md`.
 > P-12 é o primeiro livre depois de P-11. O Gerente confirma na próxima auditoria.
@@ -81,6 +81,34 @@ elas. O banco `marlo470_filefuse` e a tabela `feedback` são inofensivos se o en
 
 **O que não foi testado:** `429` (exigiria 6 POSTs e sujaria a tabela), `413` (corpo > 8 KB)
 e `405` ficaram por revisão de código; `php -l` não roda nesta máquina (PHP ausente).
+
+## Execução — T-P12-001b (app), concluída em 10/12
+
+| Item | Resultado medido |
+|---|---|
+| Commit | `aa53caa` · `OPENCODE-P12 <p12@2gestor.local>` · 23 arquivos, +183/−225 |
+| `cargo test` | 39 passed, 0 failed (bin principal) + 2 e 2 (signer/updater) |
+| `grep telegram` em `src/` e `ui/` | 0 |
+| `grep error_telegram` em `locales/` | 0 |
+| Binário | `target/release/filefuse.exe`, 22.637.056 B, 12:48 |
+| Banco após o teste real | `GET` com token → `{"ok":true,"linhas":2}` |
+| UI | **não exercitada**: exige clique na janela; pendente |
+
+O executor errou o mapeamento na primeira tentativa (categorias em inglês → `400`), corrigiu
+e o teste real passou. O detalhe técnico do erro vai ao `troubleshooting`; a tela mostra
+`feedback::user_message()` — `error_send` para rede/400/413/5xx e `error_send_rate` para `429`.
+
+## Riscos novos (10/12)
+
+- **Toolchain instalado na máquina.** O executor instalou Rustup (11:13), Windows SDK
+  10.0.18362 e 10.0.26100 e VS Build Tools 2022 para compilar. `C:\Users\Marlon\.cargo\bin`
+  já está no PATH do usuário. Nada foi desinstalado.
+- **`planning/frases_bemvindo.json` fora do git.** `src/phrase_engine.rs:9` usa
+  `include_str!("../planning/frases_bemvindo.json")`; o arquivo (1,2 MB) **nunca esteve**
+  no git e agora está só na máquina, protegido por `.git/info/exclude`. Checkout limpo
+  **não compila**. O executor o restaurou a partir do binário 0.2.1 (3.096 frases) para
+  conseguir compilar. Decisão necessária: versionar o arquivo ou gerá-lo no build.
+- A linha `[TESTE P12] app` fica na tabela junto com a `[TESTE P12]` do gestor.
 
 ## Plano da T-P12-001b (app) — em execução
 

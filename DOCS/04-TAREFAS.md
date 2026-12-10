@@ -1844,10 +1844,12 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 - **T-P12-001a (site) — CONCLUÍDA e publicada:** commit `38212bb` (`OPENCODE-P12`);
   deploy 96 arquivos; setup cria `feedback`; `POST` válido → `201`; `GET` com token →
   `{"ok":true,"linhas":1}`; `POST {}` → `400`; `GET` sem token → `404`.
-- **T-P12-001b (app) — em andamento:** `src/feedback.rs` sem Telegram e POST no endpoint;
-  `feedback.error_send`/`error_send_rate`; status em `Theme.error`; docs e
-  `telegram_config.example.json` removido. Aceite: `cargo test`, teste `#[ignore]` real,
-  `cargo build --release`, commit `OPENCODE-P12`.
+- **T-P12-001b (app) — CONCLUÍDA em 10/12:** commit `aa53caa` (`OPENCODE-P12`);
+  `cargo test` 39 verdes; teste real no endpoint `Ok`; banco em 2 linhas; binário em
+  `target/release/filefuse.exe`. Falta o teste visual da UI (clique) e a decisão de release.
+- **Riscos abertos:** Rust/SDK/Build Tools instalados na máquina pelo executor;
+  `planning/frases_bemvindo.json` exigido por `include_str!` e fora do git — checkout limpo
+  não compila.
 - **Caderno:** `DOCS/P-12-FileFuse/GESTOR.md` (medições e rollback).
-- **Estado:** 🟡 a no ar; b em build.
+- **Estado:** 🟢 correção entregue e medida; fecha quando o DEV validar a UI.
 
