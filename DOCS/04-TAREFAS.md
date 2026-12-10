@@ -1831,20 +1831,23 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 
 ---
 
-## T-P12-001 · P-12: feedback do FileFuse não envia — trocar transporte para Supabase
+## T-P12-001 · P-12: feedback do FileFuse não envia — endpoint próprio + app
 
 - **Aberta:** 2026-12-10 (pedido do DEV: "clico em enviar e não faz nada").
 - **Causa raiz medida:** `src/feedback.rs` exige `telegram_config.json` (gitignored, ausente
   na máquina, no zip 0.2.1 e sem env var) e falha antes de qualquer HTTP. Segundo defeito:
   a mensagem de falha usa `feedback.return_error` = "Não foi possível retornar ao aplicativo
   principal.", em verde — o usuário lê como "nada".
-- **Decisão do DEV (10/12):** destino = **Supabase**, tabela `filefuse_Feedback`, mesma
-  chave publishable da telemetria. Telegram descartado (token no binário).
-- **Entregável:** `src/feedback.rs` sem código do Telegram; mensagem de erro própria;
-  docs do repo atualizados; SQL da tabela + policy INSERT-only em `DOCS/`; commit.
-- **Aceite:** `cargo test` verde; POST real → HTTP 201; `grep` sem `telegram_config` no
-  `src/`; falha visível e legível na tela; commit no repo do projeto.
-- **Depende de:** acesso do DEV ao SQL Editor do Supabase (`Q-050`) para criar a tabela.
-- **Caderno:** `DOCS/P-12-FileFuse/GESTOR.md`.
-- **Estado:** 🟡 diagnóstico fechado; plano aguardando liberação do DEV.
+- **Decisão do DEV (10/12):** destino = banco MySQL `marlo470_filefuse` da HostGator, via
+  endpoint PHP no site (`POST /api/feedback.php`). Telegram descartado (token no binário);
+  Supabase descartado pelo DEV depois de ver a opção.
+- **T-P12-001a (site) — CONCLUÍDA e publicada:** commit `38212bb` (`OPENCODE-P12`);
+  deploy 96 arquivos; setup cria `feedback`; `POST` válido → `201`; `GET` com token →
+  `{"ok":true,"linhas":1}`; `POST {}` → `400`; `GET` sem token → `404`.
+- **T-P12-001b (app) — em andamento:** `src/feedback.rs` sem Telegram e POST no endpoint;
+  `feedback.error_send`/`error_send_rate`; status em `Theme.error`; docs e
+  `telegram_config.example.json` removido. Aceite: `cargo test`, teste `#[ignore]` real,
+  `cargo build --release`, commit `OPENCODE-P12`.
+- **Caderno:** `DOCS/P-12-FileFuse/GESTOR.md` (medições e rollback).
+- **Estado:** 🟡 a no ar; b em build.
 

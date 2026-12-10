@@ -1,6 +1,6 @@
 # GESTOR — P-12 FileFuse (app desktop)
 
-**Estado:** 2026-12-10 · bug do feedback diagnosticado na fonte; correção desenhada (Supabase), aguardando tabela no Supabase e liberação do DEV para o plano do OpenCode.
+**Estado:** 2026-12-10 11:00 · endpoint de feedback no ar e gravando (T-P12-001a, `38212bb`, publicado); app em build (T-P12-001b).
 
 > Número **provisório**: este projeto não tinha caderno nem `P-XX` em `02-PROJETOS.md`.
 > P-12 é o primeiro livre depois de P-11. O Gerente confirma na próxima auditoria.
@@ -51,37 +51,61 @@ Caminho que funciona hoje: "Enviar por e-mail" (mailto para
 
 ## Decisão do DEV (10/12)
 
-Destino do feedback: **Supabase** — tabela nova `filefuse_Feedback`, mesma chave
-publishable que a telemetria já usa (`src/analytics.rs:14`). Leitura pelo dashboard.
+Destino do feedback: **banco MySQL da hospedagem HostGator**, não Supabase. O DEV forneceu
+`marlo470_filefuse` (user `marlo470_hermes-tf-filefuse`, host `localhost`, senha = a de
+`TF_DB_PASS` do `.env` do site). O caminho técnico é um **endpoint PHP no site**
+`https://techfinder.dev.br/api/feedback.php`, porque o app não pode carregar credencial de
+banco nem falar MySQL direto.
 
-## Plano da T-P12-001
+## Execução — T-P12-001a (site), concluída em 10/12
 
-1. **DEV (manual):** colar o SQL da tabela `filefuse_Feedback` (colunas espelhando o
-   troubleshooting + `category`, `title`, `sender_email`, `description`) e a policy de
-   INSERT-only no SQL Editor do projeto Supabase `xjleifsdjbccepfljhbn`.
-2. **OpenCode:** trocar o transporte em `src/feedback.rs` — Telegram → Supabase, mesma
-   chave e headers do analytics; `user_id_uuidv4` do `user_identity`; `app_version` do
-   `CARGO_PKG_VERSION`; `locale`/`os` do próprio app. Remover o código do Telegram.
-3. **OpenCode:** corrigir a mensagem de status — chave nova `feedback.error_send` nos
-   locales (18 arquivos), falha em cor de erro, sucesso em verde.
-4. **OpenCode:** atualizar `DOCS/01-NOTAS-CERTIFICACAO.md`, `README.md` e `PENDENCIAS.md`
-   (o feedback deixa de depender de token).
-5. **Aceite:** `cargo test` verde; `POST` real devolve HTTP 201; grep sem
-   `telegram_config` no `src/`; mensagem de falha legível; commit no repo do projeto.
+| Item | Resultado medido |
+|---|---|
+| Plano do OpenCode | aprovado com 9 decisões (413, 429, `config.example.php`, sem `?alvo=`) |
+| Commit | `38212bb` · `OPENCODE-P12 <p12@2gestor.local>` · 7 arquivos, +452/−8 |
+| Deploy | `deploy.py --upload --remote-dir /` → 96 arquivos, 1.754.803 B |
+| Baseline | home `200`; `/api/feedback.php` `404` (não existia) |
+| `GET /api/setup.php` com `X-Token` | `ok:true`, `filefuse.feedback: {garantida:true, linhas:0}` |
+| `GET /api/feedback.php` sem token | `404` (não confirma existência) |
+| `POST {}` | `400` |
+| `POST` válido (`[TESTE P12]`) | `201` |
+| `GET /api/feedback.php` com token | `{"ok":true,"linhas":1}` |
+| Home depois | `200` |
+
+A linha `[TESTE P12]` fica na tabela `feedback` como prova; pode ser apagada no phpMyAdmin
+(`DELETE FROM feedback WHERE titulo LIKE '[TESTE P12]%'`).
+
+**Rollback do endpoint:** apagar `api/feedback.php` no servidor (FTP) e refazer o deploy
+anterior; `api/config.php` volta ao conteúdo sem as chaves `ff_db_*` no próximo upload sem
+elas. O banco `marlo470_filefuse` e a tabela `feedback` são inofensivos se o endpoint sumir.
+
+**O que não foi testado:** `429` (exigiria 6 POSTs e sujaria a tabela), `413` (corpo > 8 KB)
+e `405` ficaram por revisão de código; `php -l` não roda nesta máquina (PHP ausente).
+
+## Plano da T-P12-001b (app) — em execução
+
+1. `src/feedback.rs` reescrito: sai o Telegram inteiro; entra POST para o endpoint, com
+   `submit_at()` para teste local e `#[ignore] envio_real_ao_endpoint` para o teste real.
+2. `src/main.rs` + `ui/appwindow.slint`: `feedback.error_send` na falha e status em
+   `Theme.error`, não em verde.
+3. `locales/*.yml` (18): saem as 5 `error_telegram*`, entram `feedback.error_send` e
+   `feedback.error_send_rate`.
+4. `DOCS/01-NOTAS-CERTIFICACAO.md` atualizado; `telegram_config.example.json` removido.
+5. **Aceite:** `cargo test` verde; teste real → `Ok`; `grep telegram` em `src/` e `ui/` = 0;
+   `cargo build --release`; commit `OPENCODE-P12`.
 6. **Fora de escopo:** publicar release, mudar a Store, mexer na telemetria.
 
 ## Riscos
 
-- **Spam na tabela:** chave publishable é pública por desenho; a policy de INSERT-only
-  impede leitura, não impede POST em massa. Aceitável para o volume do app; se crescer,
-  rate limit no cliente ou endpoint com token.
+- **Spam na tabela:** o endpoint não tem token; o limite de 5/hora por hash de IP é a única
+  barreira. Aceitável para o volume do app; se crescer, captcha ou fila no servidor.
 - **Sem fila offline:** feedback perdido se a rede cair. Registrado como próximo passo,
   não entra nesta tarefa.
 - **A build instalada em casa é a 0.2.1 (24/09).** Qualquer teste do executável novo exige
-  `cargo build --release` e rodar o binário do `target/`.
+  `cargo build --release`; o binário sai do `target/`, não do zip.
 
 ## Perguntas abertas
 
-- **Q-050 (DEV):** o Marlon tem acesso ao SQL Editor do Supabase
-  `xjleifsdjbccepfljhbn`? Sem isso a tabela não existe e o passo 1 trava.
 - Publicar release nova (0.3.0) e atualizar o site: decidir depois do aceite, é ato do DEV.
+- Apagar a linha `[TESTE P12]` da tabela depois do aceite (phpMyAdmin) — ação do DEV ou
+  ficar como registro de teste.
