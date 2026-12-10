@@ -1161,3 +1161,26 @@ exatamente o que a regra 2 do `AGENTS.md` proíbe.
 brief não pede, **há outro escritor**, (c) se existir página no ar, `curl` nela antes de
 planejar, porque o que está publicado pode não ser o que está no repo. Dois escritores no
 mesmo repo não se resolvem com rebase: resolve-se parando e perguntando de quem é a vez.
+
+## E-056 — Predição que se deduz da definição não testa nada
+
+**Data.** 2026-12-09/10, P-11, briefs T-P11-007 e T-P11-008.
+
+**Duas vezes na mesma noite:**
+
+1. **P62:** previ "`S_2 < U` em ≥45 dos 50". Mas `S_2 ≤ U` é a desigualdade de **Bonferroni** —
+   vale sempre, para qualquer conjunto. A predição não podia falhar; mediria zero.
+2. **P63:** previ "nos esparsos, `T2 > T1−q`". No regime esparso `U = T1−T2` por identidade,
+   logo violar **é** `T2 > T1−q`. Era a definição de violador reescrita, não uma conjectura.
+
+**Como soa na hora:** as duas pareciam específicas, com número e limiar. É o formato de uma
+predição; não o conteúdo.
+
+**A causa.** Escrevi a predição a partir do mecanismo que eu esperava confirmar, sem perguntar
+"existe mundo em que isso dê falso?". Se a resposta é "não, por construção", não é predição.
+
+**Lição.** Antes de declarar uma predição, tentar refutá-la **no papel**: se ela sai de uma
+identidade já estabelecida (Bonferroni, inclusão-exclusão, definição de violador), é teorema, não
+predição — e não entra no brief. O teste rápido: *qual número medido faria essa frase ficar
+falsa?* Se não houver nenhum, reescrever. A segunda versão do P63 (`R/D ≥ 0,15` nos densos) é
+uma predição de verdade: podia dar 0,02 e derrubar a leitura.
