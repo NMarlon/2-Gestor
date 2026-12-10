@@ -106,10 +106,28 @@ inclusive o teste da janela — o gestor briefa e mede, não clica.
 `i-slint-backend-testing = "=1.17.1"` + `id:` nos widgets, com `build.rs` emitindo debug
 info só fora de release (release continua sem overhead). Rodou 2× sem instabilidade.
 
-## T-P12-002b — Site (em execução)
+## T-P12-002b — Site (concluído em 10/12)
 
-Brief aprovado: 7 ocorrências de `0.2.1` na página do FileFuse, hash exibido na página
-(`f78689b5…` → `02eb10d5…`), upload do zip em `/baixar/` por FTP e deploy do site.
+Commit `f8c241b` (`OPENCODE-P12`), só `FileFuse/index.html`. Medido no ar:
+
+| Verificação | Resultado |
+|---|---|
+| `HEAD /baixar/FileFuse-v0.2.2-windows-x64.zip` | `200`, `Content-Length: 14088435` |
+| SHA256 do zip baixado do site | `02eb10d5e8c2c3f5419086e1c684f5081591b6011fd8244c852b67879def2498` (= local) |
+| `grep -c "0.2.1"` na página | 0 (uma leitura intermediária deu 1 por cache; a página salva tem 0) |
+| `grep -c "0.2.2"` | 19 |
+| `grep -c "02eb10d5"` | 1 |
+| Home | `200` |
+
+O zip da 0.2.1 continua em `/baixar/` para rollback.
+
+## T-P12-002c — Versionar o catálogo de frases (em execução)
+
+O workflow `Release Windows` falhou no `cargo test`:
+`couldn't read src\../planning/frases_bemvindo.json`. O arquivo (1.228.101 B, 3.096 frases)
+nunca esteve no git; o DEV não respondeu ao formulário em 10 min, então apliquei o default
+reversível e registrado: **versionar o arquivo** e mover só a tag `v0.2.2` para o novo
+commit (o Release nunca foi publicado). Reverter = `git rm --cached` + `git tag -f` de volta.
 
 ## T-P12-001c — por que "não acontece nada" (reproduzido em 10/12)
 

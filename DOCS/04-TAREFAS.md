@@ -1852,6 +1852,15 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
   na validação sem mostrar nada). Correção: `<=>` nos 5 campos e status em
   `feedback-status-message`. Clique real no binário novo → "Feedback enviado" na barra e
   banco de 3 para 4 linhas.
+- **T-P12-002a (release 0.2.2) — CONCLUÍDA em 10/12:** commit `e15a73e`, tag `v0.2.2`
+  no origin, zip de 14.088.435 B (`02eb10d5…2498`), teste de UI
+  `feedback_ui_envia_pela_janela` verde. O Release no GitHub falhou no CI por falta do
+  `planning/frases_bemvindo.json` (nunca versionado) — T-P12-002c corrige.
+- **T-P12-002b (site) — CONCLUÍDA e medida:** commit `f8c241b`; página sem `0.2.1`,
+  zip no ar com `Content-Length 14088435` e hash idêntico ao local; home `200`.
+- **T-P12-002c (catalogo de frases) — em execução:** versiona o arquivo (1,2 MB, 3.096
+  frases) e move só a tag `v0.2.2`; default reversível aplicado porque o formulário ao DEV
+  expirou.
 - **Riscos abertos:** Rust/SDK/Build Tools instalados na máquina pelo executor;
   `planning/frases_bemvindo.json` exigido por `include_str!` e fora do git — checkout limpo
   não compila.
