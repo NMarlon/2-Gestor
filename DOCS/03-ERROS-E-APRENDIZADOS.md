@@ -1013,3 +1013,22 @@ de resolução implícita no `PATH`: escolher binário por lista de candidatos, 
 e descartar caminhos sob `\WindowsApps\` e `app-payload`. Quando o número do relatório
 diverge do meu, a diferença quase sempre é ambiente, não conteúdo — e é o conteúdo que
 está em jogo.
+
+## E-048 — Predição construída sobre limiar que uma fase posterior já tinha derrubado
+
+**Data.** 2026-12-09, P-11, brief T-P11-003.
+
+**O erro.** Escrevi no brief do ataque: "na região `u ≥ 4κ`, o termo de pares responde por
+mais de 50% do déficit". O executor mediu os dados: máximo `u/κ = 2,5` e `L/κ = 2,0` nos 50
+violadores — a região **não existe**. Eu tinha lido o limiar `L ≲ 4κ` na P54 e ignorado que
+a P55 moveu a fronteira para `L ≈ (2,5κ, 3κ]`. A predição seria inavaliável, e um executor
+menos cuidadoso teria "entregado 0/50" como se fosse resultado.
+
+**A causa.** O `HANDOFF.md` §1 acumula correções de fases sucessivas (`P54 → P55 → P56`) e eu
+citei a primeira versão do limiar, não a vigente. Li a seção como texto corrido, não como
+histórico com substituições.
+
+**Lição.** Antes de escrever uma predição numérica sobre o 711, conferir o **número na fonte
+mais recente** que o menciona — e, quando houver sequência de fases sobre o mesmo parâmetro,
+citar a última. Predição que depende de região inexistente não é teste, é ruído. O gate de
+plano do executor pegou; num próximo ciclo, quem tem de pegar sou eu.
