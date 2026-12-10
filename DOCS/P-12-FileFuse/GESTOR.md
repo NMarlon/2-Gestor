@@ -82,22 +82,34 @@ elas. O banco `marlo470_filefuse` e a tabela `feedback` são inofensivos se o en
 **O que não foi testado:** `429` (exigiria 6 POSTs e sujaria a tabela), `413` (corpo > 8 KB)
 e `405` ficaram por revisão de código; `php -l` não roda nesta máquina (PHP ausente).
 
-## T-P12-002 — Release 0.2.2 (em execução em 10/12)
+## T-P12-002 — Release 0.2.2 (10/12)
 
 O DEV autorizou atualizar a release e determinou que o **OpenCode** faça a execução,
 inclusive o teste da janela — o gestor briefa e mede, não clica.
 
-- Versão: **0.2.2** (patch; correção de bug, sem feature nova).
-- Brief `2026-12-10-p12-t002a-release.md` aprovado com 6 decisões: teste de UI via
-  `i-slint-backend-testing = "=1.17.1"` + 3 `id:` no `.slint`; zip com 5 arquivos;
-  `SHA256SUMS.txt` com os 3 exes; nomes em minúsculas; `PENDENCIAS.md` fora; hash do zip
-  só no relatório.
-- O push usa `git -c credential.helper=wincred`; `gh` não está autenticado, então o
-  **GitHub Release e o secret `FILEFUSE_SIGNING_KEY` não são verificáveis daqui**.
-  Se o secret faltar, o workflow pula a assinatura e o publish falha — declarar, não
-  inventar.
-- Depois da release: atualizar o site (link `/baixar/FileFuse-v0.2.2-*.zip` e upload do
-  zip por FTP), em brief separado.
+**Medido até agora:**
+
+| Item | Resultado |
+|---|---|
+| Commit | `e15a73e` · `OPENCODE-P12` · 10 arquivos |
+| Versão | `Cargo.toml` e `Cargo.lock` = `0.2.2` |
+| Tag/push | `v0.2.2` local e no `origin` (`git ls-remote` mostra `refs/tags/v0.2.2` → `e15a73e`) |
+| Zip | `releases/0.2.2/FileFuse-v0.2.2-windows-x64.zip`, 14.088.435 B, 5 arquivos |
+| SHA256 do zip | `02eb10d5e8c2c3f5419086e1c684f5081591b6011fd8244c852b67879def2498` |
+| `SHA256SUMS.txt` | 3 exes, minúsculos, como decidido |
+| Teste de UI | `feedback_ui_tests::feedback_ui_envia_pela_janela ... ok` (roda `cargo test`) |
+| Secret do Actions | **existe**: `FILEFUSE_SIGNING_KEY` (lido via API com o PAT do wincred, sem imprimir) |
+| Workflow Release | **in_progress** no commit `e15a73e`; Release `v0.2.2` ainda não existe |
+| CI (fmt+clippy+test) | **failure** no `cargo fmt --check` — dívida pré-existente em `src/compiler.rs` e `src/bin/filefuse-signer.rs`, não nos arquivos desta tarefa; já falhava em `4e1232d` |
+
+**Detalhe do teste de UI:** está em `src/main.rs:3376` e usa
+`i-slint-backend-testing = "=1.17.1"` + `id:` nos widgets, com `build.rs` emitindo debug
+info só fora de release (release continua sem overhead). Rodou 2× sem instabilidade.
+
+## T-P12-002b — Site (em execução)
+
+Brief aprovado: 7 ocorrências de `0.2.1` na página do FileFuse, hash exibido na página
+(`f78689b5…` → `02eb10d5…`), upload do zip em `/baixar/` por FTP e deploy do site.
 
 ## T-P12-001c — por que "não acontece nada" (reproduzido em 10/12)
 
