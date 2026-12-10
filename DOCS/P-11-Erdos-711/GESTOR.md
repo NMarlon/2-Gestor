@@ -53,6 +53,31 @@ do 711, dentro de `Problemas-Matem-ticos`, com ponteiro na doc do 711.
 | T-P11-002c · 30 princípios + `NAO-USADOS.md` | 🟢 entregue 09/12 — commit `bfd2534` |
 | T-P11-003 · Ataque P57–P60 com os princípios não usados | 🟢 entregue 09/12 — commit `4d6def3` + `505ac42` |
 
+## T-P11-007 — P62: inclusão-exclusão (medido por mim, 10/12 00h35)
+
+**Predições declaradas antes:** `ρ = T3/T2 ≤ 0,30` em ≥45/50 e erro do truncamento `|U−S3|/U ≤ 5%`
+em ≥45/50. **As duas REFUTADAS: 33/50.**
+
+Mas a estratificação por família é o achado da noite:
+
+| Família | n | decaem (ρ≤0,30) | `2T2/D` | leitura |
+|---|---|---|---|---|
+| extremos | 14 | **14/14** | **1,000** | união = T1 − T2 **exata** (nenhum triplo incide na janela) |
+| campeões | 8 | **8/8** | **1,000** | idem |
+| grandes | 14 | 6/14 | 0,788 | ordem ≥3 pesa |
+| kominers | 14 | 5/14 | 0,879 | ordem ≥3 pesa |
+
+**Consequência para a prova:** no regime esparso (22/50), a união é **exatamente** de dois
+termos, logo a desigualdade `|∪A_d| ≥ |S|` reduz-se a
+
+  `Σ_d |A_d| − Σ_{d≠e} |A_d ∩ A_e| ≥ q`  (uma desigualdade de **pares**, sem termos de ordem alta).
+
+No regime denso (28/50) a redução não vale e a ordem ≥3 é essencial. O regime dos violadores
+"lisos" (P43, q=26548) é denso — é lá que a prova tem de ser mais forte.
+
+Sanidade: série completa = `U` em 50/50; `2T2/D` mínimo 0,692 reproduz P59 (convenção de pares
+ordenados confirmada).
+
 ## T-P11-003 — resultado do ataque (medido por mim, 09/12)
 
 Rodei os quatro scripts; os vereditos abaixo são a saída real, não o relatório do executor.
