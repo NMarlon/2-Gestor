@@ -49,6 +49,23 @@ do 711, dentro de `Problemas-Matem-ticos`, com ponteiro na doc do 711.
 |---|---|
 | T-P11-001 · Banco de casos `Erdos-Resolvidos` + ponteiro no 711 | 🟢 entregue 09/12 — commit `7f6362d` |
 | T-P11-001b · Verificador de fontes reprodutível (stub curl MSIX) | 🟢 entregue 09/12 — commit `9462f65` |
+| T-P11-002b · 18 fichas novas (f13–f30) + 41 fontes | 🟢 entregue 09/12 — commit `8cd2afd`; 73/73 citações |
+| T-P11-002c · 30 princípios + `NAO-USADOS.md` | 🟢 entregue 09/12 — commit `bfd2534` |
+| T-P11-003 · Ataque P57–P60 com os princípios não usados | 🟡 plano em revisão 09/12 |
+
+## Estado do banco `Erdos-Resolvidos` (09/12, medido)
+
+- **30 casos** (f01–f30), **73 citações** verificadas por HTTP 200 + trecho literal,
+  `TOTAL 73 · OK 73 · MUDOU 0 · ERRO 0`, `EXIT=0` em três execuções.
+- **30 princípios**, em `PRINCIPIOS.md`; separação em tiers no `NAO-USADOS.md`:
+  6 no ataque, 8 já usados com outro nome, 4 sem análogo, 2 já falharam.
+- **Correção de número:** a "mediana de 64 anos" da primeira série era viés de seleção.
+  Com 29 casos datáveis há duas populações: **22 de longa resistência (≥19 anos), mediana 52**;
+  **7 resolvidos de imediato (≤18), mediana 5**. A frase antiga foi substituída em
+  `MATRIZ.md`, `PRINCIPIOS.md` e `README.md`.
+- **Status honesto:** f27 (#827) é Lean-verificado mas não arbitrado; f28 (#125) tem prova
+  formal sem arbitragem; f29 (#1051) e f30 (#1196) são pré-prints anunciados. Não são
+  "resolvidos" no mesmo sentido das fichas f01–f26.
 
 ## T-P11-001 — o que foi entregue e o que eu medi
 
