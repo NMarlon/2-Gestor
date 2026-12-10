@@ -121,13 +121,18 @@ Commit `f8c241b` (`OPENCODE-P12`), só `FileFuse/index.html`. Medido no ar:
 
 O zip da 0.2.1 continua em `/baixar/` para rollback.
 
-## T-P12-002c — Versionar o catálogo de frases (em execução)
+## T-P12-002c — Versionar o catálogo de frases (concluído em 10/12)
 
 O workflow `Release Windows` falhou no `cargo test`:
 `couldn't read src\../planning/frases_bemvindo.json`. O arquivo (1.228.101 B, 3.096 frases)
 nunca esteve no git; o DEV não respondeu ao formulário em 10 min, então apliquei o default
 reversível e registrado: **versionar o arquivo** e mover só a tag `v0.2.2` para o novo
 commit (o Release nunca foi publicado). Reverter = `git rm --cached` + `git tag -f` de volta.
+
+- Commit `92ae59e` (`OPENCODE-P12`), só `planning/frases_bemvindo.json` (3.096 frases).
+- `origin/main` = `92ae59e`; `origin refs/tags/v0.2.2^{}` = `92ae59e`; working tree limpo.
+- Workflow `Release Windows` **in_progress** nesse commit; o CI de fmt/clippy segue
+  vermelho por dívida pré-existente (`src/compiler.rs`, `src/bin/filefuse-signer.rs`).
 
 ## T-P12-001c — por que "não acontece nada" (reproduzido em 10/12)
 
