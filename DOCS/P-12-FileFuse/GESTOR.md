@@ -131,8 +131,13 @@ commit (o Release nunca foi publicado). Reverter = `git rm --cached` + `git tag 
 
 - Commit `92ae59e` (`OPENCODE-P12`), só `planning/frases_bemvindo.json` (3.096 frases).
 - `origin/main` = `92ae59e`; `origin refs/tags/v0.2.2^{}` = `92ae59e`; working tree limpo.
-- Workflow `Release Windows` **in_progress** nesse commit; o CI de fmt/clippy segue
-  vermelho por dívida pré-existente (`src/compiler.rs`, `src/bin/filefuse-signer.rs`).
+- Workflow `Release Windows` **in_progress** nesse commit; o `cargo test (locked)` já passou
+  (o arquivo era o único bloqueio). O CI de fmt/clippy segue vermelho por dívida
+  pré-existente (`src/compiler.rs`, `src/bin/filefuse-signer.rs`).
+- Relatório do executor: o `git push` saiu com exit 1 por causa do
+  `git-credential-manager.exe` (helper global inexecutável), **não** do transporte; o
+  `ls-remote` confirma que main e tag chegaram. Dívida de ambiente, registrada.
+- Blob no git = 1.187.819 B (LF); worktree = 1.228.101 B (CRLF); `core.autocrlf=true`.
 
 ## T-P12-001c — por que "não acontece nada" (reproduzido em 10/12)
 
