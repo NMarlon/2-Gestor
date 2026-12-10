@@ -1032,3 +1032,62 @@ histórico com substituições.
 mais recente** que o menciona — e, quando houver sequência de fases sobre o mesmo parâmetro,
 citar a última. Predição que depende de região inexistente não é teste, é ruído. O gate de
 plano do executor pegou; num próximo ciclo, quem tem de pegar sou eu.
+
+## E-049 — Citação fabricada passou pelo dossiê de pesquisa e só caiu na verificação
+
+**Data.** 2026-12-09, P-11, banco `Erdos-Resolvidos`.
+
+**O erro.** Um subagente entregou, no dossiê do hexágono vazio, a citação
+"Gerken's proof methodically considers 57 cases but obtains H(6) ≤ N(9)" atribuída a um survey.
+O trecho **não existe** na página citada. A verificação automática (HTTP 200 + substring)
+reprovou; o número foi descartado e a ficha registra o descarte.
+
+**A causa.** Dossiê de subagente é hipótese, não fonte. O texto era plausível e vinha no
+formato certo, com URL real e ideia correta — só a citação era inventada.
+
+**Lição.** Nenhuma citação entra em brief sem passar pelo verificador mecânico. E o brief deve
+dizer, na própria ficha, quando um número foi **descartado** por falta de fonte: isso é
+informação, não vergonha.
+
+## E-050 — Mediana de 64 anos era viés de seleção da primeira amostra
+
+**Data.** 2026-12-09, P-11, `Erdos-Resolvidos/MATRIZ.md`.
+
+**O erro.** Reportei "mediana de 64 anos entre a pergunta e a solução" com 11 casos — todos
+conjecturas de longa resistência. Ao acrescentar 18 casos (que incluíam teoremas clássicos
+demonstrados na época: EGZ com 0 anos, Erdős–Szekeres 1935 com 2, Erdős–Pósa com 4), a mediana
+do conjunto caiu para **38**. O número antigo estava fiel à amostra e mentia sobre o fenômeno.
+
+**A causa.** Amostra escolhida por um critério (casos difíceis) e estatística apresentada como
+se fosse do universo.
+
+**Lição.** Antes de publicar uma estatística, declarar **qual população** ela descreve. Aqui a
+população certa é "casos de longa resistência": 22 casos, mediana 52. Os 7 resolvidos de
+imediato são outra população (mediana 5) e não devem ser somados a ela.
+
+## E-051 — Contagem escrita à mão no brief (38) contradizia o bloco real (41)
+
+**Data.** 2026-12-09, P-11, brief T-P11-002b.
+
+**O erro.** Escrevi "38 citações verificadas" em dois lugares e colei **41** objetos no bloco
+`fontes.json` do mesmo brief. O gate pedia `32 + 41 = 73`. O executor viu a contradição antes
+de executar e perguntou; na dúvida, teria feito 70 ou 73 ao acaso.
+
+**A causa.** Número digitado de cabeça em vez de contado no artefato.
+
+**Lição.** Contagem nunca se escreve: conta-se no arquivo e cola-se o resultado. Se o brief tem
+bloco de dados, o gate deve derivar do bloco, não de um número redigido à parte.
+
+## E-052 — Brief definiu um objeto que já existia no repo, com convenção diferente
+
+**Data.** 2026-12-09, P-11, brief T-P11-003.
+
+**O erro.** Defini `G(S)` como "maior janela ancorada em `m`". O `core711.G_de_S` calcula o
+**máximo global** sobre todos os `m`. As três implementações novas concordaram entre si, mas 3
+dos 50 registros diferem entre as convenções (`13681 < 14111`, etc.). O executor flagrou.
+
+**A causa.** Não li a assinatura da função existente antes de escrever a definição no brief.
+
+**Lição.** Se o brief define um objeto que já existe no repo, **copie a definição do código** e
+diga de onde veio. Convenção divergente não quebra o cálculo — quebra a comparação, que é o
+que se queria medir.
