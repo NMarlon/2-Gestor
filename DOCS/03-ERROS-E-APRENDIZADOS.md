@@ -1131,3 +1131,33 @@ Lake→git, script→curl) herda o PATH com os stubs do Hermes. Regra geral: pre
 `C:\Program Files\Git\cmd` e `C:\Users\Marlon\.elan\bin` em qualquer sessão que rode
 build, teste ou verificação. E `Acesso negado` em rename/execução quase sempre é isso — não é
 permissão de usuário nem antivírus.
+
+## E-055 — Dois escritores no mesmo repo: commit revertado no meio do ciclo
+
+**Data.** 2026-12-09 23h, repo `Site TechFinder Servicos`.
+
+**O que aconteceu.** Enquanto eu briefava a política de privacidade do FileFuse, outro
+escritor estava ativo no mesmo repo:
+
+| Hora | Commit | O que é |
+|---|---|---|
+| 23:19 | `9d1db87` | página de privacidade criada com CSS próprio, links, sitemap, `email.js` |
+| 23:25 | `9d75a9e` | o **meu** ciclo: mesma página, sem CSS novo, usando as classes do site |
+| 23:26 | `9e0f9bb` | **revert** do meu commit, restaurando a versão anterior |
+| 23:28 | — | novo run do outro escritor (feature de feedback, `feedback.js`) |
+
+Os três commits têm o mesmo autor (`Marlon Rebello Viana`), porque é a identidade configurada
+no repo — **não dá para separar quem escreveu pelo `git log`**. O sinal de colisão foi outro:
+`git status` com alteração não commitada de um recurso (`feedback.js`) que nenhum brief meu
+pediu, e um revert de um commit meu.
+
+**Agravante.** A página **no ar** (`/FileFuse/privacidade/`) cita Supabase, Telegram e
+WhatsApp — integrações que não aparecem em nenhuma fonte do projeto. Ou seja: há uma política
+de privacidade publicada afirmando fluxo de dados que eu não consigo verificar. Isso é
+exatamente o que a regra 2 do `AGENTS.md` proíbe.
+
+**Lição.** Antes de briefar em repo que não é só meu, medir três coisas: (a) `git log -3
+--format` com autor **e minuto**, (b) `git status` — se houver arquivo alterado que o meu
+brief não pede, **há outro escritor**, (c) se existir página no ar, `curl` nela antes de
+planejar, porque o que está publicado pode não ser o que está no repo. Dois escritores no
+mesmo repo não se resolvem com rebase: resolve-se parando e perguntando de quem é a vez.
