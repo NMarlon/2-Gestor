@@ -82,6 +82,29 @@ elas. O banco `marlo470_filefuse` e a tabela `feedback` são inofensivos se o en
 **O que não foi testado:** `429` (exigiria 6 POSTs e sujaria a tabela), `413` (corpo > 8 KB)
 e `405` ficaram por revisão de código; `php -l` não roda nesta máquina (PHP ausente).
 
+## T-P12-001c — por que "não acontece nada" (reproduzido em 10/12)
+
+O DEV relatou que, mesmo com o binário novo, o clique em "Enviar feedback" não faz nada.
+Reproduzi com o binário `aa53caa` e clique real de mouse (SendInput), não UIA:
+
+1. Preenchi Título e Descrição na view, o botão ficou azul (habilitado).
+2. Clique real no botão → **tela idêntica**, banco parado em 2 linhas.
+3. Clique em "Fechar" → volta à main e a barra mostra:
+   **"Status: informe um título para o feedback."**
+
+**Causa raiz:** na instanciação do `FeedbackView` (`ui/appwindow.slint:1805-1818`) as 7
+propriedades usam binding unidirecional (`feedback-title: root.feedback-title;`). O
+`LineEdit` grava na propriedade da view; o `AppWindow` — e portanto o Rust — nunca recebe.
+O handler lê `get_feedback_title()` vazio, o `submit` falha na validação **antes de
+qualquer HTTP** e nada é enviado.
+**Segundo defeito:** a mensagem de erro vai para `app.set_status_message(...)` (barra da
+tela principal, `appwindow.slint:1044`), mas a view mostra `feedback-status-message`, que
+nenhum código alimenta (`grep set_feedback_status_message` = 0).
+
+Correção briefada em T-P12-001c: `<=>` nos 5 campos de dados e o status do feedback
+escrito em `feedback-status-message`. `FeedbackWindow` legado (linha 3105 e handlers em
+`main.rs` ~2100) fica fora de escopo — dívida registrada.
+
 ## Execução — T-P12-001b (app), concluída em 10/12
 
 | Item | Resultado medido |
