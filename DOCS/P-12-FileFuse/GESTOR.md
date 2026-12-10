@@ -82,6 +82,23 @@ elas. O banco `marlo470_filefuse` e a tabela `feedback` são inofensivos se o en
 **O que não foi testado:** `429` (exigiria 6 POSTs e sujaria a tabela), `413` (corpo > 8 KB)
 e `405` ficaram por revisão de código; `php -l` não roda nesta máquina (PHP ausente).
 
+## T-P12-002 — Release 0.2.2 (em execução em 10/12)
+
+O DEV autorizou atualizar a release e determinou que o **OpenCode** faça a execução,
+inclusive o teste da janela — o gestor briefa e mede, não clica.
+
+- Versão: **0.2.2** (patch; correção de bug, sem feature nova).
+- Brief `2026-12-10-p12-t002a-release.md` aprovado com 6 decisões: teste de UI via
+  `i-slint-backend-testing = "=1.17.1"` + 3 `id:` no `.slint`; zip com 5 arquivos;
+  `SHA256SUMS.txt` com os 3 exes; nomes em minúsculas; `PENDENCIAS.md` fora; hash do zip
+  só no relatório.
+- O push usa `git -c credential.helper=wincred`; `gh` não está autenticado, então o
+  **GitHub Release e o secret `FILEFUSE_SIGNING_KEY` não são verificáveis daqui**.
+  Se o secret faltar, o workflow pula a assinatura e o publish falha — declarar, não
+  inventar.
+- Depois da release: atualizar o site (link `/baixar/FileFuse-v0.2.2-*.zip` e upload do
+  zip por FTP), em brief separado.
+
 ## T-P12-001c — por que "não acontece nada" (reproduzido em 10/12)
 
 O DEV relatou que, mesmo com o binário novo, o clique em "Enviar feedback" não faz nada.
