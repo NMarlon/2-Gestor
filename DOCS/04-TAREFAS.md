@@ -1828,3 +1828,23 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 - **Caderno:** `P-01-Hermes-Mobile/GESTOR.md`.
 - **Estado:** 🟡 config + motor local medidos em 08/12 (WAV → "Teste de voz do Hermes.", 2,65 s).
   **Falta:** testar a voz no celular e, se o DEV quiser GPT-Live, a chave OpenAI.
+
+---
+
+## T-P12-001 · P-12: feedback do FileFuse não envia — trocar transporte para Supabase
+
+- **Aberta:** 2026-12-10 (pedido do DEV: "clico em enviar e não faz nada").
+- **Causa raiz medida:** `src/feedback.rs` exige `telegram_config.json` (gitignored, ausente
+  na máquina, no zip 0.2.1 e sem env var) e falha antes de qualquer HTTP. Segundo defeito:
+  a mensagem de falha usa `feedback.return_error` = "Não foi possível retornar ao aplicativo
+  principal.", em verde — o usuário lê como "nada".
+- **Decisão do DEV (10/12):** destino = **Supabase**, tabela `filefuse_Feedback`, mesma
+  chave publishable da telemetria. Telegram descartado (token no binário).
+- **Entregável:** `src/feedback.rs` sem código do Telegram; mensagem de erro própria;
+  docs do repo atualizados; SQL da tabela + policy INSERT-only em `DOCS/`; commit.
+- **Aceite:** `cargo test` verde; POST real → HTTP 201; `grep` sem `telegram_config` no
+  `src/`; falha visível e legível na tela; commit no repo do projeto.
+- **Depende de:** acesso do DEV ao SQL Editor do Supabase (`Q-050`) para criar a tabela.
+- **Caderno:** `DOCS/P-12-FileFuse/GESTOR.md`.
+- **Estado:** 🟡 diagnóstico fechado; plano aguardando liberação do DEV.
+

@@ -339,3 +339,22 @@ git, log ou relatório; fica em `dados/config.json`, gitignored. O app escuta s�
 | Caderno | `DOCS/P-11-Erdos-711/GESTOR.md` |
 | Banco de casos | `Problemas-Matem-ticos/Erdos-Resolvidos/` — princípios de Erdős resolvidos, para orientar rotas (T-P11-001) |
 | Risco principal | O 711 é moralmente equivalente a Kakeya aritmético: não é lacuna de cálculo, é parede de teoria. Não prometer prazo |
+
+---
+
+## P-12 · FileFuse (app desktop) — número provisório
+
+| Campo | Valor |
+|---|---|
+| Caminho | `C:\MarlonScripts\FileFuse` |
+| Repo | privado (`NMarlon/FileFuse`), branch local `master`; HEAD em 10/12 = `78a93e2` |
+| Objetivo do Marlon | Corrigir o envio do formulário de feedback do app, que não envia nada |
+| Estado | 🟡 10/12 — bug diagnosticado na fonte (dependência de `telegram_config.json` inexistente, deterministicamente); correção via Supabase decidida pelo DEV; aguardando tabela no Supabase |
+| Stack | Rust + Slint (Windows x64), telemetria em Supabase, updater Ed25519 |
+| Papel do gestor | esta sessão, nomeada por Marlon em 10/12 |
+| Docs do projeto | `DOCS/01-NOTAS-CERTIFICACAO.md`, `PENDENCIAS.md`, `README.md` no repo |
+| Caderno | `DOCS/P-12-FileFuse/GESTOR.md` |
+| Risco principal | Chave publishable permite POST em massa na tabela nova; volume baixo hoje |
+
+*Número provisório: P-12 é o primeiro livre; o Gerente confirma no registro.*
+
