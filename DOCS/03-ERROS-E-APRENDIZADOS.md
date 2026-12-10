@@ -1091,3 +1091,43 @@ dos 50 registros diferem entre as convenções (`13681 < 14111`, etc.). O execut
 **Lição.** Se o brief define um objeto que já existe no repo, **copie a definição do código** e
 diga de onde veio. Convenção divergente não quebra o cálculo — quebra a comparação, que é o
 que se queria medir.
+
+## E-053 — Fórmula de contagem em janela deslocada, escrita sem o deslocamento
+
+**Data.** 2026-12-09, P-11, brief T-P11-005.
+
+**O erro.** Escrevi `|A_d ∩ A_e| = ⌊H/lcm(d,e)⌋` para a interseção dos múltiplos numa janela
+`(m, m+H]`. A fórmula só vale se `lcm | m`. O certo é
+`⌊(m+H)/l⌋ − ⌊m/l⌋`. Nos 50 violadores, a fórmula errada dava **0 em 15 registros** com
+`P > 0` e subcontava 58–95% nos outros. A predição do P61 teria sido "refutada" por artefato
+de contagem, e eu teria acreditado — era uma refutação limpa, com número e tudo.
+
+**A causa.** Contei múltiplos num intervalo esquecendo que o intervalo não começa em zero. O
+`core711` já fazia certo; eu não conferi contra ele antes de escrever a predição.
+
+**Lição.** Toda contagem de conjunto periódico numa janela carrega o **offset**: conte
+`F(b) − F(a)`, nunca `F(b−a)`. Antes de publicar uma predição numérica, calcule a fórmula
+também pelo código existente e compare em um caso com `m` ímpar — se divergir, a fórmula é
+que está errada. Uma refutação obtida com fórmula errada é pior que nenhum resultado: vira
+crença registrada.
+
+## E-054 — Instalar Lean nesta máquina: `elan` + o mesmo stub de `git` da E-047
+
+**Data.** 2026-12-09, P-11, ambiente do Marlon (Windows 11).
+
+**Dois tropeços, ambos de ambiente, ambos resolvidos:**
+
+1. `elan-init.exe -y` baixou 3,3 GB do toolchain `lean4:v4.35.0-rc4` para
+   `...\toolchains\leanprover--lean4---v4.35.tmp` e falhou no rename final com
+   `Acesso negado (os error 5)`. O download estava **íntegro**; bastou
+   `mv leanprover--lean4---v4.35.tmp leanprover--lean4---v4.35.0-rc4`. Não baixar de novo.
+2. `lake build` falhou com `failed to execute 'git': acesso negado (error code: 5)` — o mesmo
+   stub MSIX da E-047, agora atingindo o `git` que o Lake chama para materializar o Mathlib.
+   Solução: `PATH="/c/Program Files/Git/cmd:/c/Users/Marlon/.elan/bin:$PATH"` **antes** de
+   qualquer `lake`.
+
+**Lição.** Nesta máquina, todo binário que chama outro binário (PowerShell→opencode,
+Lake→git, script→curl) herda o PATH com os stubs do Hermes. Regra geral: prefixar o PATH com
+`C:\Program Files\Git\cmd` e `C:\Users\Marlon\.elan\bin` em qualquer sessão que rode
+build, teste ou verificação. E `Acesso negado` em rename/execução quase sempre é isso — não é
+permissão de usuário nem antivírus.
