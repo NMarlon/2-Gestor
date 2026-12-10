@@ -1858,12 +1858,15 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
   `planning/frases_bemvindo.json` (nunca versionado) — T-P12-002c corrige.
 - **T-P12-002b (site) — CONCLUÍDA e medida:** commit `f8c241b`; página sem `0.2.1`,
   zip no ar com `Content-Length 14088435` e hash idêntico ao local; home `200`.
-- **T-P12-002c (catalogo de frases) — em execução:** versiona o arquivo (1,2 MB, 3.096
-  frases) e move só a tag `v0.2.2`; default reversível aplicado porque o formulário ao DEV
-  expirou.
+- **T-P12-002c (catalogo de frases) — CONCLUÍDA:** commit `92ae59e` versiona
+  `planning/frases_bemvindo.json` (3.096 frases) e move a tag `v0.2.2`; o `cargo test`
+  do CI passou e o **Release `v0.2.2` foi publicado** com os 3 exes + `SHA256SUMS.txt`
+  + 4 `.sig`; os hashes baixados do Release batem com o `SHA256SUMS.txt` do Release.
+  `Verify signatures` do workflow saiu `skipped` — dívida registrada.
 - **Riscos abertos:** Rust/SDK/Build Tools instalados na máquina pelo executor;
-  `planning/frases_bemvindo.json` exigido por `include_str!` e fora do git — checkout limpo
-  não compila.
+  `planning/frases_bemvindo.json` agora versionado (1,2 MB — resolvido em T-P12-002c);
+  CI de `fmt`/`clippy` falha por dívida antiga em `src/compiler.rs` e
+  `src/bin/filefuse-signer.rs`; `Verify signatures` do workflow `skipped`.
 - **Caderno:** `DOCS/P-12-FileFuse/GESTOR.md` (medições e rollback).
-- **Estado:** 🟢 correção entregue e medida; fecha quando o DEV validar a UI.
+- **Estado:** 🟢 release 0.2.2 publicada (GitHub + site) e feedback validado pela UI; fecha quando o DEV validar a nova versão.
 

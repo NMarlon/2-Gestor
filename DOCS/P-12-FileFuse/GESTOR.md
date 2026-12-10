@@ -139,6 +139,22 @@ commit (o Release nunca foi publicado). Reverter = `git rm --cached` + `git tag 
   `ls-remote` confirma que main e tag chegaram. Dívida de ambiente, registrada.
 - Blob no git = 1.187.819 B (LF); worktree = 1.228.101 B (CRLF); `core.autocrlf=true`.
 
+**Release no GitHub — medido em 10/12 20:15**
+
+| Item | Resultado |
+|---|---|
+| Release `v0.2.2` | publicado, `draft: false`, `prerelease: false`, 20:14:42Z |
+| Assets | `filefuse.exe`, `filefuse-runner.exe`, `filefuse-updater.exe`, `SHA256SUMS.txt` + os 4 `.sig` (129 B cada) |
+| Hashes dos binários baixados do Release | **batem** com o `SHA256SUMS.txt` do Release (3 de 3) |
+| `Verify signatures` no workflow | **skipped** — o passo de verificação não roda (provável `if` com `secrets`, que não é permitido em `if`). Assinatura gerada, não verificada no CI; verificação criptográfica **não testada** por mim. |
+| Run do workflow | `completed / cancelled` — o cancelamento foi só no `Post Cache cargo`; steps 5–9 e 11 (`Publish`) todos `success` |
+| Binários do Release × zip do site | builds diferentes do mesmo commit `92ae59e` (hashes diferentes). Site entrega o zip local; o updater entrega os do Release. |
+
+**Dívidas abertas no repo:** `cargo fmt --check` vermelho em `src/compiler.rs` e
+`src/bin/filefuse-signer.rs` (CI falha desde `4e1232d`); `Verify signatures` skipped;
+`credential.helper` global aponta para um `git-credential-manager.exe` inexecutável (faz o
+push sair com exit 1 mesmo funcionando).
+
 ## T-P12-001c — por que "não acontece nada" (reproduzido em 10/12)
 
 O DEV relatou que, mesmo com o binário novo, o clique em "Enviar feedback" não faz nada.
