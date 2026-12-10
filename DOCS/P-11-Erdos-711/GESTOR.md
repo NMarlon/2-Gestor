@@ -60,7 +60,7 @@ Rodei os quatro scripts; os vereditos abaixo são a saída real, não o relatór
 | Ciclo | Predição (declarada antes) | Veredito |
 |---|---|---|
 | P57 — três vias independentes | 100% de concordância na interseção, interseção ≥ 25, `F(n)` 17/17 | **CONFIRMADA**: concordância 29/29, `F(n)` 17/17 |
-| P58 — formalizar o enunciado | — | **PARCIAL**: `lean/P711b.lean` escrito, 2 `sorry` declarados, **não compila** (`lake`/`lean` ausentes do PATH; `~/.elan` não existe) |
+| P58 — formalizar o enunciado | — | **COMPILA** (10/12 00h23, verificado por mim): `lake env lean P711b.lean` → exit 0, 11min18s, **1 `sorry` de conteúdo** (`not_violates_above_card_mul_max`), 6 teoremas com axiomas limpos `[propext, Classical.choice, Quot.sound]` |
 | P59 — localizar o estágio que satura | pares > 50% do déficit em ≥ 45/50 | **CONFIRMADA**: pares dominam **50/50**, `P/D` mínimo 0,692 |
 | P60 — decompor por primos (EGZ) | um primo com ≥ 50% do déficit em ≥ 40/50 | **REFUTADA**: concentra **4/50**, puros 1/50 — a decomposição de EGZ **não transpõe** |
 
@@ -80,8 +80,11 @@ Rodei os quatro scripts; os vereditos abaixo são a saída real, não o relatór
   convenções (`legado n=50 94<95`; `kominers q=2 13681<14111 e 47783<47999`). Nenhuma
   afirmação publicada cai (o global é ≥ ancorado), mas a convenção precisa ser fixada num
   P57b — a redução `F(n) ≥ G(S)+2` usa o **global**.
-- **Lean.** Sem toolchain nesta máquina. Instalar é ação manual do Marlon (download + Smart
-  App Control) — ou o P58 fica `parcial` por decisão dele.
+- **Lean (resolvido).** Toolchain `4.35.0-rc4` + Mathlib instalados em `C:\Users\Marlon\.elan`
+  (E-054). `lake build` não serve neste repo (globs `P711`); usar `lake env lean <arquivo>.lean`
+  e **nunca** dois compilando ao mesmo tempo — cada um leva ~12–15 min e a concorrência travava
+  ambos (custou 40 min de relógio por nada). O `p58_lean_check.py` tem timeout de 900 s, menor
+  que o tempo real: subir para 1800 s antes de usá-lo.
 
 ## Estado do banco `Erdos-Resolvidos` (09/12, medido)
 
