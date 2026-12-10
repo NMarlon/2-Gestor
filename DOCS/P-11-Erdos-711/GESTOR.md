@@ -51,7 +51,37 @@ do 711, dentro de `Problemas-Matem-ticos`, com ponteiro na doc do 711.
 | T-P11-001b · Verificador de fontes reprodutível (stub curl MSIX) | 🟢 entregue 09/12 — commit `9462f65` |
 | T-P11-002b · 18 fichas novas (f13–f30) + 41 fontes | 🟢 entregue 09/12 — commit `8cd2afd`; 73/73 citações |
 | T-P11-002c · 30 princípios + `NAO-USADOS.md` | 🟢 entregue 09/12 — commit `bfd2534` |
-| T-P11-003 · Ataque P57–P60 com os princípios não usados | 🟡 plano em revisão 09/12 |
+| T-P11-003 · Ataque P57–P60 com os princípios não usados | 🟢 entregue 09/12 — commit `4d6def3` + `505ac42` |
+
+## T-P11-003 — resultado do ataque (medido por mim, 09/12)
+
+Rodei os quatro scripts; os vereditos abaixo são a saída real, não o relatório do executor.
+
+| Ciclo | Predição (declarada antes) | Veredito |
+|---|---|---|
+| P57 — três vias independentes | 100% de concordância na interseção, interseção ≥ 25, `F(n)` 17/17 | **CONFIRMADA**: concordância 29/29, `F(n)` 17/17 |
+| P58 — formalizar o enunciado | — | **PARCIAL**: `lean/P711b.lean` escrito, 2 `sorry` declarados, **não compila** (`lake`/`lean` ausentes do PATH; `~/.elan` não existe) |
+| P59 — localizar o estágio que satura | pares > 50% do déficit em ≥ 45/50 | **CONFIRMADA**: pares dominam **50/50**, `P/D` mínimo 0,692 |
+| P60 — decompor por primos (EGZ) | um primo com ≥ 50% do déficit em ≥ 40/50 | **REFUTADA**: concentra **4/50**, puros 1/50 — a decomposição de EGZ **não transpõe** |
+
+**O que isso muda na fronteira:**
+
+1. **O estágio que satura é o termo de pares**, não o de linhas. É a informação que faltava
+   para aplicar o princípio 12 (FGKT): a substituição deve mirar `P = Σ_{d≠e}|A_d∩A_e|`.
+2. **A rota EGZ por primos está fechada** — negativo limpo, com 46/50 espalhados. Anotar em
+   `NAO-USADOS.md`/Tier 4 para não repetir.
+3. **A base de dados é confiável**: três implementações independentes concordam em 29/29 onde
+   todas são exatas, e o `F(n)` exato bate em 17/17.
+
+**Pendências abertas:**
+
+- **`G` ancorado × global.** O brief definiu `G` ancorado em `m`; o `core711.G_de_S` calcula o
+  máximo global. As três vias novas concordam entre si, mas 3 registros diferem entre as duas
+  convenções (`legado n=50 94<95`; `kominers q=2 13681<14111 e 47783<47999`). Nenhuma
+  afirmação publicada cai (o global é ≥ ancorado), mas a convenção precisa ser fixada num
+  P57b — a redução `F(n) ≥ G(S)+2` usa o **global**.
+- **Lean.** Sem toolchain nesta máquina. Instalar é ação manual do Marlon (download + Smart
+  App Control) — ou o P58 fica `parcial` por decisão dele.
 
 ## Estado do banco `Erdos-Resolvidos` (09/12, medido)
 
