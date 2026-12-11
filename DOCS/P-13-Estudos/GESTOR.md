@@ -1,6 +1,6 @@
 # P-13 · 4-Estudos — caderno do gestor
 
-**Estado:** 2026-12-11 · projeto aberto hoje; estrutura mínima registrada e em brief, aguardando aprovação do DEV para despachar ao OpenCode. Nada ainda commitado no repo do projeto além do `Initial commit` e dos arquivos soltos do Marlon.
+**Estado:** 2026-12-11 · estrutura mínima entregue e medida (commit `3ad2e7e`, `OPENCODE-P13`); repo local com 6 arquivos versionados, sem push.
 
 ## Objetivo do DEV (palavras dele, 11/12)
 
@@ -66,3 +66,21 @@ Fora desta fase: subpastas por tema, templates, scripts, qualquer estudo de cont
 - **Pasta com maiúscula** (`Planejamento/`) foge do padrão minúsculo de `docs/`. Fica
   como o DEV criou; se ele preferir minúsculo, ele decide.
 - Sem perfil Hermes dedicado ao P-13; se o projeto crescer, decidir com o Gerente.
+
+## Sessão de 11/12 — entrega medida
+
+- Brief despachado às 14:00, com aprovação do DEV registrada no próprio brief.
+- Executor: commit `3ad2e7e`, assinatura `OPENCODE-P13 <p13@2gestor.local>`
+  ("5 files changed, 78 insertions"), mais o `README.md` reescrito.
+- **Medido por mim no repo** (não é relatório do executor): `git ls-files` = 6 arquivos
+  (`.gitattributes`, `AGENTS.md`, `IDEA.md`, `Planejamento/Principal.md`, `README.md`,
+  `docs/00-INDICE.md`); `git status --short` vazio; `git rev-list --count
+  origin/main..HEAD` = 1; `git remote -v` inalterado; `IDEA.md` 597 B e
+  `Planejamento/Principal.md` 177 B — mesmos tamanhos de antes do commit, não editados;
+  `README.md`, `AGENTS.md` e `docs/00-INDICE.md` idênticos aos blocos literais do brief.
+- Log do executor: `logs/oc-p13-20261211-1400.log` — `status: OK`, 6 gates de aceite
+  colados, LF puro e sem BOM nos arquivos novos.
+- Não feito (fora do escopo): push, subpastas de tema, template, qualquer estudo de
+  conteúdo.
+- Falha nenhuma. Aviso apenas: `core.autocrlf=true` na máquina; o blob está em LF, um
+  checkout futuro pode materializar CRLF. Não é defeito do repo.

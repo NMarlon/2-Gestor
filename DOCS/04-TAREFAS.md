@@ -1897,5 +1897,5 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
   literal do brief.
 - **Brief:** `briefs/2026-12-11-p13-estrutura-inicial.md`
 - **Caderno:** `DOCS/P-13-Estudos/GESTOR.md`
-- **Estado:** 🟡 aguardando aprovação do DEV para despachar o brief.
+- **Estado:** 🟢 concluída em 11/12 — commit `3ad2e7e` (`OPENCODE-P13`), 6 arquivos versionados, medido pelo gestor na fonte; sem push.
 
