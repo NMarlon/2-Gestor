@@ -186,6 +186,17 @@ publica na repo pública (`repository`, `token: RELEASES_PAT`, `target_commitish
 **Fases 3 e 4:** verificação pelo gestor (`/releases/latest` sem token → 200, teste real) e
 site para 0.2.3.
 
+**Resultado medido em 11/12 14:35 (run `48796765636`, commit `9b2809f`):**
+
+| Verificação | Resultado |
+|---|---|
+| Workflow `Release Windows` | **success** (com `timeout-minutes: 60`) |
+| `GET /repos/NMarlon/FileFuse-Releases/releases/latest` **sem token** | `200`, tag `v0.2.3`, 8 assets |
+| Teste `update_publico_encontra_versao_nova` (`--ignored`) | **ok** — o cliente vê a `v0.2.3` e os assets |
+| `Verify signatures` no CI | **success** (deixou de ser `skipped`) |
+| Download anônimo de `filefuse.exe` | `200`, 22.654.464 B; SHA256 `e595829b…afca1` = o do `SHA256SUMS.txt` |
+| `filefuse.exe.sig` anônimo | `200`, 129 B |
+
 **Primeiro disparo da v0.2.3 — falhou por timeout (11/12):** o run `48790641831` (commit
 `3c1da96`) cancelou o `Build release` aos 30 min; `Publish` ficou `skipped` e o release
 público não existe. A 0.2.2 tinha levado 29 min no runner. Correção T-P12-003c: subir o
