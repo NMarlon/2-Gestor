@@ -84,3 +84,20 @@ Fora desta fase: subpastas por tema, templates, scripts, qualquer estudo de cont
   conteúdo.
 - Falha nenhuma. Aviso apenas: `core.autocrlf=true` na máquina; o blob está em LF, um
   checkout futuro pode materializar CRLF. Não é defeito do repo.
+
+## 11/12 — segunda sessão (T-P13-002): regras do DEV, listas, lições e Debate 1
+
+- O DEV entregou as regras do projeto: `Planejamento/Principal - IA Rules.md` (substituiu
+  `Principal.md`, mantendo a seção "Alguns passos") e `Planejamento/Funis de Verificação.md`.
+  Regras: (1) toda reflexão passa pelos funis — verificar se já existe fora, com nome
+  oficial, e procurar contestação; (2) dedupe em `docs/` e `Planejamento/`; conceito
+  quase-duplicado sem critério de distinção vira debate; (3)+(4) listas de tarefas em
+  andamento e futuras.
+- Decisões minhas: arquivos fixos numerados `docs/01-TAREFAS.md` e `docs/02-APRENDIZADOS.md`;
+  registros continuam datados (`AAAA-MM-DD-<slug>.md`); o Debate 1 vira
+  `docs/2026-12-11-consciencia-relacional.md`.
+- Brief: `briefs/2026-12-11-p13-sessao-1.md`. Prior art verificada por mim na web
+  (James 1890; Peirce, tríades irredutíveis; Ashby, variedade requerida; Forman, pure
+  consciousness event; Doerig et al. 2019, unfolding argument; IIT, GWT, HOT; enativismo;
+  Whitehead; Bateson; Shannon). Sem citações literais no registro.
+- Fora de escopo: pesquisa nova além da pedida, subpastas, push.

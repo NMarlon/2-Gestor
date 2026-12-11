@@ -1899,3 +1899,26 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 - **Caderno:** `DOCS/P-13-Estudos/GESTOR.md`
 - **Estado:** 🟢 concluída em 11/12 — commit `3ad2e7e` (`OPENCODE-P13`), 6 arquivos versionados, medido pelo gestor na fonte; sem push.
 
+---
+
+## T-P13-002 · P-13: regras do DEV + listas + lições + Debate 1 (consciência)
+
+- **Aberta:** 2026-12-11 (pedido do DEV: documentar a reflexão sobre consciência, passar
+  pelos Funis de Verificação, criar listas de tarefas em andamento/futuras, arquivo de
+  aprendizados e erros, e aplicar as regras de `Planejamento/Principal - IA Rules.md`).
+- **Escopo:** `AGENTS.md` (+ regras), `README.md` (+ ponteiro), `docs/00-INDICE.md`
+  (+ registros), `docs/01-TAREFAS.md`, `docs/02-APRENDIZADOS.md`,
+  `docs/2026-12-11-consciencia-relacional.md`; versionar `Planejamento/Principal - IA Rules.md`
+  e `Planejamento/Funis de Verificação.md`; registrar a remoção de `Planejamento/Principal.md`.
+  Sem push.
+- **Decisões:** arquivos fixos numerados (00–02) ≠ registros datados; Debate 1 com funil de
+  prior art (James, Peirce, Ashby, Forman, IIT/GWT/HOT) e contestação (termostato,
+  consciência sem objeto, problema difícil); dedupe feito antes de criar.
+- **Entregável:** 6 arquivos escritos + 2 novos do DEV versionados + 1 remoção + commit
+  `OPENCODE-P13`.
+- **Aceite:** 10 arquivos em `git ls-files`; `Principal.md` fora do índice; gates de
+  conteúdo; `git status` limpo; sem push.
+- **Brief:** `briefs/2026-12-11-p13-sessao-1.md`
+- **Caderno:** `DOCS/P-13-Estudos/GESTOR.md`
+- **Estado:** 🟡 em despacho.
+
