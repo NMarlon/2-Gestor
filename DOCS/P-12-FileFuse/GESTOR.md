@@ -186,6 +186,11 @@ publica na repo pública (`repository`, `token: RELEASES_PAT`, `target_commitish
 **Fases 3 e 4:** verificação pelo gestor (`/releases/latest` sem token → 200, teste real) e
 site para 0.2.3.
 
+**Primeiro disparo da v0.2.3 — falhou por timeout (11/12):** o run `48790641831` (commit
+`3c1da96`) cancelou o `Build release` aos 30 min; `Publish` ficou `skipped` e o release
+público não existe. A 0.2.2 tinha levado 29 min no runner. Correção T-P12-003c: subir o
+`timeout-minutes` do job para 60 (uma linha) e mover só a tag `v0.2.3` para o commit novo.
+
 **Limites conhecidos:** a tag na repo pública aponta para o commit do README, não para o
 build; e o 0.2.2 instalado nunca verá a 0.2.3 (aponta para a repo privada) — a transição
 exige uma instalação manual.
