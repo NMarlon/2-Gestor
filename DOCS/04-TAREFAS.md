@@ -1863,6 +1863,12 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
   do CI passou e o **Release `v0.2.2` foi publicado** com os 3 exes + `SHA256SUMS.txt`
   + 4 `.sig`; os hashes baixados do Release batem com o `SHA256SUMS.txt` do Release.
   `Verify signatures` do workflow saiu `skipped` — dívida registrada.
+- **T-P12-003 (updater) — EM ANDAMENTO:** diagnóstico medido: repo privado devolve `404`
+  em `releases/latest`, então a janela "Deseja atualizar?" nunca abre. Fase 1 feita pelo
+  gestor (repo pública `NMarlon/FileFuse-Releases` + secret `RELEASES_PAT`). Fase 2 no
+  commit `3c1da96` / tag `v0.2.3`: `REPOSITORY = "FileFuse-Releases"`, workflow publica na
+  repo pública, `Verify signatures` consertado, teste `#[ignore]` do update real.
+  Falta: o workflow terminar, o teste real passar e o site ir para 0.2.3.
 - **Riscos abertos:** Rust/SDK/Build Tools instalados na máquina pelo executor;
   `planning/frases_bemvindo.json` agora versionado (1,2 MB — resolvido em T-P12-002c);
   CI de `fmt`/`clippy` falha por dívida antiga em `src/compiler.rs` e
