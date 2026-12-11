@@ -1878,3 +1878,24 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 - **Caderno:** `DOCS/P-12-FileFuse/GESTOR.md` (medições e rollback).
 - **Estado:** 🟢 release 0.2.2 publicada (GitHub + site) e feedback validado pela UI; fecha quando o DEV validar a nova versão.
 
+---
+
+## T-P13-001 · P-13: estrutura inicial do repositório 4-Estudos
+
+- **Aberta:** 2026-12-11 (pedido do DEV: pasta de estudos onde ele conversa com a IA —
+  `docs/` para uso da IA, `Planejamento/` para o material dele).
+- **Escopo:** `README.md` (mapa das duas pastas), `AGENTS.md` (convenções de escrita da
+  IA), `docs/00-INDICE.md`; commit de `IDEA.md` e `Planejamento/Principal.md` como estão,
+  sem editá-los. Sem push.
+- **Decisões:** um arquivo por registro em `docs/` (`AAAA-MM-DD-<slug>.md`, cabeçalho
+  `Data/Tipo/Temas`, índice atualizado); `Planejamento/` (com maiúscula, como o DEV criou)
+  é área dele e a IA não toca; relações entre registros citadas no texto.
+- **Entregável:** 3 arquivos escritos + 2 arquivos do DEV versionados + commit
+  `OPENCODE-P13` no repo do projeto.
+- **Aceite:** `git log -1` com identidade `OPENCODE-P13`; nada em `docs/`/`AGENTS.md`/
+  `README.md`/`IDEA.md` pendente no `git status`; 6 arquivos em `git ls-files`; conteúdo
+  literal do brief.
+- **Brief:** `briefs/2026-12-11-p13-estrutura-inicial.md`
+- **Caderno:** `DOCS/P-13-Estudos/GESTOR.md`
+- **Estado:** 🟡 aguardando aprovação do DEV para despachar o brief.
+

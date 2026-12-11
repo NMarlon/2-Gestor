@@ -358,3 +358,21 @@ git, log ou relatório; fica em `dados/config.json`, gitignored. O app escuta s�
 
 *Número provisório: P-12 é o primeiro livre; o Gerente confirma no registro.*
 
+---
+
+## P-13 · 4-Estudos
+
+| Campo | Valor |
+|---|---|
+| Caminho | `C:\MarlonScripts\4-Estudos` |
+| Repo | `https://github.com/NMarlon/4-Estudos` (branch `main`) |
+| Objetivo do Marlon | Caderno de estudos pessoais com IA: conversas, debates e descobertas sobre inteligência, neurologia, espiritualidade, sociologia, matemática e realidade, documentados e organizados como mapa para IAs e humanos |
+| Estado | 🟡 11/12 — projeto aberto; estrutura mínima (`docs/`, `AGENTS.md`, índice) em brief, aguardando aprovação do DEV |
+| Stack | Markdown puro; OpenCode como escritor |
+| Papel do gestor | esta sessão, nomeada por Marlon em 11/12; sem perfil dedicado |
+| Docs do projeto | `IDEA.md` (visão, do DEV), `AGENTS.md` e `docs/00-INDICE.md` (a criar; brief `briefs/2026-12-11-p13-estrutura-inicial.md`) |
+| Caderno | `DOCS/P-13-Estudos/GESTOR.md` |
+| Risco principal | Formato do registro é hipótese até os primeiros estudos reais; a pasta `Planejamento/` é do DEV e a IA não escreve nela |
+
+*Número provisório: P-13 é o primeiro livre; o Gerente confirma no registro.*
+
