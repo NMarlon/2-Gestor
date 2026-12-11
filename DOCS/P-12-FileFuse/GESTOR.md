@@ -155,6 +155,41 @@ commit (o Release nunca foi publicado). Reverter = `git rm --cached` + `git tag 
 `credential.helper` global aponta para um `git-credential-manager.exe` inexecutável (faz o
 push sair com exit 1 mesmo funcionando).
 
+## T-P12-003 — Atualização automática: diagnóstico e correção (11/12)
+
+**Diagnóstico (medido em 11/12):** o fluxo de update está correto — `start_check` no início
+(24 h de intervalo, `update_state`) ou botão manual; consulta
+`GET https://api.github.com/repos/NMarlon/FileFuse/releases/latest`; se achar versão maior,
+abre "Atualização do FileFuse — Deseja atualizar?"; se falhar, mostra "Não foi possível
+procurar atualizações agora." O defeito é a consulta: **repo privado devolve 404 sem
+token** — medido `HTTP 404 {"message":"Not Found"}`. Sem token embutido (proibido), a
+janela nunca abre. A release 0.2.2 não mudou isso.
+
+**Decisão do DEV:** manter o código privado e publicar **só os executáveis** numa repo
+pública; ele aceitou duas repos.
+
+**Desenho:** repo pública `NMarlon/FileFuse-Releases` só com artefatos assinados; o app
+consulta `releases/latest` dela. Código muda uma constante; o mais é workflow.
+
+**Fase 1 — feita pelo gestor (conta/credencial, não código):**
+- Repo pública `NMarlon/FileFuse-Releases` criada (com README; `private=false`, `main`).
+- Secret `RELEASES_PAT` gravado na repo privada (token do Credential Manager, via `gh`,
+  sem imprimir); `FILEFUSE_SIGNING_KEY` continua. Conferido por API: os dois secrets.
+- O executor não recebe o token: não precisa.
+
+**Fase 2 — brief T-P12-003a (OpenCode):** `REPOSITORY = "FileFuse-Releases"`; workflow
+publica na repo pública (`repository`, `token: RELEASES_PAT`, `target_commitish: main`),
+`env` do secret no job para o `Verify signatures` parar de ser `skipped`, gate
+`if: startsWith(github.ref, 'refs/tags/v')`; bump **0.2.3**; teste `#[ignore]`
+`update_publico_encontra_versao_nova`; zip `releases/0.2.3/`; tag `v0.2.3`.
+
+**Fases 3 e 4:** verificação pelo gestor (`/releases/latest` sem token → 200, teste real) e
+site para 0.2.3.
+
+**Limites conhecidos:** a tag na repo pública aponta para o commit do README, não para o
+build; e o 0.2.2 instalado nunca verá a 0.2.3 (aponta para a repo privada) — a transição
+exige uma instalação manual.
+
 ## T-P12-001c — por que "não acontece nada" (reproduzido em 10/12)
 
 O DEV relatou que, mesmo com o binário novo, o clique em "Enviar feedback" não faz nada.
