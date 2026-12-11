@@ -197,6 +197,13 @@ site para 0.2.3.
 | Download anônimo de `filefuse.exe` | `200`, 22.654.464 B; SHA256 `e595829b…afca1` = o do `SHA256SUMS.txt` |
 | `filefuse.exe.sig` anônimo | `200`, 129 B |
 
+**Site (T-P12-003b) — medido em 11/12 14:50:** commit `472b262` (só `FileFuse/index.html`,
+8+/8−); página com `0.2.2` = 0, `0.2.3` = 7, hash `40bc11f0` = 1 e hash antigo = 0;
+zip `/baixar/FileFuse-v0.2.3-windows-x64.zip` → `200`, `Content-Length 14088036`, SHA256
+`40bc11f0…4222` idêntico ao local; home `200`; zip 0.2.2 preservado para rollback.
+O deploy leva o site inteiro, mas o `git status` do repo só tem `??` em `briefs/` e
+`Planejamento/`, ambos em `EXCLUDED_DIRS` do `deploy.py`.
+
 **Primeiro disparo da v0.2.3 — falhou por timeout (11/12):** o run `48790641831` (commit
 `3c1da96`) cancelou o `Build release` aos 30 min; `Publish` ficou `skipped` e o release
 público não existe. A 0.2.2 tinha levado 29 min no runner. Correção T-P12-003c: subir o
