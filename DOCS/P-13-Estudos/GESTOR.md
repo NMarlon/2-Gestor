@@ -1,6 +1,6 @@
 # P-13 · 4-Estudos — caderno do gestor
 
-**Estado:** 2026-12-11 · estrutura mínima entregue e medida (commit `3ad2e7e`, `OPENCODE-P13`); repo local com 6 arquivos versionados, sem push.
+**Estado:** 2026-12-11 · estrutura entregue (commit `3ad2e7e`); Debate 1 aberto (commit `55efb29`), aguardando as 4 respostas do DEV. 10 arquivos versionados; sem push.
 
 ## Objetivo do DEV (palavras dele, 11/12)
 
@@ -101,3 +101,25 @@ Fora desta fase: subpastas por tema, templates, scripts, qualquer estudo de cont
   consciousness event; Doerig et al. 2019, unfolding argument; IIT, GWT, HOT; enativismo;
   Whitehead; Bateson; Shannon). Sem citações literais no registro.
 - Fora de escopo: pesquisa nova além da pedida, subpastas, push.
+
+## 11/12 — T-P13-002 entregue: regras aplicadas, listas, lições e Debate 1
+
+- Executor: commit `55efb29` (`OPENCODE-P13`), 9 arquivos no commit (6 escritos, 2 novos do
+  DEV, 1 remoção). `git ls-files` = 10; `git status` limpo; `origin/main..HEAD` = 2; sem push.
+- Conteúdo: `README.md`/`AGENTS.md` com as regras do DEV; `docs/00-INDICE.md` com arquivos
+  fixos e o primeiro registro; `docs/01-TAREFAS.md` (em andamento + futuras);
+  `docs/02-APRENDIZADOS.md` (6 lições); `docs/2026-12-11-consciencia-relacional.md`
+  (Debate 1: tese restituída, 5 fatos exatos, 3 correções, tese funcional F1/F2/F3,
+  prior art verificada, 6 contestações, 4 perguntas).
+- **Erro meu no aceite:** o gate pedia `Funis de Verificação` ≥ 2 no Debate 1, mas o bloco
+  literal só tem 1 linha com a expressão. O executor não adaptou o texto (certo) e reportou
+  PARCIAL. O entregável está correto; o limiar é que estava errado.
+- **Honestidade do executor:** flagrou também que Damasio, Clark e Friston estavam no texto
+  literal mas não na lista de prior art verificada por mim. Confirmei os três na web depois
+  do brief (Damasio: homeostatic feelings; Clark/Friston: predictive processing, com a
+  ressalva de que PP não é teoria da consciência). A nota "a confirmar" ficou desatualizada.
+- Pendências para a próxima rodada (não fazer sem o DEV responder):
+  1. Atualizar a "Notas do executor" (Damasio/Clark/Friston confirmados) e remover a ressalva.
+  2. Acrescentar a lição #7 em `docs/02-APRENDIZADOS.md`: `git grep -c` conta linhas, não
+     ocorrências; conferir o limiar contra o bloco literal, não contra o brief inteiro.
+- O Debate 1 aguarda as 4 respostas do DEV (seção 7 do registro).

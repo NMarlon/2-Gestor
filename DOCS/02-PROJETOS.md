@@ -367,10 +367,10 @@ git, log ou relatório; fica em `dados/config.json`, gitignored. O app escuta s�
 | Caminho | `C:\MarlonScripts\4-Estudos` |
 | Repo | `https://github.com/NMarlon/4-Estudos` (branch `main`) |
 | Objetivo do Marlon | Caderno de estudos pessoais com IA: conversas, debates e descobertas sobre inteligência, neurologia, espiritualidade, sociologia, matemática e realidade, documentados e organizados como mapa para IAs e humanos |
-| Estado | 🟢 11/12 — estrutura mínima entregue e medida (commit `3ad2e7e`): `docs/00-INDICE.md`, `AGENTS.md`, `README.md`; `IDEA.md` e `Planejamento/Principal.md` do DEV versionados como estavam. Sem push |
+| Estado | 🟢 11/12 — estrutura entregue; Debate 1 aberto (commit `55efb29`), aguardando as 4 respostas do DEV; listas e lições criadas; regras do DEV aplicadas. Sem push |
 | Stack | Markdown puro; OpenCode como escritor |
 | Papel do gestor | esta sessão, nomeada por Marlon em 11/12; sem perfil dedicado |
-| Docs do projeto | `IDEA.md` (visão, do DEV), `AGENTS.md` e `docs/00-INDICE.md` (entregues; brief `briefs/2026-12-11-p13-estrutura-inicial.md`) |
+| Docs do projeto | `IDEA.md` (visão, do DEV); regras do DEV em `Planejamento/Principal - IA Rules.md` e `Planejamento/Funis de Verificação.md`; `AGENTS.md`; `docs/00-INDICE.md`, `docs/01-TAREFAS.md`, `docs/02-APRENDIZADOS.md`; registros datados em `docs/` |
 | Caderno | `DOCS/P-13-Estudos/GESTOR.md` |
 | Risco principal | Formato do registro é hipótese até os primeiros estudos reais; a pasta `Planejamento/` é do DEV e a IA não escreve nela |
 

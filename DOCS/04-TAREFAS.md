@@ -1920,5 +1920,5 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
   conteúdo; `git status` limpo; sem push.
 - **Brief:** `briefs/2026-12-11-p13-sessao-1.md`
 - **Caderno:** `DOCS/P-13-Estudos/GESTOR.md`
-- **Estado:** 🟡 em despacho.
+- **Estado:** 🟢 entregue em 11/12 — commit `55efb29` (`OPENCODE-P13`); 1 gate (`Funis de Verificação` ≥ 2) falhou por limiar errado do gestor, não por defeito do conteúdo; sem push.
 
