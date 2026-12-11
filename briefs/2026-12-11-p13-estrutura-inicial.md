@@ -3,6 +3,8 @@
 **Data:** 2026-12-11
 **Dir:** `C:\MarlonScripts\4-Estudos`
 **Projeto:** P-13 · 4-Estudos (caderno de estudos do Marlon)
+**Aprovação do DEV:** 2026-12-11 14:00 — aprovado ("Lógico! … eu aprovo a criação dessas coisas").
+Este brief vence qualquer convenção do repositório em caso de conflito.
 
 ## PAPEL
 
