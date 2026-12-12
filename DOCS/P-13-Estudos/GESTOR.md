@@ -1,6 +1,6 @@
 # P-13 · 4-Estudos — caderno do gestor
 
-**Estado:** 2026-12-11 · estrutura entregue (commit `3ad2e7e`); Debate 1 aberto (commit `55efb29`), aguardando as 4 respostas do DEV. 10 arquivos versionados; sem push.
+**Estado:** 2026-12-12 · rodada 2 do Debate 1 entregue (commit `12a8951`), aguardando as 4 respostas da rodada 3. 11 arquivos versionados; sem push.
 
 ## Objetivo do DEV (palavras dele, 11/12)
 
@@ -148,3 +148,18 @@ Fora desta fase: subpastas por tema, templates, scripts, qualquer estudo de cont
   ligado ao Debate 1; o Debate 1 recebe nota de estado e a atualização da "Notas do
   executor" (Damasio/Clark/Friston confirmados); lições #7 e #8 em 02-APRENDIZADOS.
 - Fora de escopo: formalização completa do grafo (fica para a rodada 3), subpastas, push.
+
+## 12/12 — T-P13-003 entregue: rodada 2 medida
+
+- Executor: commit `12a8951` (`OPENCODE-P13`), 5 arquivos (1 novo, 4 editados); blob do
+  registro novo verificado pelo executor: LF puro, UTF-8 válido, 16492 B.
+- **Medido por mim no repo:** `git ls-files` = 11; `git status` limpo;
+  `origin/main..HEAD` = 3; gates 4–10 todos passaram (incluindo "a confirmar" = 0, a nota
+  desatualizada foi resolvida); conteúdo do registro novo lido e idêntico ao bloco literal.
+- Log: `logs/oc-p13-20261212-1100.log` — `status: OK`, 11 gates colados, dedupe de
+  "coletiv" vazio antes da escrita.
+- O Debate 1 agora tem nota de estado (12/12) apontando para a rodada 2; a rodada 2 tem as
+  respostas restituídas, ampliações, avaliação (fica de pé / precisa de reparo), IIT
+  contestada com as duas fontes, prior art nova, estado do debate e 4 perguntas da rodada 3.
+- Consciência coletiva entrou em futuras (pedido do DEV); lições #7 e #8 gravadas.
+- Aguardando: as 4 respostas do DEV (seção 6 do registro novo). Nada mais em despacho.

@@ -1940,5 +1940,5 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 - **Aceite:** gates de conteúdo; `git status` limpo; sem push; nada editado em Planejamento/.
 - **Brief:** `briefs/2026-12-12-p13-rodada-2.md`
 - **Caderno:** `DOCS/P-13-Estudos/GESTOR.md`
-- **Estado:** 🟡 em despacho.
+- **Estado:** 🟢 entregue em 12/12 — commit `12a8951` (`OPENCODE-P13`), 11 gates OK, medido pelo gestor; sem push. Aguarda as 4 respostas do DEV para a rodada 3.
 
