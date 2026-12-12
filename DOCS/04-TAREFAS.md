@@ -1922,3 +1922,23 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 - **Caderno:** `DOCS/P-13-Estudos/GESTOR.md`
 - **Estado:** 🟢 entregue em 11/12 — commit `55efb29` (`OPENCODE-P13`); 1 gate (`Funis de Verificação` ≥ 2) falhou por limiar errado do gestor, não por defeito do conteúdo; sem push.
 
+---
+
+## T-P13-003 · P-13: rodada 2 do Debate 1 (respostas do DEV + ampliação da tese)
+
+- **Aberta:** 2026-12-12 (o DEV respondeu as 4 perguntas e ampliou a tese; pediu registrar
+  o progresso, a direção e o ponto atual, seguindo as regras).
+- **Escopo:** `docs/2026-12-12-consciencia-rodada-2.md` (novo); nota de estado e atualização
+  das "Notas do executor" no Debate 1; `docs/00-INDICE.md`, `docs/01-TAREFAS.md`
+  (consciência coletiva entra como futura, pedido explícito do DEV), `docs/02-APRENDIZADOS.md`
+  (lições #7 e #8). Sem push.
+- **Decisões:** rodada 2 em registro próprio, ligado ao Debate 1; contestação forte da nova
+  definição (aprendizado vicário é Bandura, não consciência; autopoiese dá vida, não
+  consciência; planta consciente é posição enativista, não consenso); IIT contestada com
+  duas fontes verificadas; Mary e 2 Néfi registrados como fonte do DEV, não como prova.
+- **Entregável:** 1 registro novo + 4 edições + commit `OPENCODE-P13`.
+- **Aceite:** gates de conteúdo; `git status` limpo; sem push; nada editado em Planejamento/.
+- **Brief:** `briefs/2026-12-12-p13-rodada-2.md`
+- **Caderno:** `DOCS/P-13-Estudos/GESTOR.md`
+- **Estado:** 🟡 em despacho.
+

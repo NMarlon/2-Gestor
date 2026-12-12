@@ -123,3 +123,28 @@ Fora desta fase: subpastas por tema, templates, scripts, qualquer estudo de cont
   2. Acrescentar a lição #7 em `docs/02-APRENDIZADOS.md`: `git grep -c` conta linhas, não
      ocorrências; conferir o limiar contra o bloco literal, não contra o brief inteiro.
 - O Debate 1 aguarda as 4 respostas do DEV (seção 7 do registro).
+
+## 12/12 — rodada 2 (T-P13-003): respostas do DEV, rodada 2 do debate e correções
+
+- O DEV respondeu as quatro perguntas e ampliou a tese (mensagem de 12/12, 4743 tokens,
+  com ruído de voz-para-texto): parâmetro verdade/realidade, memória + força em direção à
+  verdade, seleção natural, aprendizado vicário como marca de consciência, escopo
+  individual/autossustentável, hierarquia, o agente que só observa, F3 deliberado +
+  intuitivo, D = ação (própria ou externa), representação física × consciência mental,
+  consciência ≠ ação (ente enjaulado), consciência ≠ controle mas inseparáveis,
+  consciência do que não muda com meio teórico (Mary + 2 Néfi 2:11–25), discernimento +
+  teste da bola como evidência, um universo/uma linha do tempo.
+- Pergunta dele: "Como assim IIT contestada?" — respondida com duas contestações reais:
+  Doerig et al. 2019 (unfolding argument) e IIT-Concerned/Fleming et al. 2023
+  ("The Integrated Information Theory of Consciousness as Pseudoscience", PsyArXiv,
+  DOI 10.31234/osf.io/zsr78).
+- Prior art nova verificada por mim em 12/12: Bandura (aprendizado vicário), autopoiese
+  (Maturana/Varela) e life-mind continuity (Thompson), Jackson 1982/1986 (Mary's room),
+  Evans & Stanovich 2013 (Type 1/Type 2), Tolman 1948 (mapa cognitivo), Dennett
+  (multiple drafts / user illusion), João 8:32 e 2 Néfi 2:11 (textos verificados).
+- Dedupe: "consciência coletiva" não existia em docs/ nem Planejamento/ → entra como
+  tarefa futura, como o DEV pediu.
+- Decisões minhas: rodada 2 é registro próprio `docs/2026-12-12-consciencia-rodada-2.md`,
+  ligado ao Debate 1; o Debate 1 recebe nota de estado e a atualização da "Notas do
+  executor" (Damasio/Clark/Friston confirmados); lições #7 e #8 em 02-APRENDIZADOS.
+- Fora de escopo: formalização completa do grafo (fica para a rodada 3), subpastas, push.
