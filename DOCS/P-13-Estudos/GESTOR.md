@@ -163,3 +163,16 @@ Fora desta fase: subpastas por tema, templates, scripts, qualquer estudo de cont
   contestada com as duas fontes, prior art nova, estado do debate e 4 perguntas da rodada 3.
 - Consciência coletiva entrou em futuras (pedido do DEV); lições #7 e #8 gravadas.
 - Aguardando: as 4 respostas do DEV (seção 6 do registro novo). Nada mais em despacho.
+
+## 12/12 — segunda passagem do DEV (decisões parciais)
+
+- Aceitou separar os três eixos: consciência (experiência) × verdade (conteúdo pareia com
+  o real) × testemunho (há prova). A tipologia "consciência verdadeira com/sem testemunho"
+  vira combinação de eixos; confirmar na rodada 3.
+- Respondeu a pergunta do enjaulado: ação interna conta; sem ação interna (simular, decidir,
+  lembrar) não há consciência — "de que vale essa consciência?". Tese revisada: consciência
+  exige ação, mas ação interna basta. O "de que vale" é premissa funcional/teleológica.
+- Pendente: Q1 (RL vicário — pediu explicação do que é RL) e Q2 (planta — pediu explicação
+  de life-mind continuity/enativismo). Explicações dadas no chat em 12/12; respostas dele
+  ficam para a próxima mensagem. Q3 (controle) e Q4 (mapeamento dos eixos) ainda abertas.
+- Nada no repo ainda: essas decisões entram na rodada 3 do Debate 1.
