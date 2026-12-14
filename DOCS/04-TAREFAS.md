@@ -1942,3 +1942,30 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 - **Caderno:** `DOCS/P-13-Estudos/GESTOR.md`
 - **Estado:** 🟢 entregue em 12/12 — commit `12a8951` (`OPENCODE-P13`), 11 gates OK, medido pelo gestor; sem push. Aguarda as 4 respostas do DEV para a rodada 3.
 
+---
+
+## T-054 · Transversal: emoji no início do título das sessões do Hermes Agent 🟡
+
+- **Aberta:** 2026-12-14 (pedido do DEV na sessão de gestor: "colocar um emoji equivalente
+  no início de cada sessão", para achar a sessão de olho na lista do app).
+- **Escopo:** aprovado por ele no formulário de 14/12 — **as 86 sessões que já têm título,
+  em todos os perfis que as tiverem**. Não gera título para as 367 sem título (isso é
+  decisão de conteúdo, fica para pedido explícito).
+- **Medido antes (14/12, leitura):** 9 bancos de sessão, 938 sessões, 455 visíveis no app,
+  **86 com título**, **0 com emoji**. Título em `sessions.title`; `hermes sessions rename`
+  custa ~18 s de startup por chamada (86 renames ≈ 26 min), então o caminho é SQL direto
+  com backup.
+- **Decisão editorial:** mapa `cache/emoji-titles.tsv` — 86 linhas, uma decisão por sessão,
+  nenhuma no fallback. Formato `emoji + espaço + título original`, resto do título intacto.
+- **Entregável:** `scripts/sessao-emoji.py` (stdlib) com `--dry-run` (padrão),
+  `--apply` (backup JSON antes de gravar, `title_source='user'`, idempotente, trava de
+  deriva) e `--restore`. Executor testa em **cópia** do banco; o `--apply` real é ato do
+  gestor.
+- **Brief:** `briefs/2026-12-14-t054-emoji-titulos-sessoes.md`
+- **Aceite:** `--help` exit 0; dry-run no mapa real com
+  `RESUMO  PENDENTE=86` e exit 0; `hermes -p researcher sessions list | grep -c "📚"` = 0
+  depois do dry-run; roteiro de cópia (apply/idempotência/restore) colado no relatório;
+  commit `OPENCODE-T054`.
+- **Estado:** 🟡 aberta em 14/12 09:40 — plano apresentado e escopo aprovado pelo DEV.
+
+
