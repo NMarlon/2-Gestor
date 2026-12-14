@@ -1184,3 +1184,34 @@ identidade já estabelecida (Bonferroni, inclusão-exclusão, definição de vio
 predição — e não entra no brief. O teste rápido: *qual número medido faria essa frase ficar
 falsa?* Se não houver nenhum, reescrever. A segunda versão do P63 (`R/D ≥ 0,15` nos densos) é
 uma predição de verdade: podia dar 0,02 e derrubar a leitura.
+
+
+---
+
+## E-057 — Brief que manda `git add X && git commit` commita o índice inteiro, inclusive o de outra sessão
+
+**Data.** 2026-12-14, T-054 (transversal), brief `2026-12-14-t054-emoji-titulos-sessoes.md`.
+
+**O que aconteceu.** O brief mandava `git add scripts/sessao-emoji.py` e depois
+`git commit -m ...`. Havia 6 arquivos *staged* por outra sessão (Gerente) no índice
+compartilhado. O `git commit` sem caminho levou todos: o commit `b109184` (`OPENCODE-T054`)
+aparece no `git log` com `Definições Oficiais Manuais/` (3 arquivos), um brief do P-07 e dois
+`cache/*.md` que o executor nunca tocou. Nada se perdeu — o conteúdo está lá — mas a autoria e
+o agrupamento ficaram errados, e a sessão do Gerente perdeu o ponto de retorno do próprio texto.
+
+**Por que o meu brief errou.** `git add <caminho>` prepara o caminho; `git commit` sem `--`
+ou `--only` publica **todo** o índice. O brief descrevia dois comandos certos e uma ligação
+errada entre eles.
+
+**Lição.** Em workspace com vários escritores, o commit do executor tem que nomear os caminhos
+na hora de commitar:
+
+```sh
+git -c user.name="OPENCODE-TXX" -c user.email="txx@2gestor.local" commit --only -m "..." -- <caminhos>
+```
+
+`--only` (ou `git commit <caminhos>`) ignora o resto do índice. E o aceite do brief pede um
+`git show --stat HEAD` provando que o commit tem **só** os arquivos do escopo — um número
+esperado de arquivos, não uma frase. `commit-agent.sh` já faz isso por construção (índice
+temporário); o buraco é o brief que manda o executor commitar fora do wrapper. Não reescrever
+história alheia para consertar: registra o desvio e segue.

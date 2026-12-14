@@ -1966,6 +1966,16 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
   `RESUMO  PENDENTE=86` e exit 0; `hermes -p researcher sessions list | grep -c "📚"` = 0
   depois do dry-run; roteiro de cópia (apply/idempotência/restore) colado no relatório;
   commit `OPENCODE-T054`.
-- **Estado:** 🟡 aberta em 14/12 09:40 — plano apresentado e escopo aprovado pelo DEV.
+- **Estado:** ✅ **concluída em 14/12 09:41**, medida na fonte pelo gestor.
+  `--apply` real: `RESUMO PENDENTE=0 APLICADO=86 JA_APLICADO=0 DERIVA=0 NAO_ENCONTRADA=0 ERRO=0`,
+  exit 0. Segunda passada: `JA_APLICADO=86` (idempotente). Conferido pelo leitor do próprio
+  app: `hermes sessions list` mostra `🗺️`, `📦`, `🧭`, `🐛`, `📚`, `🎨`; `hermes -p researcher`
+  mostra `📚`; `hermes -p matematico` mostra `🔬`/`⚙️`. Contagem por banco:
+  default 56 · manager 22 · matematico 5 · ctm-p06 1 · pdf-tts 1 · researcher 1 = **86**.
+  Backup das 86 linhas originais em `cache/backups/emoji-titles-20261214-094115.json`
+  (rollback: `python scripts/sessao-emoji.py --restore <backup>`). Script em `scripts/sessao-emoji.py`
+  (commit `b109184`, `OPENCODE-T054`). **Desvio registrado:** o commit do executor varreu 6
+  arquivos que estavam staged de outra sessão (índice compartilhado) — conteúdo preservado,
+  autoria errada; história não foi reescrita (E-057).
 
 
