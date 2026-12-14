@@ -33,6 +33,11 @@ medir. Seu trabalho termina em: script escrito, testado em cópia, commitado.
 - `title_source='user'` já existe no banco em uso (108 linhas no perfil
   `manager-developer-hermes`) — é o valor de título definido manualmente, e é o que impede
   o auto-título de sobrescrever o emoji depois.
+- **Alvo móvel, esperado:** a sessão `local-bfdbeec53d0bd57facae1f5145b4e98f1903b24406184415addd9c7b63e7f54b`
+  (o título dela é "Plano para editar títulos de sessões do Hermes Agent") tem
+  `title_source='llm'` e pode ser retitulada pelo auto-título **durante** esta execução. Se
+  ela aparecer como `DERIVA`, isso é esperado: reporte a linha, **não** force o número, não
+  edite o mapa.
 - Python do PATH é 3.11; use **stdlib apenas** (`sqlite3`, `argparse`, `json`, `io`, `os`,
   `sys`, `datetime`, `unicodedata`). Não instale nada.
 
@@ -152,6 +157,9 @@ Prove, colando a saída real:
    `--apply`, `--restore`, `--hermes-root`.
 2. `python scripts/sessao-emoji.py --map cache/emoji-titles.tsv --dry-run` →
    exit **0** e a última linha `RESUMO  PENDENTE=86  APLICADO=0  JA_APLICADO=0  DERIVA=0  NAO_ENCONTRADA=0  ERRO=0`.
+   Aceito também `PENDENTE=85  …  DERIVA=1` **se** a linha derivada for a sessão
+   `local-bfdbeec5…` do adendo de alvo móvel — nesse caso diga no relatório qual linha
+   derivou e qual era o título novo.
 3. Depois do dry-run, nada mudou no banco real:
    `hermes -p researcher sessions list | grep -c "📚"` → **0**.
 4. O roteiro do teste em cópia acima, com as saídas coladas no relatório.
