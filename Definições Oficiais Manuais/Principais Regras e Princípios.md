@@ -41,6 +41,9 @@ Eu estou contente com o resultado, vou continuar usando o Hermes Agent como send
 	1. Porém, ainda assim, a documentação do projeto e outros arquivos base desse tipo, scripts que a IA usa etc, DEVE estar num repositório do GitHub, deve ser criado um se não houver.
 8. SEMPRE tenha certeza que tem um último backup/commit feito antes de começar à modificar, para não perder nada do que já foi feito, antes do próximo trabalho. O executor (OpenCode), deve manter atualizado um arquivo com os backups, para que assim também, não precise reabrir no navegador e gastar tokens e tempo verificando algo que já foi registrado e é só ler.
 9. Ao iniciar um novo projeto, OBRIGATORIAMENTE deve seguir o protocolo de: "./Instrução Básicas de Novo Projeto para os Agentes Executores.md" para os agentes executores do novo projeto. 
+10. (Válido tanto para o GESTOR, quanto para o OpenCode (EXECUTOR)), Leia como usar subagentes em: "./Específicos/Do uso de Subagentes.md"
+11. SEMPRE que for criar algo em Python que NÃO PRECISE usar o CMD, use pythonw, para que não fique piscando uma janela incomodando meu uso. 
+12. SE for algo que fique ligado AO VIVO de plano de fundo, SEMPRE crie uma função Tray Icon para que possa visualizar os status (Ativo, desconectado etc) e tenha como "SAIR".
 
 
 #### Para Sites Wordpress
