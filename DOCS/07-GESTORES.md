@@ -90,6 +90,35 @@ tempo**, e o último apagar o trabalho do primeiro. Então:
 | Repo do projeto | **um escritor por vez**: o OpenCode do gestor daquele projeto. |
 | Medição | cada gestor mede o que publica. Número de outro só se citar a fonte. |
 
+## Onde mora cada coisa (regra do Marlon, 14/12/2026)
+
+Esta pasta é dos **gestores**, não dos **projetos**. Aqui mora só o que serve a
+qualquer gestor, hoje e amanhã:
+
+- protocolo, papéis, numeração e regras de convivência (`DOCS/00` a `08-GERENTE`);
+- `scripts/` que todos chamam (`oc-brief.ps1` e o que for de uso comum);
+- `briefs/` — o canal de execução (ver adiante);
+- `Definições Oficiais Manuais/` — só o Marlon altera.
+
+**Regra específica de um projeto mora no repositório daquele projeto**, no `DOCS/`
+dele. Vale para deploy, identidade, paleta, versão, notas de certificação,
+pendências, decisões técnicas e histórico de entrega.
+
+**Teste de uma linha:** *"se este projeto morrer amanhã, este texto continua útil
+para outro gestor?"* Se a resposta for não, está no lugar errado.
+
+**Exemplo concreto:** o caderno do FileFuse é `C:\MarlonScripts\FileFuse\DOCS\` —
+não `DOCS/P-12-FileFuse/`. O gestor do FileFuse lê e escreve lá; nesta pasta ele usa
+só o pipeline: brief, scripts e as DOCS que valem para todos.
+
+**Por quê:** bagunça e token. Quem assume um projeto não deve atravessar o caderno
+dos outros para achar a regra do seu, e esta pasta não pode crescer com o conteúdo
+de todos os projetos somados.
+
+**Brief não é regra.** `briefs/` fica aqui porque é o canal pelo qual qualquer gestor
+manda o OpenCode executar (`-Dir` aponta para o projeto). O brief é registro de
+execução; a regra que sobrevive à entrega é copiada para o `DOCS/` do projeto.
+
 ## Deploy
 
 Não muda: deploy é decisão do gestor daquele projeto, com medição antes/depois e
