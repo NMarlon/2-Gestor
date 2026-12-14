@@ -1215,3 +1215,82 @@ git -c user.name="OPENCODE-TXX" -c user.email="txx@2gestor.local" commit --only 
 esperado de arquivos, não uma frase. `commit-agent.sh` já faz isso por construção (índice
 temporário); o buraco é o brief que manda o executor commitar fora do wrapper. Não reescrever
 história alheia para consertar: registra o desvio e segue.
+
+
+---
+
+## E-058 · Caderno de projeto na pasta dos gestores vira bagunça (2026-12-14)
+
+**O que aconteceu:** `2-Gestor/DOCS/` guardava **11 cadernos de projeto** (P-01 a
+P-13, ~550 KB), sendo que cada um já tinha repositório próprio. O caderno do
+FileFuse chegou a ser escrito por um gestor que não era o dono do site.
+
+**Por que dói:** quem assume um projeto precisa ler a pasta compartilhada inteira
+para achar a regra do seu; e esta pasta cresce com o conteúdo de todos os
+projetos somados. Foi o que o Marlon chamou de bagunça e gasto de token.
+
+**Regra (em `07-GESTORES.md`, seção "Onde mora cada coisa"):** aqui só o que serve
+a **qualquer** gestor. Regra de projeto mora no `DOCS/` do repositório do projeto.
+Teste de uma linha: *"se este projeto morrer amanhã, este texto continua útil para
+outro gestor?"*
+
+**Brief não é regra.** `briefs/` fica aqui porque é o canal de execução; o que
+sobrevive à entrega é copiado para o `DOCS/` do projeto.
+
+---
+
+## E-059 · Retenção de dado não é prazo de validade do agendamento (2026-12-14)
+
+**O que aconteceu:** ao ler "linha com mais de 365 dias é apagada", o Marlon
+entendeu que **o cron job expira em um ano**. São coisas sem relação: a regra de
+365 dias apaga *registros antigos do banco de feedback*; o agendador do cPanel não
+tem prazo e roda até ser removido.
+
+**Por que dói:** decisão de infraestrutura tomada com a premissa errada.
+
+**Regra:** ao comunicar retenção, dizer o que é apagado e o que **não** é, na mesma
+frase. "Retenção de 365 dias nas linhas de feedback; o agendamento não tem prazo."
+
+---
+
+## E-060 · Token anunciado não é token gravado (2026-12-14)
+
+**O que aconteceu:** o Marlon criou o token de API do cPanel e disse que o colocou
+no `.env`. O arquivo não tinha a chave — a inserção não chegou ao disco (ou foi
+para outro arquivo). Sem verificar, o próximo passo seria uma chamada falhando por
+motivo obscuro.
+
+**Regra:** antes de usar credencial nova, **provar que ela existe no arquivo**
+(`grep -c '^TF_CPANEL_TOKEN=' .env`), sem imprimir o valor. Se não estiver, dizer
+ao Marlon onde procurou e pedir que confirme o salvamento — não tentar adivinhar.
+
+---
+
+## E-061 · Arquivo em cache com `max-age` de um ano não expira sozinho (2026-12-14)
+
+**O que aconteceu:** dois arquivos apagados do servidor continuavam respondendo
+`200` com `cf-cache-status: HIT`, `max-age=31536000` e um deles `immutable`.
+Conclusão errada possível: "com o tempo sai do ar". Não sai — a borda serve a
+cópia por um ano.
+
+**Regra:** cache de borda só se resolve com **purge**, e purge é ação de quem tem
+a conta da CDN. Se a conta é do provedor (HostGator), o caminho é o painel dele ou
+ticket; não prometer que "vai passar". Conferir sempre com `?cb=<algo>`: se a URL
+com parâmetro dá `404` e a sem parâmetro dá `200`, o problema é só cache.
+
+---
+
+## E-062 · Brief com diagnóstico pela metade manda o executor consertar a coisa errada (2026-12-14)
+
+**O que aconteceu:** a aba lateral continuava branca e eu briefei trocar o token
+`--sg-panel`. O executor fez exatamente o que o brief pedia — e a aba continuou
+branca, porque ela usava **outro** token (`--sg-ink`), que também era a cor do texto
+do painel. Consertar um quebraria o outro. Pior: escurecer o widget globalmente
+quebrou a página Pathway, que é clara de propósito (título em 1,08:1), e o executor
+teve que descobrir isso sozinho.
+
+**Regra:** antes de briefar correção de cor, medir o valor computado no navegador
+(`getComputedStyle`) e listar **todos** os usos do token. Brief que descreve o
+sintoma precisa nomear a propriedade real; quando o token serve a dois papéis, o
+conserto é separar os tokens, não escurecer um. E todo tema novo pede uma varredura
+das páginas que têm paleta própria (Pathway) antes de publicar.
