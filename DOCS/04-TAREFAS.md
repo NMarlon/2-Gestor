@@ -2025,6 +2025,27 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 
 ---
 
+## T-P13-007 · P-13: rodada 6, mapa matemático e regra do grafo (padrão do projeto)
+
+- **Aberta:** 2026-12-15 (respostas do DEV à rodada 5; anexo sobre arbítrio/valoração/bem
+  e mal; pedido de relações entre conceitos; pedido de tradução matemática em grafo,
+  variáveis, operações, fórmulas — "IMPORTANTE ISSO... vire seu padrão").
+- **Escopo:** `docs/2026-12-15-consciencia-rodada-6.md` (novo);
+  `docs/2026-12-15-mapa-matematico-consciencia.md` (novo); `AGENTS.md` (regra do grafo e
+  das relações); nota de estado na rodada 5; `docs/00-INDICE.md`; `docs/01-TAREFAS.md`
+  (rodada 6, mapa, regra; futuras 22–23); `docs/02-APRENDIZADOS.md` (lições 9 e 10).
+  Caderno (gestor). Sem push.
+- **Decisões:** o mapa matemático é [hipótese] onde precisou escolher definição; escala
+  g0–g5 proposta como leitura do gestor (a validar); 6 perguntas para a rodada 7; nomes
+  oficiais: metacognição, meta-aprendizagem, akrasia, realismo×relativismo moral,
+  teleonomia.
+- **Aceite:** gates de conteúdo; `git status` limpo; `git ls-files` = 18; rev-list 15; sem push.
+- **Brief:** `briefs/2026-12-15-p13-rodada-6.md`
+- **Caderno:** `C:\MarlonScripts\4-Estudos\docs\GESTOR\GESTOR.md`
+- **Estado:** 🟡 em despacho.
+
+---
+
 ## T-054 · Transversal: emoji no início do título das sessões do Hermes Agent 🟡
 
 - **Aberta:** 2026-12-14 (pedido do DEV na sessão de gestor: "colocar um emoji equivalente
