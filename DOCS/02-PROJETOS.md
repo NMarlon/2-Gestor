@@ -367,7 +367,7 @@ git, log ou relatório; fica em `dados/config.json`, gitignored. O app escuta s�
 | Caminho | `C:\MarlonScripts\4-Estudos` |
 | Repo | `https://github.com/NMarlon/4-Estudos` (branch `main`) |
 | Objetivo do Marlon | Caderno de estudos pessoais com IA: conversas, debates e descobertas sobre inteligência, neurologia, espiritualidade, sociologia, matemática e realidade, documentados e organizados como mapa para IAs e humanos |
-| Estado | 🟡 15/12 — rodada 6 + mapa matemático + regra do grafo em despacho (T-P13-007); futuras 22–23 (bem e mal; micro/macro). Sem push |
+| Estado | 🟢 15/12 — rodada 6, mapa matemático e regra do grafo entregues (commit `1d4873c`, 18 arquivos); 6 perguntas para a rodada 7; futuras 22–23. Sem push |
 | Stack | Markdown puro; OpenCode como escritor |
 | Papel do gestor | esta sessão, nomeada por Marlon em 11/12; sem perfil dedicado |
 | Docs do projeto | `IDEA.md` (visão, do DEV); regras do DEV em `Planejamento/Principal - IA Rules.md` e `Planejamento/Funis de Verificação.md`; `AGENTS.md`; `docs/00-INDICE.md`, `docs/01-TAREFAS.md`, `docs/02-APRENDIZADOS.md`; registros datados em `docs/` |
