@@ -81,6 +81,30 @@ autorização dos clientes (Q-020).
 revisão visual (bloco vazio do case, réguas, ficha de números, hero, campo Ano,
 fallback do reveal). Ver `Site TechFinder Servicos\docs\GESTOR.md` §7.
 
+**Sessão 14/12 (identidade escura, imagens, camada FileFuse, download):**
+
+- `c60f9a8` + D1b + D1c — paleta do FileFuse no site (escuro permanente,
+  `prefers-color-scheme` removido). Aba lateral com tokens próprios; Pathway
+  com override claro (widget global caía a 1,08:1).
+- `9bdbf50` — `api/cron.php` com `--listar` e `--apagar --confirmar`.
+- `4bd484e` + `8abff2d` — `docs/INFRA-CPANEL-E-CACHE.md`: cron, purge, feedback.
+  **Cron do cPanel ativo** (via API legada `/json-api/cpanel`, módulo Cron do
+  UAPI não existe aqui), `*/15`, confirmado por `cron_ultimo` às 13:00:02.
+- `7969369` — imagem real nos seis cartões (IMG1).
+- `ded8b2c` — Face The Fake com a arte oficial (recorte da tela de créditos em
+  painel claro) + link do itch no case; Reconhecedor refeito com rostos
+  desfocados (a versão anterior expunha nomes de pessoas reais).
+- `19b9373` + `96e6354` — camada visual estilo FileFuse: grade e brilhos,
+  conchas, selo âmbar numerado, título em Inter 800 com trecho ciano, véu na
+  grade, raio único 10px nos botões.
+- `dc3641d` + `c9973cb` — case do FileFuse com botão **Baixar para Windows**
+  (`releases/latest`) e link para `/FileFuse/`, nas três línguas; nota da Ficha
+  ajustada ("código-fonte privado; instalador público").
+
+**Pendências do Marlon:** conferir se o e-mail de resumo chegou; decidir se o
+cartão do portfólio abre o case ou a página do produto. `TF_SMTP_PASS` não
+existe no `.env` e o código usa `mail()`.
+
 ---
 
 ## T-001 · Estruturar workspace do gestor 🟢
