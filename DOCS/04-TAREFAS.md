@@ -1986,6 +1986,25 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 
 ---
 
+## T-P13-005 · P-13: rodada 4 do Debate 1 (definição do fim e da ação, valoração, emoções pedidas)
+
+- **Aberta:** 2026-12-15 (respostas do DEV à rodada 3; definição nova; lista de temas futuros
+  pedida por ele).
+- **Escopo:** `docs/2026-12-15-consciencia-rodada-4.md` (novo); nota de estado na rodada 3;
+  `docs/00-INDICE.md`; `docs/01-TAREFAS.md` (rodada 4 em andamento; futuras 13–20).
+  Caderno `docs/GESTOR/GESTOR.md` (escrito pelo gestor). Sem push.
+- **Decisões:** prior art verificada em 15/12 (Aristóteles, Newell & Simon, Suddendorf &
+  Corballis, von Bertalanffy, Anscombe, Hume, Bratman, von Neumann & Morgenstern, Squire,
+  Pavlov, LeDoux); 6 perguntas para a rodada 5; esclarecimento da "unidade consciente" na
+  seção 2.3 do registro.
+- **Entregável:** 1 registro novo + 3 edições + commit `OPENCODE-P13`.
+- **Aceite:** gates de conteúdo; `git status` limpo; sem push; nada em Planejamento/.
+- **Brief:** `briefs/2026-12-15-p13-rodada-4.md`
+- **Caderno:** `C:\MarlonScripts\4-Estudos\docs\GESTOR\GESTOR.md`
+- **Estado:** 🟡 em despacho.
+
+---
+
 ## T-054 · Transversal: emoji no início do título das sessões do Hermes Agent 🟡
 
 - **Aberta:** 2026-12-14 (pedido do DEV na sessão de gestor: "colocar um emoji equivalente
