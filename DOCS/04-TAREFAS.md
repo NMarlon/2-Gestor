@@ -1968,6 +1968,24 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 
 ---
 
+## T-P13-004 · P-13: rodada 3 do Debate 1 (RL, célula, simulação, fé, três eixos)
+
+- **Aberta:** 2026-12-15 (respostas do DEV à rodada 2; pediu explicação do controle e as
+  tarefas futuras "Entendimento" e "princípios e sistemas da fé").
+- **Escopo:** `docs/2026-12-15-consciencia-rodada-3.md` (novo); nota de estado na rodada 2;
+  `docs/00-INDICE.md`; `docs/01-TAREFAS.md` (rodada 3 em andamento; futuras 10–12). Caderno
+  em `docs/GESTOR/GESTOR.md` (escrito pelo gestor). Sem push.
+- **Decisões:** prior art verificada em 15/12 (Chalmers, Searle, von Uexküll, Ryle,
+  Hutchins, Clark & Chalmers, Plutarco); 6 perguntas para a rodada 4; explicação do
+  controle na seção 2.3 do registro.
+- **Entregável:** 1 registro novo + 3 edições + commit `OPENCODE-P13`.
+- **Aceite:** gates de conteúdo; `git status` limpo; sem push; nada em Planejamento/.
+- **Brief:** `briefs/2026-12-15-p13-rodada-3.md`
+- **Caderno:** `C:\MarlonScripts\4-Estudos\docs\GESTOR\GESTOR.md`
+- **Estado:** 🟡 em despacho.
+
+---
+
 ## T-054 · Transversal: emoji no início do título das sessões do Hermes Agent 🟡
 
 - **Aberta:** 2026-12-14 (pedido do DEV na sessão de gestor: "colocar um emoji equivalente
