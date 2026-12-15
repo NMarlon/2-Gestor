@@ -2005,6 +2005,26 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 
 ---
 
+## T-P13-006 · P-13: rodada 5 do Debate 1 + nota de pesquisa sobre valoração
+
+- **Aberta:** 2026-12-15 (respostas do DEV à rodada 4; adição da eficácia; pedido de
+  pesquisa sobre por que algo é negativo/positivo; pedido de guardar a pergunta da unidade;
+  pedido de guardar "saber" para depois).
+- **Escopo:** `docs/2026-12-15-consciencia-rodada-5.md` (novo);
+  `docs/2026-12-15-valoracao-por-que-algo-importa.md` (novo); nota de estado na rodada 4;
+  `docs/00-INDICE.md`; `docs/01-TAREFAS.md` (rodada 5 e pesquisa em andamento; futura 21).
+  Caderno `docs/GESTOR/GESTOR.md` (gestor). Sem push.
+- **Decisões:** prior art verificada em 15/12 (Peirce/James; Huxley; Scherer; Damasio;
+  Schultz/Dayan/Montague; Kahneman & Tversky; Parfit; Moore; Bandura; LeDoux); 5 perguntas
+  para a rodada 6; a pesquisa virou nota de estudo própria.
+- **Entregável:** 2 registros novos + 3 edições + commit `OPENCODE-P13`.
+- **Aceite:** gates de conteúdo; `git status` limpo; sem push; nada em Planejamento/.
+- **Brief:** `briefs/2026-12-15-p13-rodada-5.md`
+- **Caderno:** `C:\MarlonScripts\4-Estudos\docs\GESTOR\GESTOR.md`
+- **Estado:** 🟡 em despacho.
+
+---
+
 ## T-054 · Transversal: emoji no início do título das sessões do Hermes Agent 🟡
 
 - **Aberta:** 2026-12-14 (pedido do DEV na sessão de gestor: "colocar um emoji equivalente
