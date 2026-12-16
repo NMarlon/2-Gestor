@@ -2066,6 +2066,34 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 
 ---
 
+## T-P13-009 · P-13: manual de regras (docs/00-REGRAS.md) + apontadores + nota de notação
+
+- **Aberta:** 2026-12-16 (DEV: "crie um arquivo com todas as regras que eu estou passando
+  e que eu passei... para que todas as IAs leiam esse arquivo e cumpram"; "faça uma lista
+  de tarefas que você, como IA, vai executar... estabeleça isso também como regra"; "dá
+  uma relida nos arquivos que você escreveu desse negócio da escada").
+- **Escopo:** `docs/00-REGRAS.md` (novo); `AGENTS.md`; `docs/00-INDICE.md`;
+  `docs/01-TAREFAS.md` (linha 14 + futura 28); `docs/02-APRENDIZADOS.md` (lição 13); nota
+  de notação na rodada 7 e no mapa v2. Caderno (gestor). Sem push.
+- **Aceite:** `git ls-files` = 21; rev-list 21; gates de conteúdo; status limpo.
+- **Brief:** `briefs/2026-12-16-p13-regras.md`
+- **Estado:** 🟡 em despacho.
+
+---
+
+## T-P13-010 · P-13: plano de organização do acervo (livro didático + mapa) — só plano
+
+- **Aberta:** 2026-12-16 (DEV: "faça um plano de como vão organizar os arquivos... coloque
+  ele no modo planejamento, manda ele fazer um plano, depois me apresente, e aí então eu
+  autorizando, eu mando você executar").
+- **Escopo:** OpenCode com `-Agent plan` (somente leitura) a partir de
+  `briefs/2026-12-16-p13-plano-organizacao.md`; gestor apresenta o plano ao DEV; execução
+  só depois da autorização.
+- **Regra:** não mover, renomear nem criar estrutura antes da autorização.
+- **Estado:** 🟡 plano em produção.
+
+---
+
 ## T-054 · Transversal: emoji no início do título das sessões do Hermes Agent 🟡
 
 - **Aberta:** 2026-12-14 (pedido do DEV na sessão de gestor: "colocar um emoji equivalente
