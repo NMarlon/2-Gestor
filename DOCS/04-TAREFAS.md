@@ -2077,7 +2077,7 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
   de notação na rodada 7 e no mapa v2. Caderno (gestor). Sem push.
 - **Aceite:** `git ls-files` = 21; rev-list 21; gates de conteúdo; status limpo.
 - **Brief:** `briefs/2026-12-16-p13-regras.md`
-- **Estado:** 🟡 em despacho.
+- **Estado:** 🟢 entregue em 16/12 — commit `f74bdcf` (`OPENCODE-P13`), gates OK, medido pelo gestor; sem push.
 
 ---
 
@@ -2090,7 +2090,7 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
   `briefs/2026-12-16-p13-plano-organizacao.md`; gestor apresenta o plano ao DEV; execução
   só depois da autorização.
 - **Regra:** não mover, renomear nem criar estrutura antes da autorização.
-- **Estado:** 🟡 plano em produção.
+- **Estado:** 🟡 plano produzido (log `logs/oc-p13-20261216-plan-organizacao.log`) e apresentado ao DEV; **aguardando autorização** para executar.
 
 ---
 
