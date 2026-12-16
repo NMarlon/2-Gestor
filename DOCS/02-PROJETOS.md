@@ -376,3 +376,20 @@ git, log ou relatório; fica em `dados/config.json`, gitignored. O app escuta s�
 
 *Número provisório: P-13 é o primeiro livre; o Gerente confirma no registro.*
 
+---
+
+## P-14 · Hermes Agent — Fix — Double sessions fix
+
+| Campo | Valor |
+|---|---|
+| Caminho | `C:\MarlonScripts\1-Mini-Projetos\Hermes Agent\Fix\Double sessions fix` |
+| Repo | `1-Mini-Projetos` (git próprio; sem push) |
+| Objetivo do Marlon | Descobrir por que o Hermes Agent trava com 2+ sessões simultâneas e entregar a solução (usar todo o poder multi-sessão) |
+| Estado | 🟡 16/12 — diagnóstico medido (gateway multiplexado GIL-starved; issues upstream #153727/#149903/#159239/#150103/PR #148737; v0.23.5 local vs v1.0.5 atual); solução em preparação |
+| Stack | Hermes Agent v0.23.5 (MSIX Store, Windows), Python 3.14, SQLite WAL, `hermes serve` :80 + gateway :9120 |
+| Papel do gestor | esta sessão, nomeada por Marlon em 16/12; sem perfil dedicado |
+| Docs do projeto | `GESTOR.md` (caderno) e `evidencias/` na pasta do projeto |
+| Risco principal | Correção mexe em config/bancos vivos do Hermes — exige backup e rollback; atualização do MSIX depende do DEV |
+
+*Número provisório: P-14 é o primeiro livre; o Gerente confirma no registro.*
+

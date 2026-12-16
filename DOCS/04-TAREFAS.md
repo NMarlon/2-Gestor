@@ -2142,4 +2142,23 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
   arquivos que estavam staged de outra sessão (índice compartilhado) — conteúdo preservado,
   autoria errada; história não foi reescrita (E-057).
 
+---
+
+## T-P14-001 · P-14: travamento do Hermes Agent com 2+ sessões simultâneas — diagnóstico e solução 🟡
+
+- **Aberta:** 2026-12-16 (pedido do DEV nesta sessão de gestor).
+- **Escopo:** descobrir a causa medida do travamento (UI 30 s timeout em `session.resume` /
+  `GET /api/sessions/*/messages` / `/api/model/info` enquanto outra sessão roda turno), pesquisar
+  upstream e entregar a solução (config, higiene de bancos/processos, atualização).
+- **Caderno:** `C:\MarlonScripts\1-Mini-Projetos\Hermes Agent\Fix\Double sessions fix\GESTOR.md`.
+- **Contexto já verificado:** gateway único PID 18912 multiplexando 9 perfis (~760 MB, 141 threads,
+  ~2,9 núcleos com 2 agentes); web server PID 22084 :80; 3 pares fantasma de `hermes serve`;
+  manager state.db 365,6 MB + WAL 67,1 MB (state_meta 54,7 MB de admission results); raiz 422 MB;
+  `auxiliary.compression.context_length: 65500` em 6 configs; `tools.approval.timeout: 9999999`
+  (warning a cada 1 s); issues #153727, #149903, #159239, #150103, PR #148737; local v0.23.5
+  (`a428f534`) vs release v1.0.5 de 16/12.
+- **Entregável:** diagnóstico em `DOCS/DIAGNOSTICO.md` + solução em `DOCS/SOLUCAO.md` (na pasta do
+  projeto), correções aplicadas com antes/depois medido e rollback escrito.
+- **Estado:** 🟡 diagnóstico registrado (F0); F1–F4 em andamento.
+
 
