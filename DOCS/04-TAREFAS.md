@@ -2090,7 +2090,21 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
   `briefs/2026-12-16-p13-plano-organizacao.md`; gestor apresenta o plano ao DEV; execução
   só depois da autorização.
 - **Regra:** não mover, renomear nem criar estrutura antes da autorização.
-- **Estado:** 🟡 plano produzido (log `logs/oc-p13-20261216-plan-organizacao.log`) e apresentado ao DEV; **aguardando autorização** para executar.
+- **Estado:** 🟢 autorizada pelo DEV em 16/12 ("Autorizado!") — execução em T-P13-011.
+
+---
+
+## T-P13-011 · P-13: organização do acervo (Opção C) — execução em 3 etapas
+
+- **Aberta:** 2026-12-16 (DEV: "Autorizado!" ao plano da T-P13-010; pediu também ler o
+  `2-Gestor` como gestor).
+- **Etapas:** 1) `git mv` dos 10 registros para `docs/historico/` + refs em índice/tarefas;
+  2) livro parte 1 (guia, modelo, cap. 1–3 = 17 arquivos); 3) cap. 4–6 + 99 + `MAPA.md` +
+  edições em 00-INDICE, 00-REGRAS, AGENTS, README, 01-TAREFAS, 02-APRENDIZADOS (19 novos).
+- **Briefs:** `briefs/2026-12-16-p13-organizacao-etapa1.md`, `-etapa2.md`, `-etapa3.md`
+- **Aceite:** `git ls-files` = 57 ao fim; `docs/livro` = 35; 27 verbetes com `id`;
+  `MAPA.md` com busca, perguntas, trilha, grafo, lacunas; histórico intacto; sem push.
+- **Estado:** 🟡 em despacho.
 
 ---
 
