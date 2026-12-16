@@ -2159,6 +2159,13 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
   (`a428f534`) vs release v1.0.5 de 16/12.
 - **Entregável:** diagnóstico em `DOCS/DIAGNOSTICO.md` + solução em `DOCS/SOLUCAO.md` (na pasta do
   projeto), correções aplicadas com antes/depois medido e rollback escrito.
-- **Estado:** 🟡 diagnóstico registrado (F0); F1–F4 em andamento.
+- **Estado:** 🟡 **16/12 — diagnóstico fechado, 3 correções aplicadas, medido.** Causa: gateway único
+  multiplexando 9 perfis (188 % de um núcleo com 2 agentes; sessão de ~400 mil tokens) ⇒ timeouts de
+  30 s no Desktop; classe de #153727/#149903/#159239/#150103/PR #148737. Aplicado: removido
+  `auxiliary.compression.context_length: 65500` (6 configs), `approvals.timeout` 9999999→999999
+  (7 perfis), mortos 3 pares fantasma de `hermes serve`; medidor `scripts/medir.py` (OPENCODE-P14).
+  **Pendente (Marlon/app fechado):** update Store ≥ v1.0.5; `sessions optimize`/prune + state_meta;
+  binding 403 da sessão `20260604_125535_55acda`. Relatório: `briefs/2026-12-16-p14-relatorio.md`;
+  docs: `1-Mini-Projetos/Hermes Agent/Fix/Double sessions fix/DOCS/{DIAGNOSTICO,SOLUCAO}.md`.
 
 
