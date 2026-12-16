@@ -102,8 +102,24 @@ fallback do reveal). Ver `Site TechFinder Servicos\docs\GESTOR.md` §7.
   ajustada ("código-fonte privado; instalador público").
 
 **Pendências do Marlon:** conferir se o e-mail de resumo chegou; decidir se o
-cartão do portfólio abre o case ou a página do produto. `TF_SMTP_PASS` não
-existe no `.env` e o código usa `mail()`.
+cartão do portfólio abre o case ou a página do produto.
+
+**Sessão 16/12 (retrato, contato e arquivo de projetos):**
+
+- `4c098bd` — retrato novo (gravata colorida, corte quadrado 760×760, webp+jpg);
+  "Falar comigo" do header e do hero passou a apontar para `#contato` (o
+  `email.js` reescrevia para `mailto:` — por isso "não funcionava"); a seção de
+  contato ganhou dois botões: e-mail com assunto e WhatsApp com mensagem pronta.
+- `93eb6ea` — página `/projetos/` (PT/EN/ES): 21 cartões (13 produto, 3
+  ferramenta, 2 conteúdo, 3 pesquisa), filtro sem dependência em `arquivo.js`,
+  14 capas SVG para os projetos sem screenshot, link "Ver todos os 21 projetos"
+  na home.
+- `ff76f64` — capas refeitas como prancha numerada (numeral grande em ciano, sem
+  nome no SVG — serve aos três idiomas) e fio na capa do cartão.
+
+**Fora do arquivo (não são projeto):** `Vision Board` (fotos), `Pathway`
+(material de curso), `Marlon` (ajustes do PC), `3-Marlon Profissional
+Programming` (vazia), `Arquivo`.
 
 ---
 
