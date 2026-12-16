@@ -2046,6 +2046,26 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 
 ---
 
+## T-P13-008 · P-13: rodada 7, mapa matemático v2, graus nomeados, vício e moralidade
+
+- **Aberta:** 2026-12-16 (respostas do DEV à rodada 6 em dois anexos; pedido de nomear as
+  categorias de graus; pedido de contexto para cada palavra; pedido de modelo matemático;
+  regras: contribuição própria por rodada, contexto, deduzir por si).
+- **Escopo:** `docs/2026-12-16-consciencia-rodada-7.md` (novo);
+  `docs/2026-12-16-mapa-matematico-consciencia-v2.md` (novo); `AGENTS.md` (3 regras novas);
+  nota de estado na rodada 6; `docs/00-INDICE.md`; `docs/01-TAREFAS.md` (rodada 7, mapa v2,
+  futuras 24–27); `docs/02-APRENDIZADOS.md` (lições 11 e 12). Caderno (gestor). Sem push.
+- **Decisões:** nomes propostos — graus de estrutura, graus de representação, graus de
+  propósito; escala = composição; escada L0–L4 [hipótese]; prior art verificada em 16/12
+  (Turchin/metassistema, Simon 1962, autarkeia, Berridge & Robinson, Everitt & Robbins,
+  Turing/parada, Schrödinger, Cannon, Moore, Benatar); 6 perguntas para a rodada 8.
+- **Aceite:** gates de conteúdo; `git status` limpo; `git ls-files` = 20; rev-list 18; sem push.
+- **Brief:** `briefs/2026-12-16-p13-rodada-7.md`
+- **Caderno:** `C:\MarlonScripts\4-Estudos\docs\GESTOR\GESTOR.md`
+- **Estado:** 🟡 em despacho.
+
+---
+
 ## T-054 · Transversal: emoji no início do título das sessões do Hermes Agent 🟡
 
 - **Aberta:** 2026-12-14 (pedido do DEV na sessão de gestor: "colocar um emoji equivalente
