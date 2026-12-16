@@ -2159,13 +2159,17 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
   (`a428f534`) vs release v1.0.5 de 16/12.
 - **Entregável:** diagnóstico em `DOCS/DIAGNOSTICO.md` + solução em `DOCS/SOLUCAO.md` (na pasta do
   projeto), correções aplicadas com antes/depois medido e rollback escrito.
-- **Estado:** 🟡 **16/12 — diagnóstico fechado, 3 correções aplicadas, medido.** Causa: gateway único
-  multiplexando 9 perfis (188 % de um núcleo com 2 agentes; sessão de ~400 mil tokens) ⇒ timeouts de
-  30 s no Desktop; classe de #153727/#149903/#159239/#150103/PR #148737. Aplicado: removido
-  `auxiliary.compression.context_length: 65500` (6 configs), `approvals.timeout` 9999999→999999
-  (7 perfis), mortos 3 pares fantasma de `hermes serve`; medidor `scripts/medir.py` (OPENCODE-P14).
-  **Pendente (Marlon/app fechado):** update Store ≥ v1.0.5; `sessions optimize`/prune + state_meta;
-  binding 403 da sessão `20260604_125535_55acda`. Relatório: `briefs/2026-12-16-p14-relatorio.md`;
-  docs: `1-Mini-Projetos/Hermes Agent/Fix/Double sessions fix/DOCS/{DIAGNOSTICO,SOLUCAO}.md`.
+- **Estado:** ✅ **CONCLUÍDA 16/12 15:25 — medido.** Causa: gateway único multiplexando 9 perfis
+  (188 % de um núcleo com 2 agentes; sessão de ~400 mil tokens) ⇒ timeouts de 30 s no Desktop;
+  classe de #153727/#149903/#159239/#150103/PR #148737. Aplicado: (1) removido
+  `auxiliary.compression.context_length: 65500` (6 configs); (2) `approvals.timeout`
+  9999999→999999 (7 perfis); (3) mortos 3 pares fantasma de `hermes serve`; (4) update Store
+  v1.0.5 (Marlon) + gateway 18912→29436 (1.0.5, schema migrado, `sessions.project_id`); (5)
+  binding antigo da sessão `20260604_125535_55acda` regravado (SID novo) → 403 em loop parou
+  (último 15:20:46; 8 491 no total). Medição pós-update (`scripts/medir.py`, OPENCODE-P14):
+  `/api/status` 303 ms (era 1 137), serve 313 MB/24 threads (era 478/75), 0 timeouts após o
+  restart. Opcional pendente: `sessions optimize` com o app fechado. Relatório:
+  `briefs/2026-12-16-p14-relatorio.md`; docs: `1-Mini-Projetos/Hermes Agent/Fix/Double sessions
+  fix/DOCS/{DIAGNOSTICO,SOLUCAO}.md`.
 
 

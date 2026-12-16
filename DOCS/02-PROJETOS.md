@@ -385,7 +385,7 @@ git, log ou relatório; fica em `dados/config.json`, gitignored. O app escuta s�
 | Caminho | `C:\MarlonScripts\1-Mini-Projetos\Hermes Agent\Fix\Double sessions fix` |
 | Repo | `1-Mini-Projetos` (git próprio; sem push) |
 | Objetivo do Marlon | Descobrir por que o Hermes Agent trava com 2+ sessões simultâneas e entregar a solução (usar todo o poder multi-sessão) |
-| Estado | 🟡 16/12 — diagnóstico medido (gateway multiplexado GIL-starved; issues upstream #153727/#149903/#159239/#150103/PR #148737; v0.23.5 local vs v1.0.5 atual); solução em preparação |
+| Estado | ✅ 16/12 — CONCLUÍDO e medido: config (context_length removido, approvals.timeout 999999), 3 pares `hermes serve` fantasma mortos, update v1.0.5 + gateway 29436 (schema migrado), binding 403 corrigido; `/api/status` 303 ms pós-update; 0 timeouts. Opcional: `sessions optimize` com o app fechado |
 | Stack | Hermes Agent v0.23.5 (MSIX Store, Windows), Python 3.14, SQLite WAL, `hermes serve` :80 + gateway :9120 |
 | Papel do gestor | esta sessão, nomeada por Marlon em 16/12; sem perfil dedicado |
 | Docs do projeto | `GESTOR.md` (caderno) e `evidencias/` na pasta do projeto |
