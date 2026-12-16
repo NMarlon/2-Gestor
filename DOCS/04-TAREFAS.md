@@ -2062,7 +2062,7 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 - **Aceite:** gates de conteúdo; `git status` limpo; `git ls-files` = 20; rev-list 18; sem push.
 - **Brief:** `briefs/2026-12-16-p13-rodada-7.md`
 - **Caderno:** `C:\MarlonScripts\4-Estudos\docs\GESTOR\GESTOR.md`
-- **Estado:** 🟡 em despacho.
+- **Estado:** 🟢 entregue em 16/12 — commit `3beb1c9` (`OPENCODE-P13`), 16 gates OK, medido pelo gestor; sem push. Aguarda as 6 respostas do DEV para a rodada 8.
 
 ---
 
