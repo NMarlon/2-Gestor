@@ -2104,7 +2104,7 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 - **Briefs:** `briefs/2026-12-16-p13-organizacao-etapa1.md`, `-etapa2.md`, `-etapa3.md`
 - **Aceite:** `git ls-files` = 57 ao fim; `docs/livro` = 35; 27 verbetes com `id`;
   `MAPA.md` com busca, perguntas, trilha, grafo, lacunas; histórico intacto; sem push.
-- **Estado:** 🟡 em despacho.
+- **Estado:** 🟢 entregue em 16/12 — commits `20cad0e`, `68e51bc`, `714da39` (`OPENCODE-P13`), conteúdo OK em todos os gates (3 relatos PARCIAL só por contagem errada do gestor no aceite); `git ls-files` = 57; sem push.
 
 ---
 
