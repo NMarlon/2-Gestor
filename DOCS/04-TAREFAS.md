@@ -134,6 +134,10 @@ Programming` (vazia), `Arquivo`.
   (13/3/2), chip Pesquisa removido; nova seção `#contato` no fim do arquivo
   ("Gostou do que viu? Veja o que podemos fazer com o seu projeto.") com botões
   de e-mail e WhatsApp; "Falar comigo" do header aponta para `#contato`.
+- `22590e6` — LU1: clique na imagem do cartão (18 do arquivo, 6 da home)
+  abre lightbox full-screen com a imagem inteira (1200×750, `contain`), legenda
+  com o nome, × e Esc; clique fora fecha; scroll e foco restaurados; clicar na
+  imagem não navega para o case (título/"Ver case" continuam levando).
 
 ---
 
