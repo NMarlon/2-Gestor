@@ -121,6 +121,20 @@ cartão do portfólio abre o case ou a página do produto.
 (material de curso), `Marlon` (ajustes do PC), `3-Marlon Profissional
 Programming` (vazia), `Arquivo`.
 
+**Sessão 17/12 (screenshots e enxugada do arquivo):**
+
+- `f2b88fc` — SS1: 7 screenshots reais no lugar das pranchas (Painel Hermes,
+  Calendário CTM, Agendador To Do, Alerta CTM, opencode-cleaner em terminal,
+  quadro de vídeo do Alexandre, slide gerado). 7 ficaram com prancha por não
+  terem tela: Hermes-Mobile, Árvore Genealógica, PackStickMaker, Hermes Agent
+  Fix, Problemas Matemáticos, Matemática Descobertas, 4-Estudos.
+- `a444541` — AR3: "Alexandre — Vídeos" → "Cortes de vídeos do YouTube"
+  (EN/ES); omitidos Problemas Matemáticos, Matemática — Descobertas e
+  4-Estudos (capas SVG continuam no disco); arquivo passa a 18 cartões
+  (13/3/2), chip Pesquisa removido; nova seção `#contato` no fim do arquivo
+  ("Gostou do que viu? Veja o que podemos fazer com o seu projeto.") com botões
+  de e-mail e WhatsApp; "Falar comigo" do header aponta para `#contato`.
+
 ---
 
 ## T-001 · Estruturar workspace do gestor 🟢
