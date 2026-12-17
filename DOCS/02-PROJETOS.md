@@ -344,17 +344,31 @@ git, log ou relatório; fica em `dados/config.json`, gitignored. O app escuta s�
 
 ## P-12 · FileFuse (app desktop) — número provisório
 
+> **Medição do GESTOR · 2026-12-17:** ficha sincronizada com as T-P12-001 a T-P12-003.
+> Supabase descartado pelo Marlon em 10/12; feedback grava no MySQL `marlo470_filefuse`
+> da HostGator via `POST https://techfinder.dev.br/api/feedback.php`, validado pela UI
+> (clique real → "Feedback enviado", banco de 3 → 4 linhas). Release **0.2.3** publicada
+> no repo público `NMarlon/FileFuse-Releases`: `releases/latest` sem token → `200`, 8
+> assets (`filefuse.exe`, `filefuse-runner.exe`, `filefuse-updater.exe`, `SHA256SUMS.txt`
+> + 4 `.sig` de 129 B). App é executável/zip, não instalável — ok assim.
+
 | Campo | Valor |
 |---|---|
 | Caminho | `C:\MarlonScripts\FileFuse` |
-| Repo | privado (`NMarlon/FileFuse`), branch local `master`; HEAD em 10/12 = `78a93e2` |
+| Repo | privado (`NMarlon/FileFuse`), branch `main`; HEAD em 17/12 = `bd3e78d` |
 | Objetivo do Marlon | Corrigir o envio do formulário de feedback do app, que não envia nada |
-| Estado | 🟡 10/12 — bug diagnosticado na fonte (dependência de `telegram_config.json` inexistente, deterministicamente); correção via Supabase decidida pelo DEV; aguardando tabela no Supabase |
-| Stack | Rust + Slint (Windows x64), telemetria em Supabase, updater Ed25519 |
+| Estado | 🟢 11/12 — feedback corrigido e validado; release 0.2.3 no GitHub público e no site, com updater apontando para `FileFuse-Releases`. **Falta o Marlon instalar a 0.2.3 uma vez** (a 0.2.2 aponta para o repo privado e não vê a atualização) |
+| Stack | Rust + Slint (Windows x64), executável/zip, feedback via endpoint próprio PHP/MySQL, telemetria em Supabase, updater Ed25519 |
 | Papel do gestor | esta sessão, nomeada por Marlon em 10/12 |
 | Docs do projeto | `DOCS/01-NOTAS-CERTIFICACAO.md`, `PENDENCIAS.md`, `README.md` no repo |
-| Caderno | `DOCS/P-12-FileFuse/GESTOR.md` |
-| Risco principal | Chave publishable permite POST em massa na tabela nova; volume baixo hoje |
+| Caderno | `DOCS/GESTOR.md` no repo do projeto (desde 14/12) |
+| Risco principal | Endpoint de feedback sem token (limite de 5/hora por hash de IP); 0.2.2 instalado não vê a 0.2.3; telemetria sem opt-in e assinatura/SmartScreen dependem de decisão do Marlon |
+
+**Evidência (T-P12-001 a T-P12-003, `04-TAREFAS.md`):** commits `aa53caa` (app),
+`8407d01` (UI), `e15a73e` (0.2.2), `92ae59e` (catálogo de frases), `3c1da96` (0.2.3),
+`9b2809f` (timeout do CI); site `472b262`. Release:
+`https://github.com/NMarlon/FileFuse-Releases/releases/tag/v0.2.3` (publicado
+2026-12-11T14:28:07Z; `draft: false`, `prerelease: false`).
 
 *Número provisório: P-12 é o primeiro livre; o Gerente confirma no registro.*
 
