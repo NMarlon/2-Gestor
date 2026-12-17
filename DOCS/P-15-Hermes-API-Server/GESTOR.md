@@ -38,3 +38,13 @@ Configurar o acesso remoto seguro do Hermes para o assistente pessoal, em 5 pass
 - **Gateway não reiniciado:** a subida foi por recarga a quente do `.env`; se um restart completo for exigido, fazer fora da árvore do gateway (ver P-14), pois a sessão atual morre junto.
 - **Sem brief ao OpenCode:** operação de credencial/configuração (`.env`, HTTP local, `tailscale serve`) — ato do gestor; não há diff de código a entregar.
 - **Não testado:** chamada do assistente pessoal externo; renovação do certificado Tailscale; comportamento após reboot (`.env` e `tailscale serve --bg` persistem).
+
+## Ajuste 17/12 — 443 de volta ao OpenCode; API em HTTPS :10000
+
+Pedido do DEV: preservar 443 (OpenCode) e 8443, expor a API do Hermes em `--https=10000`.
+
+- Status inicial medido: `443 → 127.0.0.1:28894` (OpenCode), `:8443 → 127.0.0.1:80`, `:8444 → 127.0.0.1:9120` — a raiz já tinha voltado para o OpenCode.
+- Executado: `tailscale serve --bg --https=10000 http://127.0.0.1:8642` → exit 0; `https://marlon-dell-pc.tail6ded59.ts.net:10000/ |-- proxy http://127.0.0.1:8642`.
+- Local: `GET http://127.0.0.1:8642/api/sessions` sem chave → **401** (`gateway_auth_error`); com `Authorization: Bearer <chave do .env>` → **200**, 43 sessões (`has_more=false`).
+- Tailnet: `GET https://marlon-dell-pc.tail6ded59.ts.net:10000/api/sessions` sem chave → **401**, `application/json`, `type: gateway_auth_error` (não HTML).
+- Status final: `:10000 → 127.0.0.1:8642`, `443 → 127.0.0.1:28894`, `:8443 → 127.0.0.1:80`, `:8444 → 127.0.0.1:9120` — todos `(tailnet only)`; sem Funnel. Nenhum erro inesperado; a chave não foi impressa.

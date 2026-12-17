@@ -2225,4 +2225,10 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 - **Contexto já verificado:** gateway default-profile multiplexer PID 29436 (v1.0.5); `hermes -p default config env-path` = `C:\Users\Marlon\AppData\Local\hermes\.env`; nenhum `.env` tinha `API_SERVER_KEY`; Tailscale Serve já ocupava 443 (OpenCode 28894), 8443 (Hermes 80) e 8444 (webapp 9120).
 - **Estado:** ✅ **CONCLUÍDA 17/12 11:59 — medido.** `API_SERVER_ENABLED=true` e `API_SERVER_KEY` (64 chars) no `.env` default (backup `.env.bak-20261217T115504`). O gateway recarregou o `.env` a quente (watcher 30 s): `gateway.log` 11:55:20 `[Api_Server] API server listening on http://127.0.0.1:8642 (model: hermes-agent)` e `api_server connected`; `netstat`: `127.0.0.1:8642 LISTENING PID 29436`. `GET /api/sessions` com Bearer → **200**, 43 sessões (`limit 50`, `has_more=false`); sem auth → 401. Via tailnet `https://marlon-dell-pc.tail6ded59.ts.net/api/sessions` → 200, 43, 0,395 s. `tailscale serve status`: 443 → 127.0.0.1:8642 (tailnet only), 8443 → 80, 8444 → 9120; sem Funnel. **Ressalva:** o comando exato substituiu o handler 443 anterior (OpenCode `127.0.0.1:28894`, que segue local 200). Relatório: `briefs/2026-12-17-p15-relatorio.md`.
 
+## T-P15-002 · P-15: expor a API do Hermes em HTTPS :10000 preservando 443/8443 🟢
+
+- **Aberta:** 2026-12-17 (pedido do DEV).
+- **Escopo:** não alterar 443 (OpenCode) nem 8443; adicionar `tailscale serve --bg --https=10000 http://127.0.0.1:8642`; validar 401/200 local e 401 `gateway_auth_error` via tailnet; sem Funnel; não mostrar a chave.
+- **Estado:** ✅ **CONCLUÍDA — medido.** Status inicial: `443 → 127.0.0.1:28894`, `8443 → 127.0.0.1:80`, `8444 → 127.0.0.1:9120`. Adicionado `:10000 → 127.0.0.1:8642` (exit 0). Local sem chave → 401; com Bearer do `.env` → 200, 43 sessões (`has_more=false`); `https://marlon-dell-pc.tail6ded59.ts.net:10000/api/sessions` sem chave → 401 `application/json`, `type: gateway_auth_error` (não HTML). Status final: 4 rotas, todas `(tailnet only)`; sem Funnel. Relatório: `briefs/2026-12-17-p15-relatorio-ajuste.md`.
+
 
