@@ -138,6 +138,17 @@ Programming` (vazia), `Arquivo`.
   abre lightbox full-screen com a imagem inteira (1200×750, `contain`), legenda
   com o nome, × e Esc; clique fora fecha; scroll e foco restaurados; clicar na
   imagem não navega para o case (título/"Ver case" continuam levando).
+- GitHub Desktop "Authentication failed": o Desktop força o OpenSSH do Windows,
+  que não achava a chave (nome custom `github_techfinder`). Criado
+  `C:\Users\Marlon\.ssh\config` (Host github.com). 45 commits empurrados e
+  `~/.ssh/config` passou a servir aos dois.
+- Limpeza dos prints no repo do site: `prints/` (65 arquivos, 44,6 MB) fora do
+  histórico via `git filter-repo --path prints --invert-paths` (97→94 commits,
+  `.git` 55 MB → 5,3 MB), push forçado `22590e6 → 0eba225`; `.gitignore` ganhou
+  `prints/`, `Planejamento/`, `originais/`; 36 briefs recentes commitados;
+  4 exemplos do site em `docs/portfolio/` (home 1440, arquivo 1440, case
+  FileFuse 1440, home 390; JPG ~370 KB). Backup do histórico antigo em
+  `scratch/TechFinder-pre-limpa.bundle`.
 
 ---
 
