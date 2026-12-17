@@ -2217,4 +2217,12 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
   `briefs/2026-12-16-p14-relatorio.md`; docs: `1-Mini-Projetos/Hermes Agent/Fix/Double sessions
   fix/DOCS/{DIAGNOSTICO,SOLUCAO}.md`.
 
+## T-P15-001 · P-15: acesso remoto ao Hermes API server via Tailscale 🟢
+
+- **Aberta:** 2026-12-17 (pedido do DEV nesta sessão de gestor).
+- **Escopo:** `.env` do Hermes com `API_SERVER_ENABLED=true` + `API_SERVER_KEY` (64 hex, gerada se ausente); API server escutando em `127.0.0.1:8642` com linha no log; teste autenticado `GET /api/sessions`; `tailscale serve --bg http://127.0.0.1:8642` (tailnet only, sem Funnel).
+- **Caderno:** `DOCS/P-15-Hermes-API-Server/GESTOR.md`.
+- **Contexto já verificado:** gateway default-profile multiplexer PID 29436 (v1.0.5); `hermes -p default config env-path` = `C:\Users\Marlon\AppData\Local\hermes\.env`; nenhum `.env` tinha `API_SERVER_KEY`; Tailscale Serve já ocupava 443 (OpenCode 28894), 8443 (Hermes 80) e 8444 (webapp 9120).
+- **Estado:** ✅ **CONCLUÍDA 17/12 11:59 — medido.** `API_SERVER_ENABLED=true` e `API_SERVER_KEY` (64 chars) no `.env` default (backup `.env.bak-20261217T115504`). O gateway recarregou o `.env` a quente (watcher 30 s): `gateway.log` 11:55:20 `[Api_Server] API server listening on http://127.0.0.1:8642 (model: hermes-agent)` e `api_server connected`; `netstat`: `127.0.0.1:8642 LISTENING PID 29436`. `GET /api/sessions` com Bearer → **200**, 43 sessões (`limit 50`, `has_more=false`); sem auth → 401. Via tailnet `https://marlon-dell-pc.tail6ded59.ts.net/api/sessions` → 200, 43, 0,395 s. `tailscale serve status`: 443 → 127.0.0.1:8642 (tailnet only), 8443 → 80, 8444 → 9120; sem Funnel. **Ressalva:** o comando exato substituiu o handler 443 anterior (OpenCode `127.0.0.1:28894`, que segue local 200). Relatório: `briefs/2026-12-17-p15-relatorio.md`.
+
 

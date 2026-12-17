@@ -393,3 +393,19 @@ git, log ou relatório; fica em `dados/config.json`, gitignored. O app escuta s�
 
 *Número provisório: P-14 é o primeiro livre; o Gerente confirma no registro.*
 
+---
+
+## P-15 · Hermes API Server — acesso remoto seguro via Tailscale
+
+| Campo | Valor |
+|---|---|
+| Caminho | config do host: `C:\Users\Marlon\AppData\Local\hermes\.env` (sem repo próprio) |
+| Objetivo do Marlon | Dar ao assistente pessoal acesso remoto autenticado ao Hermes, só no tailnet, via API server + Tailscale Serve |
+| Estado | ✅ 17/12 — API server em `127.0.0.1:8642`; `https://marlon-dell-pc.tail6ded59.ts.net/` (tailnet only); `GET /api/sessions` 200 com 43 sessões; chave (64 hex) no `.env` do perfil default |
+| Stack | Hermes Agent 1.0.5 (gateway PID 29436), Tailscale Serve 1.104.6 |
+| Papel do gestor | esta sessão, nomeada por Marlon em 17/12; sem perfil dedicado |
+| Caderno | `DOCS/P-15-Hermes-API-Server/GESTOR.md` |
+| Risco principal | O comando pedido de Tailscale Serve substituiu a raiz 443 que apontava para o OpenCode (`127.0.0.1:28894`); OpenCode local segue de pé, sem rota tailnet |
+
+*Número provisório: P-15 é o primeiro livre; o Gerente confirma no registro.*
+
