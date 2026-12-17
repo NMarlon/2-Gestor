@@ -1938,14 +1938,20 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
   `timeout 60`, `Verify signatures` ativo e publish na repo pública.
   Medido: `/releases/latest` **sem token** → `200` com `v0.2.3` e 8 assets; teste real
   `update_publico_encontra_versao_nova` → `ok`; download anônimo com SHA256 igual ao
-  `SHA256SUMS.txt`; site na 0.2.3 com hash idêntico. **Resta o DEV instalar a 0.2.3 uma vez**
-  (o 0.2.2 aponta para a repo privada e não vê a atualização).
+  `SHA256SUMS.txt`; site na 0.2.3 com hash idêntico. **Validação do DEV (17/12/2026):**
+  testou a 0.2.3 da pasta `releases/0.2.3` e aprovou — *"parece ok pra mim"*. **FECHADA.**
 - **Riscos abertos:** Rust/SDK/Build Tools instalados na máquina pelo executor;
   `planning/frases_bemvindo.json` agora versionado (1,2 MB — resolvido em T-P12-002c);
   CI de `fmt`/`clippy` falha por dívida antiga em `src/compiler.rs` e
-  `src/bin/filefuse-signer.rs`; `Verify signatures` do workflow `skipped`.
-- **Caderno:** `DOCS/P-12-FileFuse/GESTOR.md` (medições e rollback).
-- **Estado:** 🟢 release 0.2.2 publicada (GitHub + site) e feedback validado pela UI; fecha quando o DEV validar a nova versão.
+  `src/bin/filefuse-signer.rs`; `Verify signatures` ativo desde a 0.2.3 (success no run
+  `48796765636`).
+- **Caderno:** `DOCS/GESTOR.md` no repo do projeto (medições, validação e rollback);
+  validação registrada no commit `120e70c` (`OPENCODE-P12`) — também sincronizou
+  `PENDENCIAS.md` (saíram os itens 3, 4 e 6, já resolvidos) e a linha do repositório
+  de atualização em `DOCS/01-NOTAS-CERTIFICACAO.md`.
+- **Estado:** ✅ FECHADA em 17/12 — DEV testou a 0.2.3 (pasta `releases/0.2.3`) e
+  aprovou: *"parece ok pra mim"*; T-P12-001/002/003 concluídas. A linha `[TESTE P12]`
+  permanece na tabela `feedback` (mais testes do DEV; ele apaga depois).
 
 ---
 
