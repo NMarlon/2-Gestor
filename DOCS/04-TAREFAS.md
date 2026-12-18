@@ -150,6 +150,49 @@ Programming` (vazia), `Arquivo`.
   FileFuse 1440, home 390; JPG ~370 KB). Backup do histórico antigo em
   `scratch/TechFinder-pre-limpa.bundle`.
 
+**Sessão 17/12 (noite — SC1, scroll suave no site todo):**
+
+- Pedido do Marlon (via MegaMan, 17/12 noite): scroll suave com inércia como
+  `pika.art/pricing` no site todo; respeitar `prefers-reduced-motion`, não quebrar
+  o toque no celular, âncoras/links internos e performance; medir antes/depois;
+  deploy conforme as regras do projeto. **Quem fez:** Gerente escreveu o brief e
+  mediu; OpenCode executou código, commit e deploy.
+- Brief `briefs/2026-12-17-p04-sc1-scroll-suave.md` (commit `61bfeae`, GESTOR-P04).
+  Pesquisa: pika.art carrega **Lenis** (chunk `1zd323c2jehfa.js`); escolhido Lenis
+  **1.3.31** MIT, vendorizado self-hosted (CSP do site só permite `'self'`).
+- Commit `7cc1628` (OPENCODE-SC1; trailer na mensagem): 4 arquivos novos + 31 HTML
+  com +3 linhas antes de `</head>` (93 inserções, 0 deleções; `site.js` e CSS
+  existentes intactos). Novos: `assets/js/vendor/lenis.min.js` 22.315 B, sha256
+  `9eed341d…` (bytes exatos do upstream) + `lenis.LICENSE.txt`; `assets/js/smooth-scroll.js`
+  2.996 B (só `(hover:hover) and (pointer:fine)`; não inicializa em
+  `prefers-reduced-motion`; âncora própria com `preventDefault`+`scrollTo`+`pushState`;
+  `prevent` em `#menu-principal` e `dialog`); `assets/css/lenis.css` 513 B.
+- Deploy `--upload --remote-dir /`: 132 arquivos, 2.437.470 B. **Medido pelo Gerente
+  no ar** (UA Chrome/131, URL limpa): 31/31 páginas **200** com as 3 tags versionadas
+  (`lenis.css?v=2f668ae8`, `lenis.min.js?v=9eed341d`, `smooth-scroll.js?v=4d6140a7`);
+  sha256 dos 3 no ar = local = upstream. HTML de `/`: 26.759 → **26.970 B** (+211; as
+  demais +211 também); JS da home 20.554 → 45.865 B raw (lenis 6.289 + smooth 1.226
+  gzip-9 local, estimativa; CSS +252 gzip-9).
+- Comportamento medido (OpenCode/Playwright, 1 Chromium; Gerente reconferiu no ar com
+  `scripts/medir-cdp.py`, 2 lançamentos): wheel 3×400 → série amortecida até 1200
+  (ex. 365→581→825→…→1200), `html.js.lenis`, `scrollWidth==clientWidth`, 0 erro de
+  console; `reduce` → sem classe `lenis`, delta nativo 0,400,800,1200, volta ao vivo;
+  390 com toque/pointer coarse → sem Lenis, toque nativo, menu ok; âncora `#servicos`
+  para em 83,5 px = `scroll-padding-top` real **84 px** (desktop; 76 px no mobile);
+  `#contato`/`#download` param no `maxScroll` (estão no fim da página — não é defeito);
+  modal do Pathway rola por dentro sem mover o fundo; lightbox e filtro ok.
+- **Divergência do brief:** eu estimara 76 px de offset no desktop; o real é 84 px
+  (`--header-h` 68 + 16). Critério válido: igual ao `scroll-padding-top` computado.
+- **Ressalva de processo:** `7cc1628` saiu com autor `Marlon Rebello Viana` (padrão
+  antigo do repo do site; trailer `Agente: OPENCODE-SC1`); o repo não tem hook de
+  identidade. História não reescrita.
+- **Reversão à mão:** `git revert 7cc1628 && python scripts/deploy.py --upload --remote-dir /`
+  (os 4 arquivos novos ficam órfãos no servidor, sem referência). Base: `61bfeae`.
+- **Não testado:** celular físico, Safari/iOS, Firefox (toque só emulado em Chromium).
+- **Decisão do Marlon:** nenhuma pendente; deploy feito dentro da regra do projeto
+  (AGENTS.md do site: pronto = publicado). Ajuste de intensidade, se quiser, é `lerp`
+  (hoje 0.1, default do Lenis = o do pika).
+
 ---
 
 ## T-001 · Estruturar workspace do gestor 🟢
