@@ -46,12 +46,11 @@ O canal normal é Gestor → OpenCode. O Gerente só briefa o OpenCode diretamen
 4. **Arquivos-alvo**: caminhos exatos.
 5. **Critério de aceite**: comando que prova que funcionou.
 6. **Commit**: mensagem pedida e escopo do `git add`.
-
-Brief vago gera retrabalho caro. Brief completo é o produto do gestor.
-
 7. **Ordem aprovada:** plano/ordem aprovados pelo DEV entram na fila com `order_id`
    (despachante) e executam sem nova aprovação, dentro das janelas e tetos. Ideia
    nova, publicação, gasto, exclusão e mudança de regra sobem ao DEV.
+
+Brief vago gera retrabalho caro. Brief completo é o produto do gestor.
 
 ## 4. Verificação (nunca pular)
 

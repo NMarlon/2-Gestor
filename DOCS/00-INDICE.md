@@ -13,7 +13,7 @@
 | "O que eu faço agora?" | [`04-TAREFAS.md`](04-TAREFAS.md) |
 | "O que ficou para depois?" | [`05-BACKLOG-E-IDEIAS.md`](05-BACKLOG-E-IDEIAS.md) |
 | "O que está esperando o Marlon?" | [`06-PERGUNTAS.md`](06-PERGUNTAS.md) |
-| "Peguei o projeto X: o que é só meu e o que está no repo dele?" | [`P-03-Jessica-Haguiwara/GESTOR.md`](P-03-Jessica-Haguiwara/GESTOR.md) |
+| "Peguei um projeto: onde está o caderno e o que é só meu?" | O caderno `GESTOR.md` mora no `DOCS/` do repo do projeto (regra de 14/12, ver `07-GESTORES.md`); neste workspace só quando for o caso (ex.: [`P-15-Hermes-API-Server/GESTOR.md`](P-15-Hermes-API-Server/GESTOR.md)) |
 | "Somos vários gestores: quem é de quê e como não colidir?" | [`07-GESTORES.md`](07-GESTORES.md) |
 | "Qual o papel do Gerente (roteador, cobrador, escalador) e o que ele não faz?" | [`08-GERENTE/REGRAS.md`](08-GERENTE/REGRAS.md) |
 | "Quando compactar a sessão e com que parâmetro?" | [`08-GERENTE/COMPACTACAO.md`](08-GERENTE/COMPACTACAO.md) |
@@ -21,8 +21,9 @@
 | "O que o Marlon pediu e ainda não foi entregue?" | [`08-GERENTE/LISTA-DE-PEDIDOS.md`](08-GERENTE/LISTA-DE-PEDIDOS.md) |
 | "Quanto cada agente e cada projeto consumiu?" | `python scripts/consumo.py --dias 7` |
 
-Cadernos por projeto ficam em `DOCS/P-<numero>-<nome>/GESTOR.md` e contêm apenas o
-que é exclusivo do gestor. O que é do projeto mora no repo do projeto.
+Desde 14/12/2026 a regra específica do projeto (incluindo o caderno `GESTOR.md`) mora no
+`DOCS/` do repo do projeto (`07-GESTORES.md`). Neste workspace só fica o que serve a todos,
+mais o caderno que for exceção (ex.: `DOCS/P-15-Hermes-API-Server/GESTOR.md`).
 
 `08-GERENTE/` guarda as regras e os documentos do **Gerente**: `REGRAS.md` (como o
 Gerente trabalha, conforme `Dos GERENTES.md` — reescrita Industries Flow, seções 0–14),

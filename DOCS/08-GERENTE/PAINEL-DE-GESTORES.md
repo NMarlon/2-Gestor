@@ -133,7 +133,7 @@ Nenhum deles sobrevive à pergunta "o que foi publicado".
   `T-P06-004` (agendador semanal) parece absorvida pelo painel vigia — confirmar.
 - Regra em vigor: **Gerente não escreve código de projeto de próprio punho** (seção 2 do
   `Dos GERENTES.md`). Script que precisar existir vira brief para o OpenCode.
-- Regras novas do Marlon (itens 17-22 do `Dos GERENTES.md`, 24/11): entregar resumo do que
+- Regras novas do Marlon (itens 17-22 do `Dos GERENTES.md`, 24/11 — numeração à época): entregar resumo do que
   foi feito, manter a doc própria atualizada, registrar todo erro, **plano antes de
   executar**, e **delegar a execução ao gestor** em vez de executar com as próprias mãos.
 
