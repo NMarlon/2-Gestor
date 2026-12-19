@@ -989,3 +989,50 @@ quando a chave existir.
 perfis default e `manager-developer-hermes`; o motor local transcreveu o WAV de teste no PC
 ("Teste de voz do Hermes.", 2,65 s). **A** (GPT-Live) segue aberta — depende da chave OpenAI do
 DEV. Falta testar a voz no celular.
+
+---
+
+## Q-050 · 2-Gestor · Ordem de auditoria (19/12) sem `order_id`; despachante/fiscal não existem no repo
+
+**Contexto (19/12):** a ordem do DEV via MegaMan para certificar/atualizar as DOCs do 2-Gestor
+não trouxe `order_id`. Pela regra nova (`Dos GERENTES.md`, seções 4 e 6), a fila passa pelo
+despachante e a ordem só fecha com commit + trailer `Ordem: <order_id>` + relato. No repo
+`2-Gestor` não há script de despachante, de fiscal nem JSONL de ordens.
+
+**Opções:**
+(a) o DEV/MegaMan devolve o `order_id` desta ordem e o trailer é aplicado no commit de fechamento;
+(b) enquanto o despachante/fiscal não existir, ordens diretas via MegaMan seguem sem `order_id`
+    e o relato diz isso;
+(c) implementar despachante/fiscal primeiro (brief separado) e parar o despacho até existirem.
+
+**Default:** (b) — não inventar `order_id`; a auditoria anda e o trailer fica pendente.
+
+---
+
+## Q-051 · 2-Gestor · Quem mantém os registros de onde o mapa geral é gerado?
+
+**Contexto:** `Dos GERENTES.md` (seção 1) diz que o Gerente não mantém mapa geral; ele é gerado
+por script/fiscal a partir dos registros. Hoje `DOCS/07-GESTORES.md` (quem é dono de quê) e
+`PAINEL-DE-GESTORES.md` (snapshot de 25/11) estão no workspace, e não há script de mapa.
+
+**Opções:**
+(a) `07-GESTORES.md` continua sendo registro de roteamento (dono por projeto), mantido pelo
+    Gerente; o mapa de progresso sai de script/fiscal;
+(b) script/fiscal gera os dois; o Gerente só lê;
+(c) os registros são os cadernos/DOCS dos projetos; nenhum mapa no 2-Gestor.
+
+**Default:** (a) — é o que mantém o Gerente roteando sem mapa geral de progresso.
+
+---
+
+## Q-052 · 2-Gestor · `Instrução Básicas de Novo Projeto para os Agentes Executores` (item 9) vs `Dos GERENTES` §5
+
+**Contexto:** o manual irmão mandava o executor "faça de forma autônoma o máximo que puder sem
+ação humana"; `Dos GERENTES.md` §5 restringe máximo progresso a "somente quando o DEV pedir", e
+`REGRAS.md` §0.2 estende o escopo estrito a Gerente e Gestor. A auditoria ajustou o item 9 a
+apontar para `Dos GERENTES` §5 e §8.
+
+**Opções:** (a) manter o ajuste feito (o item aponta para `Dos GERENTES` §5/§8); (b) reverter o
+manual ao texto original e valer só o `Dos GERENTES`; (c) reescrever o manual inteiro.
+
+**Default:** (a).

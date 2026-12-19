@@ -1,5 +1,10 @@
 # API de uso do OpenCode Go — medido, não especulado
 
+> **Nota (19/12/2026):** referência técnica da API medida em 25/11. Pela regra vigente
+> (`Dos GERENTES.md`, seção 7), quem mede o consumo do OpenCode Go é **script/MegaMan** —
+> não o Gerente. Ao sinal de teto ou previsão de estouro, o Gerente para de despachar e
+> escala ao DEV via MegaMan.
+
 > **Status: FUNCIONA.** Medido em 2026-11-25 12:05 pelo Gerente. Este documento existe
 > para a próxima IA não re-investigar o que já está resolvido.
 

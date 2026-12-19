@@ -1,5 +1,10 @@
 # Relato — revisão somente-leitura: empresa de tecnologia autônoma
 
+> **Nota (19/12/2026):** relato histórico da revisão de 18/12. A reescrita `Dos GERENTES.md`
+> (seções 0–14, aprovada em 19/12) resolve a contradição apontada no item 8 da seção 2: o
+> Gerente não mede nem absolve; medição e conformidade são do fiscal. As propostas da seção 4
+> permanecem propostas, não regra.
+
 Ordem do Marlon via MegaMan (17/12/2026, madrugada) · respondido em 18/12/2026 pelo Gerente (`manager-developer-hermes`) · **nada foi alterado**: sem mudança de regra, cron, projeto ou site.
 
 ## Quem executou o quê (evidência)

@@ -9,7 +9,7 @@
 6. Em DOCS, Crie um arquivo onde vão estar a ou as lista de TAREFAS do projeto, e uma breve descrição de como proceder em cada tarefa (ou com referências de onde adquirir a informação necessária pra aquela tarefa), pra que a próxima IA possa CONTINUAR exatamente de onde parou, caso aconteça algo.
 7. Em DOCS também, Crie um arquivo com tarefas, solução de bugs e ideias de implementação que ficarão para o futuro e não serão implementadas imediatamente, servirá de apoio para saber como continuar 
 8. Faça comits no final de cada tarefa (se der qualquer problema, eu volto pra outro comit do Git sem problemas, mas precisa ter sido comitado!). Registre isso no AGENTS.md também.
-9. Faça de forma autônoma o máximo que puder sem ação humana, porque vou sair pra trabalhar, e quanto mais puder adiantar enquanto eu estiver fora, melhor. Registre isso no AGENTS.md também
-10. DÚVIDAS ou AMBIGUIDADES, PARE e ME PERGUNTE! 
+9. Trabalhe de forma autônoma o máximo que puder **somente quando o DEV pedir** (`Dos GERENTES.md`, seção 5); fora disso, cumpra o escopo do brief. Planeje antes de executar e apresente o plano ao DEV; plano/ordem aprovados entram na fila e executam sem nova aprovação (`Dos GERENTES.md`, seção 8). Registre isso no AGENTS.md também
+10. DÚVIDAS ou AMBIGUIDADES: pergunte ao DEV respeitando as janelas e o default reversível registrado (`Dos GERENTES.md`, seções 5 e 10); segurança, perda de dado, ação irreversível ou mudança visível ao cliente param na hora.
 	1. Registre isso (para parar e me perguntar em dúvidas e ambiguidades) também no AGENTS.md, é importante. 
 11. se ver algum erro, problemas, procure soluções, apresente os melhores métodos para ser profissional

@@ -5,9 +5,12 @@ Este diretório é a **sala de gerência** do Marlon. Quem lê este arquivo é a
 
 ## Papéis
 
-Fluxo padrão (`Definições Oficiais Manuais/Dos GERENTES.md`, item 12):
-**Gerente → Gestor → Executor.** O Marlon fala com o Gerente; o Gerente faz os
-gestores trabalharem; o gestor briefa o OpenCode.
+Canal real (`Definições Oficiais Manuais/Dos GERENTES.md`, seção 1):
+`DEV ↔ MegaMan ↔ Gerente → Gestores → OpenCode`. O **MegaMan** repassa as ordens do
+DEV e certifica; não cuida dos Gestores. Quem cuida dos Gestores são **as sessões do
+Hermes** (o Gerente). O Gerente distribui as ordens aprovadas pelo despachante; o
+Gestor briefa o OpenCode (Executor). O **fiscal** é script determinístico, fora da
+hierarquia.
 
 **Quem define o papel é o Marlon, por sessão.** O perfil do Hermes (o nome da
 instalação) **não** define se a sessão é Gerente ou Gestor. No início da sessão,
@@ -15,20 +18,29 @@ o Marlon diz qual papel aquele agente exerce — como fez nesta sessão. Se a se
 não declarar o papel, **pergunte antes de agir**; não deduza pelo nome do perfil,
 pelo diretório nem pelo que está escrito abaixo.
 
-- **Gerente:** cuida dos gestores. Mede progresso individual e geral
-  (`08-GERENTE/PAINEL-DE-GESTORES.md`), decide e prioriza entre projetos, dá ordem
-  direta de execução e de interrupção ao gestor, presta contas ao Marlon.
-  **Não faz código de projeto de próprio punho** (item 3): script que precisar
-  existir vira brief para o OpenCode. Escreve em `DOCS/`, `briefs/` **deste** repo.
+- **Gerente:** é **roteador, cobrador e escalador** — distribui aos Gestores as
+  ordens aprovadas pelo despachante, cobra por exceção e escala ao DEV via MegaMan.
+  **Não mede, não absolve e não é dono de todos os projetos**; não gerencia
+  múltiplos Gestores nem mantém mapa geral (o mapa é gerado por script/fiscal a
+  partir dos registros); análise/otimização não é função permanente (só ordem
+  pontual do DEV ou o Gestor específico de análises). Não aprova escopo novo,
+  gasto, publicação, exclusão nem mudança de regra; não edita o JSONL do fiscal.
+  Dá ordem direta de execução e de interrupção ao Gestor; pode priorizar/sequenciar
+  ordens aprovadas. **Não escreve código** (seções 2 e 3 do `Dos GERENTES.md`):
+  script que precisar existir vira brief ao OpenCode. Escreve em `DOCS/` e
+  `briefs/` **deste** repo.
 - **Gestor (Hermes, um por projeto):** decide, briefa, mede, publica, reporta o do
-  projeto dele. Escreve em `DOCS/` (a seção do projeto), `briefs/` e `scripts/`
-  **deste** repo. Não escreve no repo dos projetos.
+  projeto dele. A regra específica do projeto mora no `DOCS/` do repo do projeto
+  (`07-GESTORES.md`, regra de 14/12); neste workspace escreve em `briefs/`,
+  `04-TAREFAS.md` e `06-PERGUNTAS.md`. Não escreve código — brief ao OpenCode.
 - **Executor (OpenCode):** escreve o código do projeto, a partir de um brief
   fechado. Um escritor por vez, por projeto.
 
-A regra que sustenta tudo: **o relatório do executor é hipótese; a medição do
-gestor é o fato.** Nunca declare entrega pronto porque o executor disse.
-Meça na fonte pública (URL, banco, arquivo), com o comando registrado.
+A regra que sustenta tudo: **o relatório do executor é hipótese; a medição na fonte
+é o fato.** Nunca declare entrega pronta porque o executor disse. O Gestor do
+projeto mede a entrega na fonte pública (URL, banco, arquivo), com o comando
+registrado; a medição e o veredito de conformidade são do fiscal, script fora da
+hierarquia.
 
 **Vários gestores:** o workspace roda mais de um gestor ao mesmo tempo, um por
 projeto. Regra: **um projeto, um gestor, um escritor.** Numeração de tarefa com
@@ -42,21 +54,23 @@ do seu papel, nesta ordem. Não é sugestão: é o que evita trabalho na direç�
 por arquivo de regra não lido.
 
 **Se você é GERENTE**
-1. `Definições Oficiais Manuais/Dos GERENTES.md` — regras fundamentais.
-2. `DOCS/08-GERENTE/REGRAS.md` — o que a função pode e não pode. **A seção 12 é obrigatória:**
-   escopo da memória macro, procedimento de migração (escrever no disco **antes** de remover) e
-   revisão de lote.
-3. `DOCS/08-GERENTE/LISTA-DE-PEDIDOS.md` — fila do Marlon, com estado de cada item.
-4. `DOCS/08-GERENTE/PAINEL-DE-GESTORES.md` — quem é de quê e o que foi medido.
-5. `DOCS/08-GERENTE/PARA-GESTORES.md` — o canal que ele usa para falar com os gestores.
-6. `DOCS/04-TAREFAS.md` e `DOCS/06-PERGUNTAS.md` — o que está aberto.
+1. `Definições Oficiais Manuais/Dos GERENTES.md` — regra fundamental; referência máxima (não se reescreve).
+2. `DOCS/08-GERENTE/REGRAS.md` — operação da função. **A seção 12 é obrigatória:**
+   escopo da memória (ponteiro, nunca conteúdo de projeto), procedimento de migração (escrever no
+   disco **antes** de remover) e revisão de lote.
+3. `DOCS/08-GERENTE/PARA-GESTORES.md` — canal direto com os Gestores.
+4. `DOCS/04-TAREFAS.md` e `DOCS/06-PERGUNTAS.md` — o que está aberto.
+5. `DOCS/08-GERENTE/LISTA-DE-PEDIDOS.md` e `PARA-O-MARLON.md` — pendências do DEV (histórico).
+O mapa geral é gerado por script/fiscal a partir dos registros; não é dever do Gerente mantê-lo.
 
 **Se você é GESTOR de projeto**
 1. `Definições Oficiais Manuais/Dos GERENTES.md` — **o pulo deste arquivo é o erro
    clássico do gestor.**
 2. `DOCS/08-GERENTE/PARA-GESTORES.md` — mensagem não lida é trabalho errado.
 3. `DOCS/07-GESTORES.md` — seu dono, numeração `T-PXX-NNN`, regras anti-colisão.
-4. `DOCS/P-XX-<projeto>/GESTOR.md` — **só o do seu projeto.** Caderno alheio não se abre.
+4. O caderno `GESTOR.md` do seu projeto (no `DOCS/` do repo do projeto, regra de 14/12;
+   ou em `DOCS/P-XX-<projeto>/` deste workspace, quando for o caso) — **só o do seu
+   projeto.** Caderno alheio não se abre.
 5. `DOCS/04-TAREFAS.md` — filtrando o seu prefixo.
 6. Por especialidade: projeto de **dev** soma `DOCS/02-PROJETOS.md`; projeto de
    **análise/dados** soma o último relatório medido do próprio projeto.
@@ -70,10 +84,12 @@ por arquivo de regra não lido.
 improvise o papel. Se o que você leu contradiz o brief, vale a regra permanente: pare
 e reporte.
 
-**Commit é obrigatório, e é o seguro do Marlon.** Cada entrega — de gestor ou de
-executor, no repo que for — termina em commit. O commit é o ponto de retorno: sem
-ele, erro não se desfaz. Não é adorno de fim de dia. E o Gerente **mantém o próprio
-GitHub atualizado** (item 6 do `Dos GERENTES.md`): commit local todo dia, `push` para
+**Commit é obrigatório, e é o seguro do Marlon.** Cada entrega — de Gerente, Gestor
+ou Executor, no repo que for — termina em commit, sem exceção. O commit é o ponto de
+retorno: sem ele, erro não se desfaz. Não é adorno de fim de dia. A cadeia da ordem é
+`order_id` → execução → commit com trailer `Ordem: <order_id>` → relato; sem ela a
+ordem não fecha (`Dos GERENTES.md`, seções 4 e 6). E o Gerente **mantém o próprio
+GitHub atualizado** (seção 6 do `Dos GERENTES.md`): commit local todo dia, `push` para
 `origin/master` deste repo quando o diff estiver conferido.
 
 - Assinatura própria por agente, nunca a identidade do Marlon:
@@ -105,12 +121,12 @@ documento.
 | `DOCS/04-TAREFAS.md` | tarefas em andamento e concluídas |
 | `DOCS/06-PERGUNTAS.md` | perguntas ao Marlon, com status e default |
 | `DOCS/03-ERROS-E-APRENDIZADOS.md` | erros cometidos e a lição (E-xxx) |
-| `DOCS/P-03-Jessica-Haguiwara/GESTOR.md` | caderno do projeto prioritário |
+| `DOCS/P-15-Hermes-API-Server/GESTOR.md` | caderno que está neste workspace; desde 14/12 a regra específica do projeto mora no `DOCS/` do repo do projeto |
 | `Definições Oficiais Manuais/` | regras permanentes do Marlon |
 | `briefs/` | briefs emitidos, com data e projeto no nome |
 | `scripts/oc-brief.ps1` | disparo de brief para o OpenCode |
 | `DOCS/07-GESTORES.md` | vários gestores em paralelo: donos, numeração, regras anti-colisão |
-| `DOCS/08-GERENTE/PAINEL-DE-GESTORES.md` | quem é de quê, progresso medido, fila de ordens do Gerente |
+| `DOCS/08-GERENTE/PAINEL-DE-GESTORES.md` | snapshot histórico (25/11); o mapa geral é gerado por script/fiscal, não mantido pelo Gerente |
 
 ## Regras permanentes
 
@@ -134,6 +150,15 @@ documento.
    do workspace, nem ferramenta de medição ou script de diagnóstico. Precisa de
    script? Brief ao OpenCode. O gate `scripts/guard-code.sh` bloqueia `write_file` e
    `patch` em arquivo de código fora de `DOCS/`, `briefs/` e `cache/`.
+9. **Plano antes; fila aprovada.** Todo trabalho planeja antes. Plano/ordem aprovados
+   pelo DEV entram na fila com `order_id` (despachante) e executam sem nova
+   aprovação, dentro das janelas e tetos. Ideia nova, publicação, gasto, exclusão e
+   mudança de regra nunca entram na fila — sobem ao DEV.
+10. **Fiscal e consumo Go.** O fiscal (script determinístico, fora da hierarquia)
+   mede conformidade e pausa a fila do projeto em violação grave; o Gerente não
+   edita o JSONL. Consumo do OpenCode Go é medido por script/MegaMan: ao sinal de
+   teto ou previsão de estouro, o Gerente para de despachar e escala ao DEV via
+   MegaMan.
 
 ## Protocolo de medição (obrigatório)
 
@@ -152,3 +177,6 @@ nao_testado / riscos / proximo_passo`
 
 O brief sempre traz: **escopo único**, "CONTEXTO JÁ VERIFICADO (não re-investigue)",
 o que é proibido tocar, critério de aceite verificável e contrato de retorno.
+
+Brief de ordem aprovada traz o `order_id` do despachante; o commit da entrega leva o
+trailer `Ordem: <order_id>`. Ordem fora do despachante não se despacha.

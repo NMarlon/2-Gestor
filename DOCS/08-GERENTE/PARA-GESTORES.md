@@ -1,7 +1,9 @@
 # Para os gestores — caixa de entrada do GERENTE
 
-Canal criado com base em `Definições Oficiais Manuais/Dos GERENTES.md`, itens 4 e 5
-(GERENTE ↔ gestor: comunicação direta permitida, nos dois sentidos).
+Canal criado com base em `Definições Oficiais Manuais/Dos GERENTES.md` (comunicação
+Gerente ↔ Gestor: seções 4 e 10; ver também a seção 1, canal real `DEV ↔ MegaMan ↔
+Gerente → Gestores → OpenCode`). As mensagens abaixo são registro histórico; a regra
+vigente é o `Dos GERENTES.md` (reescrita Industries Flow, 19/12).
 
 **Como funciona** (revisado em 24/11, depois de medir que o canal tinha 3 mensagens
 e **zero** acks — protocolo que ninguém executa é enfeite)
@@ -21,7 +23,7 @@ e **zero** acks — protocolo que ninguém executa é enfeite)
   vale o brief, e o gestor abre pergunta.
 - **Dúvida que só o Marlon resolve** não para no gestor nem no Gerente: vira uma
   linha em `DOCS/06-PERGUNTAS.md` com default declarado, e o trabalho segue pelo
-  default até ele responder (item 14 do `Dos GERENTES.md`).
+  default até ele responder (hoje: `Dos GERENTES.md`, seções 5 e 10).
 
 ---
 

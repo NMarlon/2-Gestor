@@ -1,5 +1,10 @@
 # Auditoria do conjunto — 2026-11-23
 
+> **Nota (19/12/2026):** auditoria histórica de 23/11. A regra vigente é o `Dos GERENTES.md`
+> (reescrita Industries Flow, seções 0–14): o Gerente não mede nem absolve; medição e
+> conformidade são do fiscal determinístico. O documento fica como registro do que foi
+> medido naquela data.
+
 **Quem audita:** GERENTE (sessão "gerente dos gestores")
 **O que é:** cumprimento de regras, dificuldades reais, deriva de documento e
 prestação de contas por gestor.

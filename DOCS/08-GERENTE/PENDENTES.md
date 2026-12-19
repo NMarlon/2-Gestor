@@ -1,5 +1,10 @@
 # Pendentes do Gerente
 
+> **Nota (19/12/2026):** documento de 25–26/11 (histórico). O bloco `DIGEST` abaixo continua
+> sendo a fonte do digest das 06h30; o restante registra o estado daquela data. Pela regra
+> vigente (`Dos GERENTES.md`), o Gerente não mede nem publica — o deploy é do Gestor do
+> projeto, com aprovação do DEV.
+
 > Tarefas em voo, para não se perderem quando a sessão quebrar. Atualizado em
 > **2026-11-25 23:55**. Marcar ✅ ao fechar, com hash/medição ao lado.
 
@@ -80,11 +85,12 @@ parcial (PHP sem as imagens) geraria 404; por isso o deploy é dos 11 de uma vez
 - **T-011 / Q-036** — dados e respostas da cliente Jéssica (CAU, formato e entrega da
   consultoria, prazos, faixas de orçamento).
 - **Q-039** — decidir S4U do coletor do P-05 (só se quiser série sem buraco).
-- **Edições dele uncommitted**: `Dos GERENTES.md`, `Principais Regras`, `Específicos/`.
+- **Edições dele**: `Dos GERENTES.md` commitado em `df1152d` e `0b2a58c` (19/12, reescrita Industries Flow).
 
 ## Fila técnica
 
-- **P-03**: M-025 despachada; o deploy das de tema (1.3.13) é meu ato, depois de medir o dry-run.
+- **P-03**: M-025 despachada; o deploy das de tema (1.3.13) é ato do Gestor do projeto, com
+  aprovação do DEV (`Q-044`) — o Gerente não mede nem publica.
 - **P-05**: relatório semanal (`T-P05-004` original) no backlog, **não autorizado**; limpar o
   perfil fantasma `p05-painel`; investigar o buraco da série `21:29 → 01:17` (suspeita:
   suspensão da máquina).

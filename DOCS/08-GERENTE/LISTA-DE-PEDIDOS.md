@@ -1,5 +1,10 @@
 # Lista de pedidos e perguntas do Marlon
 
+> **Nota (19/12/2026):** documento de 29/11 (histórico). A regra vigente está em
+> `Definições Oficiais Manuais/Dos GERENTES.md` (reescrita Industries Flow) e `REGRAS.md`;
+> pela regra vigente o Gerente não mede, não absolve, não mantém mapa geral e não mede o
+> consumo do OpenCode Go (script/MegaMan).
+
 > Arquivo de continuidade do GERENTE. Se eu sumir, quem chegar lê **este** arquivo,
 > depois `PAINEL-DE-GESTORES.md`, depois `DOCS/04-TAREFAS.md`. Cada linha tem estado,
 > evidência e próximo passo — não é ata de conversa, é fila de trabalho.
@@ -131,8 +136,9 @@ projeto continua sendo `python scripts/consumo.py --dias 30`, que lê os bancos 
 
 Automação: o coletor em background (item 21) precisa gravar **as três janelas + o
 `resetsAt`** de tempos em tempos — é o único jeito de ter série. Daí saem média por dia
-e projeção de esgotamento. **Não escrevo isso de próprio punho** (item 3 do
-`Dos GERENTES.md`, e ele reforçou em 24/11): vira brief para o OpenCode.
+e projeção de esgotamento. **Não escrevo isso de próprio punho** (seção 2 do
+`Dos GERENTES.md`, e ele reforçou em 24/11): vira brief para o OpenCode. Pela regra de
+19/12, a medição do consumo Go é de script/MegaMan (seção 7), não do Gerente.
 
 ## Auditoria item a item — a lista que o Marlon colou (24/11, 23:53)
 

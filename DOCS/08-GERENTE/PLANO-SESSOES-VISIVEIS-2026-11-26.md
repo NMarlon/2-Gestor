@@ -1,5 +1,9 @@
 # Plano — ver as sessões dos gestores no app e falar direto com eles
 
+> **Nota (19/12/2026):** plano histórico (26/11), não aprovado. A reescrita `Dos GERENTES.md`
+> (19/12) define o Gerente como roteador, cobrador e escalador: não mede, não absolve e não
+> mantém mapa geral. O item 3 da Fase 3 ("o que continua passando por mim") está superado.
+
 **Data:** 26/11/2026 · **Autor:** GERENTE · **Status:** **aguardando aprovação do Marlon**
 **Nada foi executado.** Este documento é o plano; a execução só começa com o "pode".
 

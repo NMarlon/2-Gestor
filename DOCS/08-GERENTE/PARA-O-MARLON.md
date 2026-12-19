@@ -4,7 +4,7 @@
 > dele como dono do projeto. Tudo o que dá para resolver sem ele, o Gerente resolve e não
 > entra aqui.
 >
-> Atualizado em **2026-11-29, 18:24**. Ordem: o que trava mais primeiro.
+> Atualizado em **2026-12-19**. Ordem: o que trava mais primeiro.
 
 ## Aberto
 
@@ -16,10 +16,9 @@
 | 4 | **Dados da cliente:** CAU, horário, Instagram, Google Business Profile | são dados dela; inventar é proibido | depende dela | CAU pode ser exigência legal; ficha no Google é porta de entrada |
 | 5 | **Enviar o questionário** com as perguntas 21 e 22 (`Q-036`) | é o seu canal com ela | 1 min | duas lacunas de conteúdo nas páginas de serviço |
 | 6 | **Domínio e hospedagem:** quem renova, onde está o backup do site | credencial sua | informar | auditoria de lançamento precisa saber o que existe |
-| 7 | **Committar `Definições Oficiais Manuais/Dos GERENTES.md`** — ou me autorizar a commitar com a sua assinatura | é edição sua, itens 17-25 | 30 s | fica fora do histórico e some num reset |
-| 8 | ✅ **P-08:** app criado no Diretório Padrão em 29/11; Client ID entregue. **Falta** a permissão `Tasks.ReadWrite` (item 10) | — | feito | login do P-08 |
+| 7 | ✅ **P-08:** app criado no Diretório Padrão em 29/11; Client ID entregue. **Falta** a permissão `Tasks.ReadWrite` (item 10) | — | feito | login do P-08 |
 | 9 | ✅ **OpenCode Go:** restaurado em 18:23 — config global `opencode-go/deepseek-v4.1-flash`, probe OK. O CLI não está mais no free. | — | feito | — |
-| 10 | **P-08:** adicionar a permissão delegada **`Tasks.ReadWrite`** no app registration (Microsoft Graph → Permissões de API) | é no seu app/conta; a permissão não é segredo | 1 min | sem ela, o consentimento de escrita falha |
+| 8 | **P-08:** adicionar a permissão delegada **`Tasks.ReadWrite`** no app registration (Microsoft Graph → Permissões de API) | é no seu app/conta; a permissão não é segredo | 1 min | sem ela, o consentimento de escrita falha |
 
 ## Resolvido por você (registro)
 
@@ -32,6 +31,8 @@
   interativo e o S4U está descartado. Sem buraco na prática.
 - **Painel — tabela oficial:** você mandou a leitura do Console (5 h 1%, semanal 18%, mensal
   35%); vai virar série de leitura manual no painel (`M-012`).
+- **`Dos GERENTES.md` commitado** — cópia do DEV em `df1152d` e reescrita Industries Flow
+  (estrutura 0–14) em `0b2a58c` (19/12); nada pendente aqui.
 
 ## O que **não** vai entrar aqui
 

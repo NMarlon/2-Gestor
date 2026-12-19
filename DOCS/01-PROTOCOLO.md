@@ -2,14 +2,22 @@
 
 ## 1. Papéis
 
+Canal real: `DEV ↔ MegaMan ↔ Gerente → Gestores → OpenCode`; o fiscal é script
+determinístico, fora da hierarquia (`Dos GERENTES.md`, seção 1).
+
 | Papel | Quem | Faz |
 |---|---|---|
-| Gestor | Hermes (este workspace) | Descobre estado, decide, briefa, verifica, commita, reporta |
+| Gerente | Hermes (`manager-developer-hermes`) | Roteia as ordens aprovadas pelo despachante, cobra por exceção e escala ao DEV via MegaMan; não mede, não absolve, não mantém mapa geral; não aprova escopo/gasto/publicação/exclusão/regra |
+| MegaMan | canal | Repassa as ordens do DEV e certifica; não cuida dos Gestores |
+| Gestor | Hermes (um por projeto) | Descobre estado, decide, briefa, verifica, commita, reporta |
 | Executor | OpenCode (CLI, via `oc-brief.ps1`) | Escreve código, roda comandos, entrega diff |
-| Aprovador | Marlon | Autoriza escopo, aprova mudanças visíveis, responde dúvidas |
+| Fiscal | script determinístico | Mede conformidade; pausa a fila do projeto em violação grave; fora da hierarquia |
+| Aprovador | DEV (Marlon) | Autoriza escopo, aprova mudanças visíveis, responde dúvidas; ordens chegam via MegaMan |
 
 O gestor **não digita código de projeto**. Ele lê, inspeciona, roda verificação e
-escreve brief. Exceção: documentação de gestão deste workspace.
+escreve brief. Exceção: documentação de gestão deste workspace. O Gerente também
+**não escreve código** — de projeto, ferramenta, medição ou script; tudo vira brief
+ao OpenCode (`Dos GERENTES.md`, seções 2 e 3).
 
 ## 2. Canal com o OpenCode
 
@@ -26,6 +34,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/oc-brief.ps1 \
 - Log: `<Dir>\logs\oc-<timestamp>.log` (ou `-LogPath`).
 - Exit code ≠ 0 = falha do executor. Nunca presumir sucesso.
 
+O canal normal é Gestor → OpenCode. O Gerente só briefa o OpenCode diretamente no
+último caso — projeto sem Gestor (`Dos GERENTES.md`, seção 3).
+
 ## 3. Anatomia de um brief que funciona
 
 1. **Contexto**: onde está, o que já foi verificado (com evidência), o que não
@@ -37,6 +48,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/oc-brief.ps1 \
 6. **Commit**: mensagem pedida e escopo do `git add`.
 
 Brief vago gera retrabalho caro. Brief completo é o produto do gestor.
+
+7. **Ordem aprovada:** plano/ordem aprovados pelo DEV entram na fila com `order_id`
+   (despachante) e executam sem nova aprovação, dentro das janelas e tetos. Ideia
+   nova, publicação, gasto, exclusão e mudança de regra sobem ao DEV.
 
 ## 4. Verificação (nunca pular)
 
@@ -51,11 +66,15 @@ Regra: **relatório do executor não é evidência**. Evidência é artefato.
 
 ## 5. Commit
 
-- Commit ao fim de **cada** tarefa, no repositório do projeto.
+- **Commit sempre, sem exceção**, ao fim de cada tarefa, no repositório do projeto —
+  inclusive no nascimento do projeto (`Dos GERENTES.md`, seção 6).
+- Ordem só fecha com a cadeia: `order_id` → execução → commit com trailer
+  `Ordem: <order_id>` → relato (`Dos GERENTES.md`, seções 4 e 6).
 - `git add` escopado no projeto trabalhado (os repos têm vários projetos).
 - Mensagem em português, imperativo, tipo convencional (`feat:`, `fix:`,
   `docs:`, `chore:`).
-- **Nunca** `push` sem pedido explícito do Marlon.
+- **Nunca** `push` de repositório de projeto sem pedido explícito do Marlon; o repo
+  deste workspace segue a regra do Gerente (`AGENTS.md`).
 
 ## 6. Concorrência
 
@@ -75,3 +94,6 @@ conta). Um escritor por vez, por projeto.
 Parar e perguntar quando (a) a resposta muda o resultado, (b) há risco
 irreversível, (c) a mudança é visível ao cliente. Registrar a pergunta em
 `06-PERGUNTAS.md` **e** seguir no que não depende dela.
+
+Não se pergunta de novo o que já foi aprovado: plano/ordem aprovados pelo DEV
+executam sem nova aprovação, dentro das janelas e tetos (`Dos GERENTES.md`, seção 8).

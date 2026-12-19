@@ -45,10 +45,10 @@ sendo quem coordenou — em ambos os casos. Por isso o resumo de um subagente é
 
 ## Aplicação por papel
 
-**Gerente.** Delega a subagente: auditoria de páginas, revisão de texto, leitura de
-documentação de terceiros, levantamento comparativo — trabalho de uma vez, que volta
-como documento. Abre sessão de gestor: todo trabalho que pertence a um projeto e
-precisa continuar amanhã. Nunca escreve código de projeto, nem dentro de subagente.
+**Gerente.** Delega ao Gestor do projeto tudo o que se puder delegar; sem Gestor, briefa o
+OpenCode. Subagente só para leitura ou entrega única pontual — nunca para auditoria, medição de
+conformidade ou análise permanente (medição/conformidade é do fiscal, script fora da hierarquia).
+Nunca escreve código de projeto, nem dentro de subagente.
 
 **Gestor.** Usa subagente para levantamento e conferência dentro do próprio projeto
 (medir 40 links, checar 12 páginas). O que **escreve** no repositório vai para a sessão

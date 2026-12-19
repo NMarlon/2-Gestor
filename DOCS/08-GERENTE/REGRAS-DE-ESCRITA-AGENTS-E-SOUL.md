@@ -1,7 +1,7 @@
 # Regras de escrita em `AGENTS.md` e `SOUL.md`
 
 **Criado:** 26/11/2026, a pedido do Marlon · **Status:** vigente
-**Origem da autoridade:** `Definições Oficiais Manuais/Dos GERENTES.md`, itens **23, 24 e 25**;
+**Origem da autoridade:** `Definições Oficiais Manuais/Dos GERENTES.md`, seção **11** (SOUL.md);
 `DOCS/08-GERENTE/LISTA-DE-PEDIDOS.md`, item **24** (aprovação prévia do Marlon).
 Este documento não cria autoridade nova: ele organiza **quem escreve o quê** e **o que pode
 entrar** em cada arquivo.
@@ -56,7 +56,7 @@ sobre o **texto exato** — não sobre a intenção.
 - Dado de cliente: CAU, área, preço, prazo, obra, depoimento.
 - Segredo, token, caminho de `.env`, chave de API.
 - **Estado de tarefa** (isso é `04-TAREFAS.md`), nome e dono de gestor individual (isso é
-  `07-GESTORES.md` e `PAINEL-DE-GESTORES.md`), histórico de sessão.
+  `07-GESTORES.md`; o mapa geral é gerado por script/fiscal), histórico de sessão.
 - Regra que só vale para um projeto — ela mora no caderno do projeto.
 
 **Teste antes de escrever:** *"isto vale para todo agente, ou só para um?"* Se for um, não é aqui.
@@ -72,8 +72,8 @@ fala, o que entrega. Não é documentação técnica nem caderno de tarefas — 
 
 | Quem | Pode? |
 |---|---|
-| **GERENTE** | **Sim** — item 23: "SOMENTE os GERENTES tem AUTORIDADE para editar o SOUL.MD dos GESTORES" |
-| Gestor, no próprio SOUL | **Não sem autorização** de um GERENTE ou do DEV (item 24) |
+| **GERENTE** | **Sim** — `Dos GERENTES.md`, seção 11: "SOMENTE os GERENTES tem AUTORIDADE para editar o SOUL.MD dos GESTORES" |
+| Gestor, no próprio SOUL | **Não sem autorização** de um GERENTE ou do DEV (seção 11) |
 | Executor (OpenCode) | **Nunca** |
 
 **O que pode conter.**
@@ -98,7 +98,7 @@ fala, o que entrega. Não é documentação técnica nem caderno de tarefas — 
 
 ## 3. `SOUL.md` do próprio GERENTE
 
-**Só o DEV altera** (item 25): *"GERENTES NÃO estão autorizados à alterar o próprio SOUL.MD SEM
+**Só o DEV altera** (`Dos GERENTES.md`, seção 11): *"GERENTES NÃO estão autorizados à alterar o próprio SOUL.MD SEM
 autorização do DEV"*.
 
 O Gerente pode — e deve — **propor** mudança, com o texto exato e o motivo, e **não aplicar**

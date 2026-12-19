@@ -1,11 +1,12 @@
-# Painel de gestores — registro e estatística
+# Painel de gestores — snapshot histórico de medição
 
-> Dever do GERENTE (`Definições Oficiais Manuais/Dos GERENTES.md`, itens 2 e 15):
-> medir o progresso **individual e geral** dos gestores e manter o registro de
-> tarefas do próprio Gerente, para que outro Gerente continue daqui sem
-> redescobrir nada. Fila de pedidos do Marlon: `LISTA-DE-PEDIDOS.md` (ao lado).
-> Última medição: **25/11/2026, 23:50**. Toda linha tem o comando que a
-> produziu; número sem comando não entra.
+> **Nota (19/12/2026):** snapshot de 25–29/11, anterior à reescrita `Dos GERENTES.md`
+> (seções 0–14). Pela regra vigente o Gerente é roteador, cobrador e escalador:
+> **não mede, não absolve e não mantém mapa geral**. O mapa geral é gerado por
+> script/fiscal a partir dos registros; a conformidade é do fiscal. Este arquivo
+> fica como registro histórico, não como dever do Gerente.
+> Última medição: **25/11/2026, 23:50**. Toda linha tem o comando que a produziu;
+> número sem comando não entra.
 
 ## Quem existe hoje
 
@@ -130,7 +131,7 @@ Nenhum deles sobrevive à pergunta "o que foi publicado".
   (`PARA-GESTORES.md`) — com a regra de que ordem passa pelo arquivo antes do despacho.
 - **Não começou:** nada aberto no P-05; relatório semanal segue no backlog, não autorizado.
   `T-P06-004` (agendador semanal) parece absorvida pelo painel vigia — confirmar.
-- Regra em vigor: **Gerente não escreve código de projeto de próprio punho** (item 3 do
+- Regra em vigor: **Gerente não escreve código de projeto de próprio punho** (seção 2 do
   `Dos GERENTES.md`). Script que precisar existir vira brief para o OpenCode.
 - Regras novas do Marlon (itens 17-22 do `Dos GERENTES.md`, 24/11): entregar resumo do que
   foi feito, manter a doc própria atualizada, registrar todo erro, **plano antes de

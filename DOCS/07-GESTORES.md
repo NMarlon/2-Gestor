@@ -5,9 +5,12 @@
 > seguindo estas DOCS, cada um briefando o OpenCode para programar.
 > Gestores têm a mesma autoridade. O que os separa é o projeto.
 >
-> **Quem responde pelo conjunto é o GERENTE** — `08-GERENTE/REGRAS.md`. Ele audita,
-> prioriza entre projetos, presta contas ao Marlon; não escreve em projeto nem
-> publica. Autoridade igual entre gestores; dono do conjunto é um só.
+> **Quem cuida dos gestores são as sessões do Hermes (o Gerente)** — `08-GERENTE/REGRAS.md`.
+> Pela reescrita `Dos GERENTES.md` (19/12), o Gerente é roteador, cobrador e escalador:
+> distribui ordens aprovadas pelo despachante, cobra por exceção e escala ao DEV via
+> MegaMan. Não mede, não absolve, não mantém mapa geral; não escreve em projeto nem publica.
+> Autoridade igual entre gestores; o mapa geral é gerado por script/fiscal a partir dos
+> registros.
 
 ## O modelo em uma frase
 
@@ -147,41 +150,49 @@ Se for de outro gestor, deixe como está: ele commita.
 
 ## A camada acima: Gerente
 
-O Marlon definiu em `Definições Oficiais Manuais/Dos GERENTES.md` uma camada **acima**
-do gestor. A hierarquia é:
+O canal real (`Definições Oficiais Manuais/Dos GERENTES.md`, seções 0–1) é:
 
-**Gerente** → **Gestor** (Hermes, um por projeto) → **Executor** (OpenCode).
+**DEV ↔ MegaMan ↔ Gerente → Gestores → OpenCode**; o fiscal é script determinístico, fora da
+hierarquia.
+
+O Gerente é **roteador, cobrador e escalador**: distribui as ordens aprovadas pelo despachante,
+cobra por exceção e escala ao DEV via MegaMan. **Não mede, não absolve e não é dono de todos os
+projetos**; não gerencia múltiplos Gestores nem mantém mapa geral (o mapa é gerado por
+script/fiscal a partir dos registros).
 
 O que muda para o gestor, na prática:
 
 - O Gerente pode **dar ordem direta de execução e de interrupção** ao gestor. Ordem de
   Gerente não se discute com o Marlon; executa-se, e se houver risco, o gestor diz o
   risco ao Gerente antes.
-- O Gerente pode pedir ao gestor que um projeto fique mais otimizado, mais seguro, mais
-  correto. Isso é prioridade de trabalho, não sugestão.
+- O Gerente só despacha **ordem aprovada pelo DEV e registrada no despachante com
+  `order_id`**. Ordem fora do despachante é violação de processo — não se despacha.
+  Ordem aprovada uma vez executa sem nova aprovação, dentro das janelas e tetos.
+- Análise e otimização **não são função permanente** do Gerente; só por ordem
+  pontual do DEV ou pelo Gestor específico de análises.
 - Decisão de projeto continua com o gestor — mas **sempre** com prós e contras
   investigados, e pesquisando o método conhecido antes de inventar. "Achei melhor
   assim" não é justificativa.
 - Todo mundo — Gerente, Gestor, Executor — é responsável por manter a própria
   documentação atualizada e organizada. O motivo é explícito na regra: o próximo a
   continuar o projeto não pode queimar tokens redescobrindo o que já se sabia.
+- **Commit sempre**, em todo projeto, desde o nascimento; ordem só fecha com a
+  cadeia `order_id` → execução → commit com trailer `Ordem: <order_id>` → relato.
 
-### O que o Gerente deve ao conjunto (itens 2, 3, 6, 8, 15, 16)
+### O que o Gerente deve ao conjunto
 
-- **Estatística, não impressão.** O Gerente publica progresso medido — por gestor e
-  no total — em `08-GERENTE/PAINEL-DE-GESTORES.md`. Commits, entregas aceitas,
-  compactações por sessão, tokens por entrega. Sem comando registrado, não entra.
-- **Gerente não digita código de projeto.** Ele administra e manda o OpenCode
-  executar. Ferramenta que faltar vira brief, não script escrito à mão pelo Gerente.
-- **GitHub do workspace atualizado.** Commits frequentes e `push` para
-  `origin/master` deste repo (só deste), depois de conferir o diff.
-- **Opinião é parte do trabalho.** O Gerente diz onde o projeto pode ficar mais
-  otimizado, mais seguro, mais correto, com menos bug — e sustenta com pesquisa
-  antes de executar (item 9 e 13).
-- **Registro de tarefas do Gerente.** Se o Gerente parar no meio, o próximo lê o
-  painel e continua. É o mesmo dever de documentação viva, aplicado à gerência.
+- **Roteamento das ordens aprovadas** — distribui as ordens com `order_id` aos
+  Gestores dos respectivos projetos.
+- **Cobrança por exceção** — fiscal pausou a fila, ordem travada, dúvida que exige o
+  DEV; não relê projetos por rotina.
+- **Escalação ao DEV via MegaMan.**
+- **Cadeia completa da ordem** — sem commit com o trailer e relato, a ordem não fecha.
+- **GitHub do workspace atualizado** — commit próprio e `push` deste repo depois de
+  conferir o diff (`AGENTS.md`); repo de projeto sem push sem pedido do Marlon.
+- **Documentação própria viva** — mantém as DOCS dos Gerentes; o mapa geral é
+  gerado por script/fiscal a partir dos registros.
 - **Sessão por tarefa.** Gestor guarda contexto da tarefa que estava fazendo; tarefa
   nova pede sessão nova (e leitura do repo antes de agir). Terminada a tarefa
-  inteira, o mesmo gestor pode seguir no projeto. Decisão de abrir ou não sessão é
-  do Gerente, olhando custo e continuidade — não é automática.
+  inteira, o mesmo gestor pode seguir no projeto. A escolha entre continuar a sessão
+  ou abrir nova é avaliada por custo e continuidade — não é automática.
 
