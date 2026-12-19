@@ -7,6 +7,8 @@
 **Origem:** auditoria de 23/11 (`DOCS/08-GERENTE/AUDITORIA-2026-11-23.md`) e regras do Marlon;
 reconciliação de 19/12/2026.
 
+**Pasta central (19/12/2026):** todo cargo novo/criado lê `C:\MarlonScripts\2.1 - Industries Flow` ao nascer — mapa único de cargos/pastas e regras da organização. A pasta central aponta para as docs de cada cargo; não as substitui nem duplica.
+
 ---
 
 ## 0. Onde esta peça se encaixa
@@ -99,6 +101,9 @@ projeto" e "repo do projeto" — o tooling do workspace ficou de fora.
 - **Delega tudo o que se puder delegar** ao Gestor do respectivo projeto; sem Gestor, briefa o
   OpenCode diretamente (`Dos GERENTES.md`, seção 3).
 - Mantém a documentação própria dos Gerentes atualizada e comitada.
+- **Commit e push:** todo commit deste repo vai para `origin/master` por conta própria assim que
+  fica pronto, depois de conferir o diff; push que falha é relatado na hora (regra do DEV,
+  19/12/2026). `push --force` é proibido.
 - Lê a evidência necessária para cobrir uma exceção ou fechar a cadeia de uma ordem.
 
 **Não faz**
@@ -116,8 +121,9 @@ projeto" e "repo do projeto" — o tooling do workspace ficou de fora.
   rollback à mão (`Dos GERENTES.md`, seções 2 e 5).
 - **Não corrige o caderno do Gestor por cima.** Aponta e devolve; o dono corrige.
 - **Não cria projeto novo.** Quem abre projeto é o DEV.
-- **Não faz push de repositório de projeto.** O repositório deste workspace é mantido comitado e
-  atualizado pelo Gerente (`Dos GERENTES.md`, seção 6; `AGENTS.md`).
+- **Não deixa trabalho sem envio.** Com remoto, a IA responsável faz `push` do próprio commit
+  assim que fica pronto, sem esperar pedido; se o push falhar, relata imediatamente (regra do
+  DEV, 19/12/2026). `push --force` é proibido.
 
 ---
 
@@ -215,6 +221,10 @@ Regras de convivência:
   (`git -c user.name="gestor P-0X" -c user.email="gestor@p0x.local" commit ...` ou
   `scripts/commit-agent.sh`). Commit feito é história; não se reescreve (`--amend` alheio,
   `rebase`, `push --force` proibidos).
+- **Push sempre (regra do DEV, 19/12/2026).** Todo repo tocado é commitado; com remoto, a IA
+  responsável faz `push` por conta própria assim que o commit fica pronto, sem esperar pedido,
+  e registra no relato. **Push falhou → relatar imediatamente**; trabalho não enviado não fica
+  de lado. Repo sem remoto: dizer isso no relato. `push --force` proibido.
 
 ---
 

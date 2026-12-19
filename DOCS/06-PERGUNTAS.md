@@ -1036,3 +1036,38 @@ apontar para `Dos GERENTES` §5 e §8.
 manual ao texto original e valer só o `Dos GERENTES`; (c) reescrever o manual inteiro.
 
 **Default:** (a).
+
+---
+
+## Q-053 · 2-Gestor · `AGENTS.md` ainda restringe push de repo de projeto; a regra nova do DEV (19/12) é push sempre
+
+**Contexto:** a ordem do DEV de 19/12/2026 manda registrar "commit sempre + PUSH sempre, por conta
+própria das IAs, relatando imediatamente quando o push falhar". O `AGENTS.md` (linhas 102-103) diz
+"Repo de projeto não recebe push sem pedido explícito do Marlon", e `DOCS/01-PROTOCOLO.md` dizia o
+mesmo. As docs de operação foram atualizadas (`REGRAS.md`, `07-GESTORES.md`, `01-PROTOCOLO.md`);
+o `AGENTS.md` só muda com aprovação prévia e por escrito do Marlon sobre o texto exato.
+
+**Opções:**
+(a) aprovar o texto novo para o `AGENTS.md` e substituir a restrição por: "com remoto, a IA
+    responsável faz push do próprio commit assim que fica pronto; push que falha é relatado na hora;
+    `push --force` proibido";
+(b) manter o `AGENTS.md` como está e a regra nova valer só nas demais docs.
+
+**Default:** (a) — a regra nova do DEV (19/12) prevalece; o `AGENTS.md` fica com a redação antiga
+até a aprovação do texto exato.
+
+---
+
+## Q-054 · 2-Gestor · Descrição operacional de F1–F14 (Fase 0 do Fiscal)
+
+**Contexto:** a ordem de 19/12/2026 traz os códigos e a classificação do plano do Fiscal aprovado
+em 18/12 (graves F1, F2, F8, F9, F13, F14; leves F3, F4, F5, F6, F7, F10, F11, F12), mas o texto
+completo do plano não está em arquivo na máquina. `C:\MarlonScripts\2.3 - Fiscal\DOCS\CHECAGENS-F1-F14.md`
+registra os códigos e a classificação recebidos e a descrição operacional de cada gatilho redigida
+nesta casa para a Fase 0 implementar.
+
+**Opções:**
+(a) confirmar as descrições como estão;
+(b) o DEV envia o texto original do plano para ajuste antes do script.
+
+**Default:** (a) — a Fase 0 segue a tabela registrada, salvo correção do DEV antes.

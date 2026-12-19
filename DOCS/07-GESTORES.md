@@ -12,6 +12,10 @@
 > Autoridade igual entre gestores; o mapa geral é gerado por script/fiscal a partir dos
 > registros.
 
+> **Pasta central (19/12/2026):** todo cargo novo/criado lê `C:\MarlonScripts\2.1 - Industries Flow`
+> (`README.md`, `MAPA.md`, `REGRAS.md`) ao nascer — mapa único de cargos/pastas e regras da
+> organização. As docs de cada cargo continuam nas pastas dos cargos; a central aponta, não duplica.
+
 ## O modelo em uma frase
 
 **Um projeto, um gestor, um escritor.** O gestor decide e mede; o OpenCode escreve.
@@ -148,6 +152,12 @@ git add DOCS/04-TAREFAS.md DOCS/03-ERROS-E-APRENDIZADOS.md briefs/2026-11-23-p03
 Antes de commitar, `git status --short` e conferir se algum arquivo listado não é seu.
 Se for de outro gestor, deixe como está: ele commita.
 
+**Commit sempre + push sempre (regra do DEV, 19/12/2026).** Todo repo tocado é commitado; com
+remoto, a IA responsável faz `push` por conta própria assim que o commit fica pronto — sem
+esperar pedido do DEV — e registra no relato. Se o push falhar, **relatar imediatamente**:
+trabalho não enviado não fica de lado. `git add -A`/`commit -a` e `push --force` continuam
+proibidos.
+
 ## A camada acima: Gerente
 
 O canal real (`Definições Oficiais Manuais/Dos GERENTES.md`, seções 0–1) é:
@@ -188,7 +198,8 @@ O que muda para o gestor, na prática:
 - **Escalação ao DEV via MegaMan.**
 - **Cadeia completa da ordem** — sem commit com o trailer e relato, a ordem não fecha.
 - **GitHub do workspace atualizado** — commit próprio e `push` deste repo depois de
-  conferir o diff (`AGENTS.md`); repo de projeto sem push sem pedido do Marlon.
+  conferir o diff (`AGENTS.md`); com remoto, todo repo recebe push da IA responsável
+  (regra do DEV, 19/12/2026).
 - **Documentação própria viva** — mantém as DOCS dos Gerentes; o mapa geral é
   gerado por script/fiscal a partir dos registros.
 - **Sessão por tarefa.** Gestor guarda contexto da tarefa que estava fazendo; tarefa

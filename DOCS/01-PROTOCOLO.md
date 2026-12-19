@@ -42,7 +42,8 @@ O canal normal é Gestor → OpenCode. O Gerente só briefa o OpenCode diretamen
 1. **Contexto**: onde está, o que já foi verificado (com evidência), o que não
    repetir.
 2. **Objetivo**: um resultado verificável, não uma lista de desejos.
-3. **Restrições**: o que não tocar, o que não instalar, sem `push`, sem segredo.
+3. **Restrições**: o que não tocar, o que não instalar, o que não publicar, sem segredo; push
+   conforme a regra de 19/12/2026 (commit sempre + push sempre).
 4. **Arquivos-alvo**: caminhos exatos.
 5. **Critério de aceite**: comando que prova que funcionou.
 6. **Commit**: mensagem pedida e escopo do `git add`.
@@ -72,8 +73,9 @@ Regra: **relatório do executor não é evidência**. Evidência é artefato.
 - `git add` escopado no projeto trabalhado (os repos têm vários projetos).
 - Mensagem em português, imperativo, tipo convencional (`feat:`, `fix:`,
   `docs:`, `chore:`).
-- **Nunca** `push` de repositório de projeto sem pedido explícito do Marlon; o repo
-  deste workspace segue a regra do Gerente (`AGENTS.md`).
+- **Commit sempre + push sempre (regra do DEV, 19/12/2026):** com remoto, a IA responsável faz
+  `push` por conta própria assim que o commit fica pronto; se falhar, relata na hora. Nunca
+  `push --force`. O repo deste workspace segue também a regra do Gerente (`AGENTS.md`).
 
 ## 6. Concorrência
 

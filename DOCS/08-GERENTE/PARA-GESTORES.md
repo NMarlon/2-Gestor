@@ -906,3 +906,19 @@ stdout. Sem arquivo, a entrega volta.
 
 O `scripts/exportar-sessao.py` gera a ficha de qualquer sessão antiga (missão, comandos e o que
 o gestor disse) em `DOCS/08-GERENTE/sessoes/` — serve para as que já aconteceram.
+
+---
+
+## M-030 · TODOS os projetos · 2026-12-19 · pasta central e commit+push sempre
+
+Duas regras novas do DEV (NMarlon), valem para Gerente, Gestores e Executores:
+
+1. **Pasta central `Industries Flow`:** todo cargo novo/criado lê `C:\MarlonScripts\2.1 - Industries Flow`
+   (`README.md`, `MAPA.md`, `REGRAS.md`) ao nascer — mapa único de cargos/pastas e regras da
+   organização. Docs de cargo continuam na pasta do cargo; a central só aponta.
+2. **Commit sempre + PUSH sempre:** todo repo tocado é commitado; com remoto, a IA responsável faz
+   `push` por conta própria assim que o commit fica pronto — sem esperar pedido — e relata.
+   **Push falhou → relatar imediatamente**, não deixar trabalho não enviado de lado.
+   `push --force` e `git add -A` continuam proibidos.
+
+Registro: `DOCS/08-GERENTE/REGRAS.md` (§1, §4.1), `DOCS/07-GESTORES.md`, `DOCS/01-PROTOCOLO.md`.

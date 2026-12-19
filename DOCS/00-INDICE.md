@@ -44,6 +44,8 @@ mapa geral. Gestor de projeto lê; não escreve ali.
 | `../IDEA.md` | O que este workspace deve ser. |
 | `../scripts/oc-brief.ps1` | Canal oficial gestor → OpenCode. |
 | `../briefs/` | Histórico de briefs enviados ao OpenCode. |
+| `C:\MarlonScripts\2.1 - Industries Flow\` | Pasta central da organização: mapa único de cargos/pastas e regras transversais. Todo cargo novo lê ao nascer. |
+| `C:\MarlonScripts\2.3 - Fiscal\` | Casa própria do Fiscal: regras, checagens F1–F14, JSONL e desenho (script e despachante são Fase 0, ainda não implementados). |
 
 ## Convenções
 
