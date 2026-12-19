@@ -17,13 +17,20 @@
 > `stt.provider=deepinfra` sem `DEEPINFRA_API_KEY`. Plano A/B/C, evidência e a
 > pergunta de custo em `P-01-Hermes-Mobile/GESTOR.md` (`Q-049`).
 
+> **Ajuste do GERENTE · 2026-12-19:** app oficial Android Hermes Mobile (Nous
+> Research) configurado para conectar via Tailscale em
+> `https://marlon-dell-pc.tail6ded59.ts.net:8444` (Direct, Method=Password, username
+> `admin`; hash scrypt em `dashboard.basic_auth` do perfil default). Senha forte fora
+> do git em `C:\Users\Marlon\hermes-mobile-acesso.txt`. Projeto reativado só para
+> este ajuste e de volta à manutenção.
+
 
 | Campo | Valor |
 |---|---|
 | Caminho | `C:\MarlonScripts\1-Mini-Projetos\Hermes-Mobile` |
 | Repo | `C:\MarlonScripts\1-Mini-Projetos` (pasta filha; não tem `.git` próprio) |
 | Objetivo do Marlon | Usar o Hermes do PC no celular (Pomelu / Mono Hermes) via Tailscale |
-| Estado | 🔵 **Encerrado, em manutenção** (arquivado por decisão do Marlon em 2026-11-20) |
+| Estado | 🔵 **Encerrado, em manutenção** (arquivado por decisão do Marlon em 2026-11-20; reativado só para o ajuste do app oficial em 2026-12-19 e de volta à manutenção) |
 | Foco | Fora da fila ativa. Só volta se quebrar ou se o Marlon pedir. Backlog: aviso de versão do Mono Hermes e plugin de push. |
 | Documentação | Completa: `DOCS/00` a `DOCS/13` |
 
