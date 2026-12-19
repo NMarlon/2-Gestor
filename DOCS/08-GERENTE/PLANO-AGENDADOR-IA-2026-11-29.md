@@ -1,5 +1,9 @@
 # Plano — "Agendador por IA" · MCP do Microsoft To Do (P-08)
 
+> **Nota (19/12/2026):** plano histórico (29/11), não executado. Pela reescrita `Dos GERENTES.md`
+> (seções 0–1, 6 e 7), o Gerente não mede nem absolve; a medição independente da F5 é do fiscal, e
+> o consumo do OpenCode Go é medido por script/MegaMan. O resto permanece como plano daquela data.
+
 **Status:** AGUARDANDO APROVAÇÃO DO MARLON. Nada criado no `1-Mini-Projetos`, nenhum
 brief despachado, nenhum perfil de gestor aberto.
 **Data:** 2026-11-29 15:50 (America/Sao_Paulo).

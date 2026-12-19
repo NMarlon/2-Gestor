@@ -1,5 +1,9 @@
 # Plano de contenção de tokens — 26/11/2026
 
+> **Nota (19/12/2026):** plano histórico (26/11). Pela regra vigente (`Dos GERENTES.md`, seção 7),
+> o consumo do OpenCode Go é medido por **script/MegaMan**, não pelo Gerente; ao sinal de teto ou
+> previsão de estouro, o Gerente para de despachar e escala ao DEV via MegaMan.
+
 **Autor:** GERENTE · **Prioridade:** máxima (decisão do Marlon) · **Status:** aguardando execução
 **Objetivo:** o plano do OpenCode Go durar até o fim do ciclo sem estourar.
 
