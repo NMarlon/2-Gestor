@@ -1294,3 +1294,24 @@ teve que descobrir isso sozinho.
 sintoma precisa nomear a propriedade real; quando o token serve a dois papéis, o
 conserto é separar os tokens, não escurecer um. E todo tema novo pede uma varredura
 das páginas que têm paleta própria (Pathway) antes de publicar.
+
+---
+
+## E-063 — Commit fora da fila em repo compartilhado vira F2 grave (2026-12-21)
+
+**O que aconteceu:** o gestor do P-13 executou ordem direta do DEV via MegaMan
+(T-P13-012) sem `order_id` do despachante e gravou 3 commits no `2-Gestor`
+(`9a84889`, `92e0bbc`, `75bbb53`) com trailer `Ordem: sem order_id (ordem direta
+do DEV via MegaMan, 2026-12-21)`. Os commits caíram no intervalo `fa05eba..4161744`
+da ordem IF-20261221-002 (repo compartilhado); o fiscal apontou 3 F2 graves e
+pausou a fila IF (veredito seq 12), retomada depois pela ordem IF-20261221-003.
+
+**Por que dói:** o trailer `sem order_id` não exime no fiscal; o intervalo do
+despacho de outra ordem captura commits alheios no mesmo repo e pausa a fila do
+projeto; a autorização direta do DEV não substitui o `order_id` da fila.
+
+**Regra:** em repo compartilhado, só commitar com trailer `Ordem: <order_id>` de
+ordem registrada e despachada, ou com `excecao`/`precedente` prévio registrado pelo
+Gerente via despachante. Ordem direta do DEV via MegaMan precisa ser registrada no
+despachante antes do primeiro commit. Nunca usar `sem order_id` como trailer em repo
+compartilhado.
