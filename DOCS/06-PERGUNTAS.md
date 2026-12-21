@@ -1039,7 +1039,7 @@ manual ao texto original e valer só o `Dos GERENTES`; (c) reescrever o manual i
 
 ---
 
-## Q-053 · 2-Gestor · `AGENTS.md` ainda restringe push de repo de projeto; a regra nova do DEV (19/12) é push sempre
+## Q-053 · 2-Gestor · `AGENTS.md` ainda restringe push de repo de projeto; a regra nova do DEV (19/12) é push sempre ✅ resolvida 21/12 (opção a)
 
 **Contexto:** a ordem do DEV de 19/12/2026 manda registrar "commit sempre + PUSH sempre, por conta
 própria das IAs, relatando imediatamente quando o push falhar". O `AGENTS.md` (linhas 102-103) diz
@@ -1055,6 +1055,11 @@ o `AGENTS.md` só muda com aprovação prévia e por escrito do Marlon sobre o t
 
 **Default:** (a) — a regra nova do DEV (19/12) prevalece; o `AGENTS.md` fica com a redação antiga
 até a aprovação do texto exato.
+
+**Resolvida em 2026-12-21 (Ordem IF-20261221-002):** o DEV aprovou por escrito em 19/12/2026 20:25
+("Eu aprovo... Pra você mexer no Sol MD e no Agents MD também"); aplicada a opção (a) no
+`AGENTS.md` (em repo de projeto, com remoto, a IA responsável faz `push` do próprio commit assim
+que fica pronto; push que falha é relatado na hora; `push --force` proibido).
 
 ---
 

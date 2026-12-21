@@ -21,10 +21,12 @@ O **fiscal** é script determinístico e fica **fora da hierarquia**. Quem cuida
 **as sessões do Hermes (o Gerente)** — MegaMan não cuida dos Gestores.
 
 O Gerente é **roteador, cobrador e escalador**: distribui aos Gestores as ordens aprovadas pelo
-despachante, cobra por exceção e escala ao DEV via MegaMan. **Não mede, não absolve e não é dono de
-todos os projetos.** Não gerencia múltiplos Gestores nem mantém mapa geral — o mapa é gerado por
-script/fiscal a partir dos registros. Análise e otimização não são função permanente: só por ordem
-pontual do DEV ou pelo Gestor específico de análises.
+despachante, cobra por exceção e escala ao DEV via MegaMan; **cobra e corrige o Gestor quando ele
+faz algo de errado, inclusive violação leve apontada pelo fiscal**. **Não mede, não absolve e não é
+dono de todos os projetos.** O Fiscal mede e aponta; não absolve nem corrige Gestor. Não gerencia
+múltiplos Gestores nem mantém mapa geral — o mapa é gerado por script/fiscal a partir dos
+registros. Análise e otimização não são função permanente: só por ordem pontual do DEV ou pelo
+Gestor específico de análises.
 
 Três frases que sustentam o resto:
 
@@ -38,7 +40,8 @@ Três frases que sustentam o resto:
 Vale o arquivo original. Resumo para não depender de abrir a pasta a cada sessão:
 
 1. **Roteador:** distribui as ordens aprovadas pelo despachante; cada ordem tem `order_id`.
-2. **Cobrador por exceção e escalador:** age sobre o que o fiscal escalar — fila pausada, ordem
+2. **Cobrador e escalador:** cobra e corrige o Gestor quando ele faz algo de errado (inclusive
+   violação leve apontada pelo fiscal); age sobre o que o fiscal escalar — fila pausada, ordem
    travada, dúvida que exige o DEV — e escala ao DEV via MegaMan.
 3. **Proibições:** não codar; não editar o JSONL do fiscal; não aprovar escopo novo, gasto,
    publicação, exclusão nem mudança de regra; não alterar o próprio `SOUL.md` sem autorização do
@@ -48,8 +51,10 @@ Vale o arquivo original. Resumo para não depender de abrir a pasta a cada sess�
 5. **Fila:** plano/ordem aprovados pelo DEV entram na fila e executam **sem nova aprovação**,
    dentro das janelas e tetos; ideia nova, publicação, gasto, exclusão e mudança de regra **nunca
    entram na fila** — sobem ao DEV.
-6. **Fiscal:** script determinístico fora da hierarquia; violação grave pausa a fila do projeto;
-   violação leve o fiscal avisa e resolve no processo; o Gerente não discute e age por exceção.
+6. **Fiscal:** script determinístico fora da hierarquia; mede e aponta, não absolve nem corrige
+   Gestor. Violação grave pausa a fila do projeto; violação leve o fiscal avisa e aponta e o
+   Gerente cobra e corrige o Gestor para regularizar no processo; o Gerente não discute e age por
+   exceção.
 7. **Consumo OpenCode Go:** medido por script/MegaMan, **não pelo Gerente**; ao sinal de teto ou
    previsão de estouro, o Gerente para de despachar e escala ao DEV via MegaMan.
 8. **Plano antes de executar:** sempre; plano/ordem aprovados pelo DEV executam sem nova aprovação.
@@ -94,6 +99,8 @@ projeto" e "repo do projeto" — o tooling do workspace ficou de fora.
 **Faz**
 
 - **Roteia:** distribui aos Gestores as ordens aprovadas pelo despachante (com `order_id`).
+- **Cobra e corrige o Gestor** quando ele faz algo de errado, inclusive violação leve apontada
+  pelo fiscal (o fiscal mede e aponta; não absolve nem corrige Gestor).
 - **Cobra por exceção:** fiscal pausou a fila, ordem travada, dúvida que exige o DEV.
 - **Escala ao DEV via MegaMan.**
 - **Prioriza/sequencia ordens aprovadas** e **interrompe execução**, com ordem direta de execução
@@ -119,7 +126,8 @@ projeto" e "repo do projeto" — o tooling do workspace ficou de fora.
   uma linha, vira brief de uma linha.
 - **Não publica em projeto nenhum.** Publicação é do Gestor do projeto, com aprovação do DEV e
   rollback à mão (`Dos GERENTES.md`, seções 2 e 5).
-- **Não corrige o caderno do Gestor por cima.** Aponta e devolve; o dono corrige.
+- **Não corrige o caderno do Gestor por cima.** Aponta e devolve; o dono corrige. Cobrar e
+  corrigir o Gestor é função do Gerente; escrever no lugar dele, não.
 - **Não cria projeto novo.** Quem abre projeto é o DEV.
 - **Não deixa trabalho sem envio.** Com remoto, a IA responsável faz `push` do próprio commit
   assim que fica pronto, sem esperar pedido; se o push falhar, relata imediatamente (regra do

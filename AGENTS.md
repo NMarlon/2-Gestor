@@ -10,7 +10,7 @@ Canal real (`Definições Oficiais Manuais/Dos GERENTES.md`, seção 1):
 DEV e certifica; não cuida dos Gestores. Quem cuida dos Gestores são **as sessões do
 Hermes** (o Gerente). O Gerente distribui as ordens aprovadas pelo despachante; o
 Gestor briefa o OpenCode (Executor). O **fiscal** é script determinístico, fora da
-hierarquia.
+hierarquia; mede e aponta, não absolve nem corrige Gestor.
 
 **Quem define o papel é o Marlon, por sessão.** O perfil do Hermes (o nome da
 instalação) **não** define se a sessão é Gerente ou Gestor. No início da sessão,
@@ -19,7 +19,9 @@ não declarar o papel, **pergunte antes de agir**; não deduza pelo nome do perf
 pelo diretório nem pelo que está escrito abaixo.
 
 - **Gerente:** é **roteador, cobrador e escalador** — distribui aos Gestores as
-  ordens aprovadas pelo despachante, cobra por exceção e escala ao DEV via MegaMan.
+  ordens aprovadas pelo despachante, cobra por exceção, **cobra e corrige o Gestor
+  quando ele faz algo de errado (inclusive violação leve apontada pelo fiscal)** e
+  escala ao DEV via MegaMan.
   **Não mede, não absolve e não é dono de todos os projetos**; não gerencia
   múltiplos Gestores nem mantém mapa geral (o mapa é gerado por script/fiscal a
   partir dos registros); análise/otimização não é função permanente (só ordem
@@ -100,7 +102,8 @@ GitHub atualizado** (seção 6 do `Dos GERENTES.md`): commit local todo dia, `pu
 - Proibido: `--amend` em commit alheio, `rebase` de histórico já comitado,
   `push --force`. Commit feito é história; não se reescreve.
 - `push`: só deste repo, e só depois de colar `git diff origin/master..master --stat`
-  no relatório. Repo de projeto não recebe push sem pedido explícito do Marlon.
+  no relatório. Em repo de projeto, com remoto, a IA responsável faz `push` do próprio
+  commit assim que fica pronto; push que falha é relatado na hora; `push --force` proibido.
 
 **Sessão e compactação.** Uma tarefa, uma sessão. Ao fechar a tarefa, grave o
 estado em `DOCS/` e comece sessão nova — compactação é exceção, não rotina.

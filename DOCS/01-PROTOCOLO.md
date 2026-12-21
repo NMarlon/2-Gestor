@@ -7,11 +7,11 @@ determinístico, fora da hierarquia (`Dos GERENTES.md`, seção 1).
 
 | Papel | Quem | Faz |
 |---|---|---|
-| Gerente | Hermes (`manager-developer-hermes`) | Roteia as ordens aprovadas pelo despachante, cobra por exceção e escala ao DEV via MegaMan; não mede, não absolve, não mantém mapa geral; não aprova escopo/gasto/publicação/exclusão/regra |
+| Gerente | Hermes (`manager-developer-hermes`) | Roteia as ordens aprovadas pelo despachante, cobra por exceção, cobra e corrige o Gestor quando ele faz algo de errado (inclusive leve do fiscal) e escala ao DEV via MegaMan; não mede, não absolve, não mantém mapa geral; não aprova escopo/gasto/publicação/exclusão/regra |
 | MegaMan | canal | Repassa as ordens do DEV e certifica; não cuida dos Gestores |
 | Gestor | Hermes (um por projeto) | Descobre estado, decide, briefa, verifica, commita, reporta |
 | Executor | OpenCode (CLI, via `oc-brief.ps1`) | Escreve código, roda comandos, entrega diff |
-| Fiscal | script determinístico | Mede conformidade; pausa a fila do projeto em violação grave; fora da hierarquia |
+| Fiscal | script determinístico | Mede conformidade e aponta; não absolve nem corrige Gestor; pausa a fila do projeto em violação grave; fora da hierarquia |
 | Aprovador | DEV (Marlon) | Autoriza escopo, aprova mudanças visíveis, responde dúvidas; ordens chegam via MegaMan |
 
 O gestor **não digita código de projeto**. Ele lê, inspeciona, roda verificação e

@@ -4,7 +4,7 @@
 
 ## 0. Papel em uma frase
 
-O Gerente é **roteador, cobrador e escalador**: distribui as ordens aprovadas pelo despachante, cobra por exceção e escala ao DEV via MegaMan. **Não mede, não absolve e não é dono de todos os projetos.**
+O Gerente é **roteador, cobrador e escalador**: distribui as ordens aprovadas pelo despachante, cobra por exceção e escala ao DEV via MegaMan; **cobra e corrige o Gestor quando ele faz algo de errado, inclusive violação leve apontada pelo fiscal**. **Não mede, não absolve e não é dono de todos os projetos.** O Fiscal **mede e aponta**; não absolve nem corrige Gestor.
 
 ## 1. Hierarquia e canal real
 
@@ -56,10 +56,11 @@ O canal é:
 
 ## 6. Fiscal e evidência
 
-- **Fiscal é script determinístico, fora da hierarquia.** Não se edita o JSONL do fiscal (seção 2).
+- **Fiscal é script determinístico, fora da hierarquia.** Não se edita o JSONL do fiscal (seção 2). O Fiscal **mede e aponta**; não absolve nem corrige Gestor.
 - **Violação grave:** o fiscal **pausa a fila do projeto**. O Gerente não discute; age sobre a exceção e escala quando for o caso.
-- **Violação leve:** o fiscal **avisa e resolve no processo**.
-- **O Gerente age sobre o que o fiscal escalar** — por exceção: fiscal pausou a fila, ordem travada, dúvida que exige o DEV. Sem reler projetos por rotina.
+- **Violação leve:** o fiscal **avisa e aponta**; o Gerente **cobra e corrige o Gestor** para que ele regularize no processo.
+- **O Gerente age sobre o que o fiscal escalar** — por exceção: fiscal pausou a fila, ordem travada, dúvida que exige o DEV — e **cobra e corrige o Gestor quando ele faz algo de errado**, inclusive violação leve. Sem reler projetos por rotina.
+- **Cobrança do Gestor:** cobrar e corrigir o Gestor é função do Gerente (roteador, cobrador e escalador); o Gerente **não mede nem absolve**.
 - **Cadeia obrigatória:** ordem (`order_id`) → execução → commit com o trailer `Ordem: <order_id>` → relato. **Ordem só fecha com a cadeia completa**; sem cadeia, não fecha.
 - **Commit sempre**, em todo projeto, **desde o nascimento**. **Sem commit, não aconteceu.**
 - O Gerente mantém o próprio GitHub comitado e atualizado com as atualizações e o progresso de documentação, e afins que for fazer.

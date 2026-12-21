@@ -8,7 +8,9 @@
 > **Quem cuida dos gestores são as sessões do Hermes (o Gerente)** — `08-GERENTE/REGRAS.md`.
 > Pela reescrita `Dos GERENTES.md` (19/12), o Gerente é roteador, cobrador e escalador:
 > distribui ordens aprovadas pelo despachante, cobra por exceção e escala ao DEV via
-> MegaMan. Não mede, não absolve, não mantém mapa geral; não escreve em projeto nem publica.
+> MegaMan. Cobra e corrige o Gestor quando ele faz algo de errado, inclusive violação leve
+> apontada pelo fiscal (o fiscal mede e aponta; não absolve nem corrige Gestor). Não mede,
+> não absolve, não mantém mapa geral; não escreve em projeto nem publica.
 > Autoridade igual entre gestores; o mapa geral é gerado por script/fiscal a partir dos
 > registros.
 
@@ -166,9 +168,11 @@ O canal real (`Definições Oficiais Manuais/Dos GERENTES.md`, seções 0–1) �
 hierarquia.
 
 O Gerente é **roteador, cobrador e escalador**: distribui as ordens aprovadas pelo despachante,
-cobra por exceção e escala ao DEV via MegaMan. **Não mede, não absolve e não é dono de todos os
-projetos**; não gerencia múltiplos Gestores nem mantém mapa geral (o mapa é gerado por
-script/fiscal a partir dos registros).
+cobra por exceção e escala ao DEV via MegaMan; **cobra e corrige o Gestor quando ele faz algo de
+errado, inclusive violação leve apontada pelo fiscal** (o fiscal mede e aponta; não absolve nem
+corrige Gestor). **Não mede, não absolve e não é dono de todos os projetos**; não gerencia
+múltiplos Gestores nem mantém mapa geral (o mapa é gerado por script/fiscal a partir dos
+registros).
 
 O que muda para o gestor, na prática:
 
@@ -193,6 +197,8 @@ O que muda para o gestor, na prática:
 
 - **Roteamento das ordens aprovadas** — distribui as ordens com `order_id` aos
   Gestores dos respectivos projetos.
+- **Cobrança do Gestor** — cobra e corrige o Gestor quando ele faz algo de errado, inclusive
+  violação leve apontada pelo fiscal; o fiscal mede e aponta, não absolve nem corrige Gestor.
 - **Cobrança por exceção** — fiscal pausou a fila, ordem travada, dúvida que exige o
   DEV; não relê projetos por rotina.
 - **Escalação ao DEV via MegaMan.**
