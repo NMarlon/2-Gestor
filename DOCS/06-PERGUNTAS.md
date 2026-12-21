@@ -1071,3 +1071,25 @@ nesta casa para a Fase 0 implementar.
 (b) o DEV envia o texto original do plano para ajuste antes do script.
 
 **Default:** (a) — a Fase 0 segue a tabela registrada, salvo correção do DEV antes.
+
+---
+
+## Q-055 · P-13 · Ordem direta do DEV via MegaMan (21/12/2026) sem order_id no despachante
+
+**Contexto:** em 21/12/2026 o DEV mandou ao gestor do P-13 (via ponte do MegaMan) uma
+ordem direta — registrar o princípio da margem que abre dualidade (`T-P13-012`) — **sem
+order_id** do despachante. A regra vigente (`DOCS/07-GESTORES.md`, seção "A camada acima:
+Gerente") diz que ordem fora do despachante é violação de processo; a própria ordem
+determinou usar o trailer `Ordem: sem order_id (ordem direta do DEV via MegaMan,
+2026-12-21)` no commit e registrar esta Q, sem inventar order_id. O trabalho foi
+executado por ser ordem direta do DEV, com o trailer registrando a exceção.
+
+**Opções:**
+(a) manter a execução como ordem direta do DEV, com o trailer `sem order_id` no commit e
+    esta Q registrando a exceção (é o que foi feito);
+(b) o DEV/despachante abre um `order_id` retroativo para `T-P13-012` e o registro é
+    corrigido na próxima rodada;
+(c) ordens diretas futuras sem `order_id` não são despachadas até haver registro no
+    despachante.
+
+**Default:** (a) — vale o que o DEV mandou na ordem; o trailer e esta Q mantêm o rastro.

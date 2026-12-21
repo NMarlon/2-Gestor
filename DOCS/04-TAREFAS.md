@@ -2324,4 +2324,21 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 - **Escopo:** não alterar 443 (OpenCode) nem 8443; adicionar `tailscale serve --bg --https=10000 http://127.0.0.1:8642`; validar 401/200 local e 401 `gateway_auth_error` via tailnet; sem Funnel; não mostrar a chave.
 - **Estado:** ✅ **CONCLUÍDA — medido.** Status inicial: `443 → 127.0.0.1:28894`, `8443 → 127.0.0.1:80`, `8444 → 127.0.0.1:9120`. Adicionado `:10000 → 127.0.0.1:8642` (exit 0). Local sem chave → 401; com Bearer do `.env` → 200, 43 sessões (`has_more=false`); `https://marlon-dell-pc.tail6ded59.ts.net:10000/api/sessions` sem chave → 401 `application/json`, `type: gateway_auth_error` (não HTML). Status final: 4 rotas, todas `(tailnet only)`; sem Funnel. Relatório: `briefs/2026-12-17-p15-relatorio-ajuste.md`.
 
+## T-P13-012 · P-13: Debate 2 — margem que abre dualidade (registro, pesquisa, verbete, MAPA)
+
+- **Aberta:** 2026-12-21 (ordem direta do DEV via MegaMan, **sem order_id**; trailer
+  `Ordem: sem order_id (ordem direta do DEV via MegaMan, 2026-12-21)`; Q-055).
+- **Escopo:** registrar o princípio em registro datado NOVO
+  (`docs/historico/2026-12-21-margem-e-dualidade.md`, Tipo debate) com as palavras do DEV
+  (áudio de 6min31s, restituição pela ponte), a perspectiva do MegaMan (outra IA) e a da
+  IA de estudos (contribuição própria + tradução matemática); Funis de Verificação por
+  tópico com contestação; 6 perguntas; verbete novo
+  `docs/livro/03-aprendizado-e-instinto/margem-e-dualidade.md`; relações em 5 verbetes
+  (`escolha`, `forca` — nota de notação força ativa q ≠ w_f —, `habito-e-automatismo`,
+  `aprendizado-e-memoria`, `representacao`); `_capitulo.md` do cap. 3; MAPA (integrar
+  sobre a alteração de formatação pendente — não reverter), índice, tarefas, aprendizados.
+  **Não é rodada 8 do Debate 1** (consciência segue aguardando as 6 perguntas da rodada 8).
+- **Brief:** `briefs/2026-12-21-p13-margem-dualidade.md`
+- **Estado:** 🟡 em despacho (21/12).
+
 
