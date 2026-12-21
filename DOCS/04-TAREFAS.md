@@ -1918,6 +1918,17 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 
 ---
 
+## T-P09-009 · P-09: integrar ao TrayProjects (sem CMD aberto) + ícones do hub 🟡
+
+- **Aberta:** 2026-12-21 (ordem direta do DEV via ponte; **sem `order_id`** — `Q-050`).
+- **Briefs:** `briefs/2026-12-21-p09-t009-trayprojects-sem-cmd.md` (P-09) e `briefs/2026-12-21-hub-icones-5-projetos.md` (ícones dos outros 5 repos do hub).
+- **TrayProjects (fonte):** `%LOCALAPPDATA%\TrayProjects` — hub `app\hub.ps1` + `app\tray_core.ps1` + `registry.json` (5 projetos) + `state.json`/`pids.json`/`logs\`; **não é repo git nem projeto P-xx**: é a infra T-052 (02/12) + T-053 (núcleo novo em `ScreenShot MONITOR\tray`, `7cb7704`). Nenhuma outra sessão/perfil Hermes cuida dele (varridos os 10 perfis/`state.db`): T-052/T-053 foram desta sessão (`manager-developer-hermes`); as duas pontas são a mesma cadeira, com briefs e commits separados por projeto.
+- **Causas medidas:** (a) CMD aberto = `ctm_native_host.py::iniciar_app()` usa `CREATE_NO_WINDOW | DETACHED_PROCESS`; `CREATE_NO_WINDOW` é ignorado com `DETACHED_PROCESS` → o `python.exe` do app ganha console novo (janela do Windows Terminal visível enquanto o app roda); (b) ícones bugados = `.ico` com todos os frames em PNG comprimido (Pillow default) — `System.Drawing.Icon.ToBitmap()` devolve ruído; frames BMP/DIB renderizam limpo.
+- **Escopo:** (1) host nativo sem `DETACHED_PROCESS`; log do app em `logs\ctm-8790.log` (arquivo próprio, `sys.stderr` pode ser `None`); (2) `tray\` novo no P-09 (manifesto do hub, ícone próprio com frames BMP, `gerar_icones.py` com `bitmap_format="bmp"`, README/contrato) + `Instalar-Tray.ps1` (registro no hub) + reinício do hub; (3) `tray_core.ps1` do P-09 (núcleo mais novo + mudança): item “Abrir” do submenu sobe `servico.iniciar` quando fora do ar, espera o health e abre a URL; “Parar serviço” pelo tray; (4) ícones dos 5 projetos existentes regenerados em BMP (sem redesenhar).
+- **Estado:** 🟡 em execução — brief emitido 21/12 09:5x.
+
+---
+
 ## T-P02-020 · P-02: boot quebrado pelo Smart App Control (DLL do SQLAlchemy) ✅
 
 - **Aberta:** 2026-12-02 (ordem direta do DEV: "verifique esse bug e corrija-o").
