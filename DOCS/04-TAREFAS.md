@@ -1929,6 +1929,17 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 
 ---
 
+## T-P09-010 · P-09: Baixar .ics funcionando no app + download direto pela extensão (automático pós-envio e botão) 🟡
+
+- **Aberta:** 2026-12-21 (ordem direta do DEV via ponte, **prioridade máxima**; **sem `order_id`** — `Q-050`). Passa na frente do T-P09-009; o commit `15271b5` do T-P09-009 já está no repo/`origin`, árvore limpa — não tocar em `tray/` nem no trabalho dele.
+- **Brief:** `briefs/2026-12-21-p09-t010-baixar-ics-app-extensao.md`.
+- **Problema (NMarlon, 21/12):** (1) “Eu clico no botão de baixar e não baixa nada” no app local depois de enviar a semana pela extensão (24 eventos, 21–26/12/2026); print de 09:45 mostra `127.0.0.1:8790/#` na barra de status; (2) adicionar botão “Baixar .ics” na extensão, baixando direto pelo popup sem voltar ao app (envio direto ao Google é tarefa futura).
+- **Causas raízes medidas pelo gestor (09:52–09:55, Edge real):** (a) a página do app não se atualiza quando a extensão envia (`refresh()` só no load/ações; sem polling/visibility) → `#btnBaixar` fica `href="#"`/disabled; (b) `_last` é só memória — reiniciar o servidor (tray/“Abrir o app”) zera a captura mesmo com `dados/capturas/20261221T124518_671911.json` (24 eventos) no disco; `/api/status` fica `total:0, tem_captura:false`. Com a página recarregada após ingest, o clique baixou `ctm-2026-12-21.ics` (10.283 B, 24 `VEVENT`).
+- **Escopo:** servidor restaura última captura do disco no start e `/api/ics` sem captura → 409 JSON; UI do app atualiza sozinha (poll ~2 s + visibility/focus) e botão ativo; extensão com botão “Baixar .ics” no popup + download automático único pós-envio com retorno visível (arquivo e nº de eventos); offline sobe servidor pelo host nativo `com.ctm.abrir` sem abrir aba; sem captura → mensagem clara, nada de arquivo vazio; permissão `downloads` declarada/justificada; testes, docs e README; commit seletivo + push.
+- **Estado:** 🟡 em execução — brief emitido 21/12 10:0x.
+
+---
+
 ## T-P02-020 · P-02: boot quebrado pelo Smart App Control (DLL do SQLAlchemy) ✅
 
 - **Aberta:** 2026-12-02 (ordem direta do DEV: "verifique esse bug e corrija-o").
