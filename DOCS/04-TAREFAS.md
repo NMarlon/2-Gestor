@@ -1929,14 +1929,17 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 
 ---
 
-## T-P09-010 · P-09: Baixar .ics funcionando no app + download direto pela extensão (automático pós-envio e botão) 🟡
+## T-P09-010 · P-09: Baixar .ics funcionando no app + download direto pela extensão (automático pós-envio e botão) ✅
 
 - **Aberta:** 2026-12-21 (ordem direta do DEV via ponte, **prioridade máxima**; **sem `order_id`** — `Q-050`). Passa na frente do T-P09-009; o commit `15271b5` do T-P09-009 já está no repo/`origin`, árvore limpa — não tocar em `tray/` nem no trabalho dele.
 - **Brief:** `briefs/2026-12-21-p09-t010-baixar-ics-app-extensao.md`.
 - **Problema (NMarlon, 21/12):** (1) “Eu clico no botão de baixar e não baixa nada” no app local depois de enviar a semana pela extensão (24 eventos, 21–26/12/2026); print de 09:45 mostra `127.0.0.1:8790/#` na barra de status; (2) adicionar botão “Baixar .ics” na extensão, baixando direto pelo popup sem voltar ao app (envio direto ao Google é tarefa futura).
 - **Causas raízes medidas pelo gestor (09:52–09:55, Edge real):** (a) a página do app não se atualiza quando a extensão envia (`refresh()` só no load/ações; sem polling/visibility) → `#btnBaixar` fica `href="#"`/disabled; (b) `_last` é só memória — reiniciar o servidor (tray/“Abrir o app”) zera a captura mesmo com `dados/capturas/20261221T124518_671911.json` (24 eventos) no disco; `/api/status` fica `total:0, tem_captura:false`. Com a página recarregada após ingest, o clique baixou `ctm-2026-12-21.ics` (10.283 B, 24 `VEVENT`).
 - **Escopo:** servidor restaura última captura do disco no start e `/api/ics` sem captura → 409 JSON; UI do app atualiza sozinha (poll ~2 s + visibility/focus) e botão ativo; extensão com botão “Baixar .ics” no popup + download automático único pós-envio com retorno visível (arquivo e nº de eventos); offline sobe servidor pelo host nativo `com.ctm.abrir` sem abrir aba; sem captura → mensagem clara, nada de arquivo vazio; permissão `downloads` declarada/justificada; testes, docs e README; commit seletivo + push.
-- **Estado:** 🟡 em execução — brief emitido 21/12 10:0x.
+- **Execução (OpenCode):** commit `713a538` (`OPENCODE-P09`, push OK, trailer `Ordem: sem order_id (ordem direta DEV 2026-12-21; Q-050)`), 16 arquivos (app.py, captura_salva.py, web/index.html, extensao/{manifest,background,popup.*,README}, testes, README, DOCS 00/02/03/04); `tray/`, `extensao/native_host/`, `DOCS/GESTOR/GESTOR.md` intocados; suíte 146/146.
+- **Aceite (gestor, 21/12 10:10–10:14):** suíte **146/146 OK** + `node --check`; app novo restaura 24 eventos (semana 21–26/12/2026; `/api/ics` 200, 10.283 B, 24 `VEVENT`, `ctm-2026-12-21.ics`, sem CORS); página Edge real aberta atualiza sozinha 24→30→24 sem reload (aba visível; hidden não faz poll, `visibilitychange` atualiza ao trazer à frente) e clique real em `#btnBaixar` baixa arquivo (10.283 B, 24 `VEVENT`); extensão unpacked em Edge (mesmo caminho/ID, service worker carregado, aba Outlook fixture + popup real): popup abriu sem baixar; `#btnEnviar` → `Enviado: 24 eventos...` + `Baixado: ctm-2026-12-21.ics (24 eventos).` com arquivo em `C:\Users\Marlon\Downloads` (10.283 B, 24 `VEVENT`; 0 abas do app); botão `#btnBaixarIcs` manual baixou de novo; app parado + clique → host `com.ctm.abrir` subiu o servidor (`native-host.log 10:13:40 acao=abrir resultado=subiu`, 1 listener) e baixou sem abrir aba; sem captura (capturas fora temporariamente) → `Falha: Nenhuma captura ainda — envie a semana do Outlook primeiro (pela extensão).`, sem download; `logs/ctm-8790.log` mascara `token=***`; 8790 deixado parado.
+- **Pendente único do Marlon:** em `dia://extensions` → **Reload** na extensão “CTM — enviar semana ao app” (manifest `1.2.0` com `downloads`). Depois é só usar o popup.
+- **Estado:** ✅ **aceita em 21/12/2026** — 146/146; repo `713a538`; pendente do Marlon só o Reload da extensão.
 
 ---
 
