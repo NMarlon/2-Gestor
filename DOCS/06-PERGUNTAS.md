@@ -1098,3 +1098,8 @@ executado por ser ordem direta do DEV, com o trailer registrando a exceção.
     despachante.
 
 **Default:** (a) — vale o que o DEV mandou na ordem; o trailer e esta Q mantêm o rastro.
+
+**Nota (2026-12-21, ordem IF-20261221-004):** o plano aprovado do P-13 propõe a opção (c);
+a proposta de registro prévio em repo compartilhado está com o DEV
+(`briefs/2026-12-21-if-20261221-004-proposta-2a-registro-previo-repo-compartilhado.md`) e o
+default (a) segue vigente até aprovação por escrito. Q-055 permanece aberta.
