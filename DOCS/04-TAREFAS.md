@@ -2339,6 +2339,11 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
   sobre a alteração de formatação pendente — não reverter), índice, tarefas, aprendizados.
   **Não é rodada 8 do Debate 1** (consciência segue aguardando as 6 perguntas da rodada 8).
 - **Brief:** `briefs/2026-12-21-p13-margem-dualidade.md`
-- **Estado:** 🟡 em despacho (21/12).
+- **Estado:** 🟢 entregue em 21/12 — commit `2103088` (`OPENCODE-P13`), 12 arquivos;
+  `git ls-files` = 59; log `logs/oc-20261221-133206.log`; sessão OpenCode
+  `ses_d668dd010ffe3haADe0UJ54gMQ`; push `faa55b7..2103088` e caderno `fa37c40` (`main`).
+  Medido pelo gestor: todos os gates de conteúdo OK (blocos 1 e 2 idênticos ao brief);
+  execução reportada `PARCIAL` só por `?? logs/` (diretório de log do runtime do OpenCode,
+  não commitado). Relatório: `briefs/2026-12-21-p13-relatorio.md`.
 
 
