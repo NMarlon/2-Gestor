@@ -1899,6 +1899,25 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 
 ---
 
+## T-P09-008 · P-09: extensão — "Abrir o app" sobe o servidor local (Native Messaging) ✅
+
+- **Aberta:** 2026-12-21 (ordem direta do DEV via ponte; **sem `order_id`** — despachante ainda não existe, `Q-050`).
+- **Brief:** `briefs/2026-12-21-p09-t008-extensao-abrir-app-native-messaging.md`.
+- **Projeto/gestor confirmados na fonte:** P-09 Calendário CTM → ICS, `C:\MarlonScripts\80 - CTM`, app em `127.0.0.1:8790` (`2-Gestor\DOCS\02-PROJETOS.md` §P-09; caderno `80 - CTM\DOCS\GESTOR\GESTOR.md`); gestor = esta sessão `manager-developer-hermes`, sem perfil dedicado (nomeação de 29/11). O mapa citado na ordem é de 17/12 e não foi usado como fonte.
+- **Problema relatado (NMarlon, 21/12):** no popup da extensão, "Abrir o app" é um link para `http://127.0.0.1:8790`; com o servidor parado, só abre o link e dá erro de conexão.
+- **Escopo:** extensão (manifest/background/popup), host Native Messaging `com.ctm.abrir` em `extensao/native_host/`, instalador HKCU idempotente, testes e docs; preservar o envio da semana e o `.ics`.
+- **Mecanismo escolhido:** Native Messaging MV3 (host `com.ctm.abrir`, `allowed_origins` só `chrome-extension://njifcmkmbhligolaijbmnfjnfbnonafm/`, host aceita só `{"acao":"abrir"}` e sobe `app.py` pelo `.venv` se a porta estiver livre; cliques repetidos não sobem segunda instância). Motivo: API oficial da extensão, sem confirmação a cada clique, com erro/estado de volta ao popup; protocolo customizado foi descartado (prompt do Chromium a cada clique + acionável por página aberta, sem retorno). Registro HKCU em Chromium, Google\Chrome e Edge (Dia lê as duas primeiras — `ArcCore.dll` medido).
+- **Execução:** OpenCode (commit `32c5da8`, `OPENCODE-P09`, trailer `Ordem: sem order_id (ordem direta DEV 2026-12-21; Q-050)`; push OK levando os 3 commits anteriores) + registro/medição do gestor (commit `d1709e6`, `GESTOR-P09`, push OK).
+- **Estado:** ✅ **aceita em 21/12/2026.** **127/127 testes OK** (medição do gestor). **Clique real** via CDP no `<button id="abrirApp">` da extensão unpacked do mesmo caminho, sem simular o host:
+  - **Dia 1.11.1.2** (perfil temporário isolado, CDP 9348): com 8790 parada (`netstat` vazio, `fetch failed`), clique 1 → `GET /` **200 em 6,3 s**, 1 listener PID **14392**, aba `http://127.0.0.1:8790/` com título/`h1` `P-09 · Calendário CTM → ICS` e `#btnBaixar`, popup “App iniciado e aberto.”, `/api/status` 200; clique 2 → mesmo PID, 1 listener, 1 aba.
+  - **Edge 159** (perfil temporário, mesmo caminho/ID): clique 1 → 200 em **4,1 s** (PID 26864), aba OK; clique 2 → mesmo PID, 1 listener, 1 aba.
+  - **Segurança:** `{"acao":"executar","cmd":"whoami"}` e `{"acao":"abrir","x":1}` → `{"ok":false,"erro":"acao nao permitida"}` (exit 0), 0 listeners.
+  - **Registro:** 3 chaves HKCU `...NativeMessagingHosts\com.ctm.abrir` (Chromium, Google\Chrome, Microsoft\Edge) → `C:\MarlonScripts\80 - CTM\extensao\native_host\com.ctm.abrir.json`; desinstalar = `instalar.ps1 -Desinstalar` (remove só essas três).
+  - **Estado final dos testes:** servidor parado (0 listeners, `curl` rc 7), nenhum navegador de teste sobrando, perfis temporários removidos.
+- **Pendente único do Marlon:** `dia://extensions` → **Reload** na extensão **CTM — enviar semana ao app** (o manifest virou 1.1.0 com `nativeMessaging`; o registro HKCU já está feito). A partir daí o botão “Abrir o app” sobe o servidor sozinho.
+
+---
+
 ## T-P02-020 · P-02: boot quebrado pelo Smart App Control (DLL do SQLAlchemy) ✅
 
 - **Aberta:** 2026-12-02 (ordem direta do DEV: "verifique esse bug e corrija-o").
