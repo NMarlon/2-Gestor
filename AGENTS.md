@@ -162,6 +162,14 @@ documento.
    edita o JSONL. Consumo do OpenCode Go é medido por script/MegaMan: ao sinal de
    teto ou previsão de estouro, o Gerente para de despachar e escala ao DEV via
    MegaMan.
+11. **Brief antes do primeiro commit (F3/F7).** O Gestor escreve o brief em
+   `briefs/AAAA-MM-DD-*.md` e registra o evento `brief` no despachante
+   (`python scripts/despachante.py brief --order <order_id> --arquivo <caminho> --ator gestor`,
+   rodado em `2.3 - Fiscal`) **antes de qualquer commit** da ordem em qualquer repo do despacho —
+   inclusive o próprio brief, o plano/resultado no caderno e qualquer ficha. O Gerente só commita
+   as próprias fichas depois do evento `brief` registrado. Brief registrado depois do primeiro
+   commit é F3 leve; alterar o brief depois do registro é F7. A correção de quem faltou é
+   enfileirada (sem pausa; reincidência escala).
 
 ## Protocolo de medição (obrigatório)
 

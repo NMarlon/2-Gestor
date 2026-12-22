@@ -166,6 +166,13 @@ esperar pedido do DEV — e registra no relato. Se o push falhar, **relatar imed
 trabalho não enviado não fica de lado. `git add -A`/`commit -a` e `push --force` continuam
 proibidos.
 
+**Brief antes do primeiro commit (F3/F7 — ordem IF-20261222-002).** O Gestor escreve o brief
+(`briefs/AAAA-MM-DD-*.md`) e registra o evento `brief` no despachante
+(`brief --order <order_id> --arquivo <caminho> --ator gestor`) **antes de qualquer commit** da
+ordem em qualquer repo do despacho — inclusive o plano/resultado no caderno e qualquer ficha.
+O Gerente só commita as próprias fichas depois do evento `brief` registrado. Brief registrado
+depois do primeiro commit é F3 leve; brief registrado não se edita (F7).
+
 ## A camada acima: Gerente
 
 O canal real (`Definições Oficiais Manuais/Dos GERENTES.md`, seções 0–1) é:

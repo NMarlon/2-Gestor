@@ -1315,3 +1315,21 @@ ordem registrada e despachada, ou com `excecao`/`precedente` prévio registrado 
 Gerente via despachante. Ordem direta do DEV via MegaMan precisa ser registrada no
 despachante antes do primeiro commit. Nunca usar `sem order_id` como trailer em repo
 compartilhado.
+
+## E-064 — Brief registrado depois do primeiro commit vira F3 leve (2026-12-22)
+
+**O que aconteceu:** na ordem IF-20261221-007 (CertificadoEmLote, P-04), o evento `brief` foi
+registrado em `2026-12-22T03:12:17Z` (seq 50) depois do primeiro commit do intervalo
+(`2026-12-22T03:00:53Z`, `ebbff93`, fichas do Gerente em `DOCS/07-GESTORES.md` e
+`DOCS/02-PROJETOS.md`) e depois do plano do Gestor no caderno (`32a958b`, `2026-12-22T03:10:07Z`).
+O fechamento (veredito seq 53) apontou F3 leve, `pausa=false`.
+
+**Por que dói:** o Fiscal mede o primeiro commit de todo commit em `base..HEAD` dos repos do
+despacho; qualquer commit antes do evento `brief` — ficha, caderno, execução — é F3; reincidência
+no mesmo projeto escala para grave e pausa a fila.
+
+**Regra:** em todo repo do despacho, nenhum commit da ordem sai antes do evento `brief`
+registrado no despachante. O Gestor escreve o brief (`briefs/AAAA-MM-DD-*.md`) e registra o
+evento (`despachante.py brief --order <order_id> --arquivo <caminho> --ator gestor`) antes de
+commitar o plano/resultado no caderno; o Gerente só commita fichas depois do evento. Depois de
+registrado, o brief não se edita (F7). Correção enfileirada para quem faltou; sem pausa.

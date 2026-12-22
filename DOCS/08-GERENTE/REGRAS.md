@@ -225,6 +225,12 @@ Regras de convivência:
 - Um commit, uma intenção. A mensagem descreve o que o commit faz, e nada além.
 - **Cadeia da ordem:** `order_id` → execução → commit com trailer `Ordem: <order_id>` → relato.
   Sem commit, não aconteceu; sem cadeia, a ordem não fecha.
+- **Fichas do Gerente só depois do evento `brief` (F3/F7 — ordem IF-20261222-002).** Em repo do
+  despacho, nenhum commit da ordem — inclusive ficha do Gerente (`DOCS/02-PROJETOS.md`,
+  `DOCS/07-GESTORES.md`, `DOCS/04-TAREFAS.md`) e o plano do Gestor no caderno — sai antes do
+  evento `brief` registrado no despachante. O Gestor escreve o brief e registra o evento antes
+  de commitar; o Gerente só commita as fichas depois. Brief registrado depois do primeiro commit
+  é F3 leve; brief registrado não se edita (F7).
 - **Assinatura:** cada agente commita com a própria identidade
   (`git -c user.name="gestor P-0X" -c user.email="gestor@p0x.local" commit ...` ou
   `scripts/commit-agent.sh`). Commit feito é história; não se reescreve (`--amend` alheio,
