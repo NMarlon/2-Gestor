@@ -11,3 +11,5 @@
 	1. OBJETIVO: Estar funcionando a integração do Mono Hermes
 5. C:\MarlonScripts\5-Painel-Hermes
 	1. OBJETIVO: Aplicativo local de estatísticas ao vivo do ambiente de trabalho (Marlon, 2026-11-24): mostrar se o Hermes Agent está aberto e funcional, o uso do OpenCode Go, o desempenho dos gestores, e o que mais o Marlon pedir depois. Scripts rodando em segundo plano, UI servida no navegador local (padrão do "Terabox Auto-Backuper" em 1-Mini-Projetos), documentação pela "Instrução Básicas de Novo Projeto", repositório GitHub próprio. Nome da pasta ainda pode mudar.
+6. C:\MarlonScripts\Plus-Plus-3D
+	1. OBJETIVO: Ferramenta web no site Tech Finder que gera, valida e visualiza modelos 3D montados com peças Plus-Plus a partir de JSON gerado por IA (especificação JSON v1.1 com a regra da trava obrigatória), com limitador opcional de peças por cor. Aprovado pelo DEV em 19/12/2026; nome público e rota a decidir; publicação só com o ok do Marlon.

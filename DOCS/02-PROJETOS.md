@@ -467,3 +467,21 @@ Release: `https://github.com/NMarlon/FileFuse-Releases/releases/tag/v0.2.3` (pub
 
 *Número P-16 atribuído pelo Gerente em 22/12 (P-01..P-15 são os anteriores).*
 
+## P-17 · Plus-Plus 3D
+
+| Campo | Valor |
+|---|---|
+| Caminho | `C:\MarlonScripts\Plus-Plus-3D` |
+| Repo | git local — **sem remoto** (nasceu em 22/12; commit base `dfb1a9a` + commit de depósito do pacote) |
+| Objetivo do Marlon | Ferramenta web pública no site Tech Finder para gerar, validar e visualizar modelos 3D de peças Plus-Plus a partir de JSON gerado por IA (especificação JSON v1.1, regra da trava obrigatória), com limitador opcional de peças por cor — plano completo em `plano-execucao-gestor.md` |
+| Estado | 🟡 **22/12 — projeto/gestor nascidos** (ordem `IF-20261222-006`; perfil `plusplus-p17`): plano, especificação v1.1, schema, validador de referência, visualizador e exemplos cadeira/cachorro depositados e validados; fases B–D (conversa com a sessão do site, implementação e publicação) aguardam aprovação do DEV (nome público e rota) |
+| Stack | JSON v1.1 + validador Python (`validar.py`) + protótipo HTML único (`visualizador.html`); ferramenta web futura em HTML/CSS/JS no site Tech Finder (P-04) |
+| Gestor | perfil Hermes **`plusplus-p17`** (criado 22/12 04:33, clone de `painel-p05`; SOUL P-17 escrito pelo OpenCode na própria ordem) |
+| Docs do projeto | `plano-execucao-gestor.md`, `especificacao-json-v1.md`, `plus-plus.schema.json`, `validar.py`, `visualizador.html`, `exemplo-cadeira.json`, `exemplo-cachorro.json` |
+| Caderno | `docs/GESTOR.md` no repo do projeto (regra 14/12) |
+| Brief | `briefs/2026-12-22-plusplus3d-p17-nascimento-gestor.md` (ordem `IF-20261222-006`) |
+| Risco principal | "Plus-Plus" é marca registrada — nome público a definir (proposta "Bloquinhos 3D"); publicação e qualquer mudança no site Tech Finder dependem de aprovação nova do DEV |
+| Evidência (22/12) | 7 arquivos depositados — plano `5.895 B` sha256 `88fca389…`, especificação `14.948 B` sha256 `726ad662…`, schema `4.822 B` sha256 `0aadc249…`, validador `10.266 B` sha256 `a67348e1…`, visualizador `24.586 B` sha256 `b4da0b11…`, cadeira `1.592 B` sha256 `d31ca6ad…`, cachorro `3.830 B` sha256 `44768778…`; validador cadeira ok (12 peças/16 travas, exit 0) e cachorro ok (18/21, exit 0, aviso single-lock); commit do repo `Plus-Plus-3D`: `7d655d5` (`7d655d538d2830d2d68e3708af5a59fd7c39dd03`); commit das fichas no `2-Gestor`: este commit (hash no relatório da ordem). Push: repo do projeto sem remoto; `2-Gestor` push pelo Gerente |
+
+*Número P-17 atribuído em 22/12 (P-01..P-16 são os anteriores).*
+

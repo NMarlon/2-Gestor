@@ -2389,3 +2389,11 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 - **Estado:** 🟢 concluída em 22/12 — `IF-20261222-003` (commit `03d7982`, 13 arquivos em `local/` + `docs/GESTOR.md`, push, veredito sem_achado seq 68) + correção `IF-20261222-004` (commit `39b2bf2`, porta 8789, push). Provas do Gerente: unit 19/19; `e2e` 28/28 em `127.0.0.1:8789` e `https://marlon-dell-pc.tail6ded59.ts.net:8445`; `401` sem auth local e Tailscale; servidor `pythonw` LISTENING 8789; app instalado abre (`MacroHard Todo`, Responding); portátil `5.252.365 B`, instalador `15.629.312 B`. Pendências fora do escopo: teste no Android físico (passo único do DEV), HostGator (só plano), migração das tarefas reais do Microsoft To Do (exige aprovação).
 
 
+## T-P17-001 · P-17: nascimento do projeto/gestor Plus-Plus 3D (perfil, pasta, pacote e validação) 🟢
+
+- **Aberta:** 2026-12-22 (ordem `IF-20261222-006`, origem DEV via MegaMan, decisão 2026-12-19 — aprovação do projeto).
+- **Escopo:** criar perfil/gestor `plusplus-p17` e registrar o projeto nas fichas; primeira leitura das regras pelo novo gestor (2-Gestor e central 2.1); criar `C:\MarlonScripts\Plus-Plus-3D`; baixar o pacote Muse e depositar plano/especificação/schema/validador/protótipo/exemplos; validar cadeira e cachorro; commit+push. Fora do escopo: implementar no site Tech Finder, tocar no site, publicar.
+- **Brief:** `briefs/2026-12-22-plusplus3d-p17-nascimento-gestor.md`.
+- **Estado:** 🟢 concluída em 22/12 — repo `Plus-Plus-3D` commit `7d655d5` (7 arquivos do pacote + `docs/GESTOR.md`; base `dfb1a9a`); `SOUL.md` do perfil `plusplus-p17` 3.988 B sha256 `114afb44…`; validador cadeira ok (12 peças/16 travas, exit 0) e cachorro ok (18/21, exit 0, aviso single-lock); fichas no `2-Gestor`: este commit (hash no relatório da ordem); veredito do Fiscal no adendo do relato.
+
+
