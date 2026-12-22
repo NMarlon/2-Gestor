@@ -1351,3 +1351,22 @@ com outros serviços da máquina (PainelHermes/Vigia/Tailscale já usam 8443/844
 (`netstat -ano | findstr :<porta>`, `tailscale serve status`) e escolher porta livre; o
 instalador sonda o serviço após subir (espera `401`) e registra aviso quando a porta está
 ocupada; o servidor sai com código 3 e log quando o bind falha.
+
+## E-066 — Push antes do `fechar --order`: o Fiscal mede F11 na hora do fechamento (2026-12-22)
+
+**O que aconteceu:** na ordem IF-20261222-005 (P-09, T-P09-012) o Gerente fez os commits
+das fichas (`c93dfd8`) e do relato (`bf55ffe`) no `2-Gestor` e rodou
+`despachante.py fechar --order IF-20261222-005` sem `push` ainda; o `fechar` dispara
+`fiscal.py auditar` na hora e o veredito seq 80 saiu **leve F11**: "repo
+C:\MarlonScripts\2-Gestor com 2 commit(s) local(is) a frente de origin/master sem
+falha_push para IF-20261222-005". Sem pausa (`pausa=false`). O push foi feito logo depois
+(`f1a8507..bf55ffe`, `origin/master` = master) e regularizou o trabalho.
+
+**Por que dói:** a regra é `push` assim que o commit fica pronto; o Fiscal lê o estado dos
+repos no instante do fechamento e registra F11 sem esperar; reincidência da mesma checagem
+leve no mesmo projeto escala para grave (pausa).
+
+**Regra:** antes de rodar `fechar --order`, fazer `push` de todos os repos com remoto
+tocados pela ordem (execução e fichas/relato) e conferir
+`git rev-list --left-right --count origin/master...master` = `0 0`; só então fechar. Se o
+push falhar, registrar `falha-push` antes do fechamento (o Fiscal desconta falha relatada).
