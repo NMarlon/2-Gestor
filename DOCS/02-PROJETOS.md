@@ -447,3 +447,23 @@ Release: `https://github.com/NMarlon/FileFuse-Releases/releases/tag/v0.2.3` (pub
 
 *Número provisório: P-15 é o primeiro livre; o Gerente confirma no registro.*
 
+---
+
+## P-16 · MacroHard Todo
+
+| Campo | Valor |
+|---|---|
+| Caminho | `C:\MarlonScripts\MacroHard-Todo` (pasta nova criada em 22/12; clone do fork, branch `master`) |
+| Repo | **`https://github.com/NMarlon/MacroHard-Todo`** (público; remoto `origin`; fork `https://github.com/NMarlon/MacroHardTodo`; upstream oficial `https://github.com/lei-ctyh/MacroHardTodo` só leitura — nunca push) |
+| Objetivo do Marlon | MacroHard Todo rodando na máquina dele pelo caminho mais simples (portable e instalador), acessível pelo celular, com documentação das 3 features no repo para enviar aos autores oficiais; plano futuro da HostGator |
+| Estado | 🟡 22/12 — ordem `IF-20261222-003` executada em parte: perfil/gestor criado, repo com 13 arquivos novos (`03d7982`) e push; instalador instalado e app abre; **prova viva em 8787/8445 bloqueada** (porta 8787 é do PainelHermes; erro do brief do Gerente) — correção enfileirada (`IF-20261222-004`) |
+| Stack | App oficial MacroHard Todo v0.4.2 (Tauri/React + Expo/Android); servidor WebDAV local em Python 3.11 stdlib; Tailscale Serve (HTTPS tailnet); instalador WinForms C# compilado com `csc` .NET Framework 4.x |
+| Gestor | perfil Hermes dedicado **`macrohard-p16`** (criado 22/12 02:40, clone de `painel-p05`; `SOUL.md` P-16 escrito pelo OpenCode na `IF-20261222-003`, 3.679 B, sha256 `fa0f92d4…`; primeira sessão leu as regras — `logs/nascimento-macrohard-p16-20261222.txt`) |
+| Docs do projeto | `local/docs/FEATURE-1-ABRIR-E-RODAR.md`, `FEATURE-2-CELULAR.md`, `FEATURE-3-SERVIDOR-PAGO.md`, `local/README.md`, `local/docs/GUIA-RAPIDO-PT-BR.md` |
+| Caderno | `docs/GESTOR.md` no repo do projeto (regra 14/12) |
+| Brief | `briefs/2026-12-22-p16-macrohard-todo.md` (ordem `IF-20261222-003`) |
+| Risco principal | Sync local depende do Tailscale ativo no celular e do PC ligado 24 h; HostGator exige aprovação nova e implementação PHP própria; importar as tarefas reais do Microsoft To Do exige aprovação nova |
+| Evidência (22/12) | `test_webdav_server.py` 19/19 PASS; `e2e_installed_service.py` 28/28 PASS em portas isoladas (8799 e Tailscale 8446 temporário); `curl` 8787 → `PainelHermes/1.0` 501; build portátil `5.252.335 B`; instalador `15.627.264 B`; app instalado abriu (processo + janela) |
+
+*Número P-16 atribuído pelo Gerente em 22/12 (P-01..P-15 são os anteriores).*
+

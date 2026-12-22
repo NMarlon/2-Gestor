@@ -33,6 +33,7 @@ Nunca dois gestores no mesmo projeto; nunca dois OpenCode no mesmo repositório.
 | P-04 Tech Finder (Portfólio) | **perfil `techfinder-p04`** (criado 21/12 21:36, clone de `painel-p05`; SOUL P-04 escrito pelo OpenCode na IF-20261221-007) | 🟢 no ar em https://techfinder.dev.br (HTTPS); repo `Site TechFinder Servicos` com remoto GitHub (`main`); CertificadoEmLote no ar em `/certificados/` (IF-20261221-007 concluída, veredito fiscal seq 53 leve F3) |
 | P-05 Painel Hermes | **perfil `painel-p05`** (nasceu `p05-gestor`, virou `p05-painel`, hoje `painel-p05`) | 🟢 ativo — T-P05-001 a T-P05-003 entregues; UI local no ar |
 | P-06 Alerta Planejamento Missionário | **perfil `ctm-p06`** (criado 25/11, clonado de `painel-p05`) | 🟡 motor pronto e medido (`a60414e`, exit 0/10/1/2); `agendar.ps1` entregue e provado com `-WhatIf`, sem instalar — falta só a `Q-040` |
+| P-16 MacroHard Todo | **perfil `macrohard-p16`** (criado 22/12 02:40, clone de `painel-p05`; SOUL P-16 escrito pelo OpenCode na IF-20261222-003) | 🟡 em criação (IF-20261222-003 executada; prova viva bloqueada pelo conflito da porta 8787 com o PainelHermes — correção enfileirada) |
 
 *Estados medidos em **2026-11-24**. Detalhe em `02-PROJETOS.md`; medição em
 `08-GERENTE/AUDITORIA-2026-11-23.md`.*
@@ -42,6 +43,12 @@ Nunca dois gestores no mesmo projeto; nunca dois OpenCode no mesmo repositório.
 criação e foi substituído pelo OpenCode na própria ordem (3.535 B, sha256 `3885d434…`) —
 regra nova do DEV (21/12 23:45): `SOUL.md`/`AGENTS.md` de perfil só via OpenCode delegado
 pelo gestor, nunca pela ferramenta do Hermes. Precedente: IF-20261221-002.*
+
+*Atualização 2026-12-22 (IF-20261222-003): P-16 MacroHard Todo nasceu com perfil dedicado
+`macrohard-p16` (criado 22/12 02:40, clone de `painel-p05`; SOUL P-16 escrito pelo OpenCode na
+própria ordem, 3.679 B, sha256 `fa0f92d4…`). Projeto em `C:\MarlonScripts\MacroHard-Todo`
+(fork `NMarlon/MacroHardTodo`; repo de trabalho `NMarlon/MacroHard-Todo`). A ordem foi parcial:
+a prova ao vivo na porta 8787 colidiu com o PainelHermes (P-05, PID 23088); correção enfileirada.*
 
 ## Gestor é perfil Hermes, não subagente
 
