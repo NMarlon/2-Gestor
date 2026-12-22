@@ -1963,6 +1963,17 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 
 ---
 
+## T-P09-012 · P-09: TrayProjects — ícone do menu (cache do hub) e abertura rápida do menu (ordem IF-20261222-005) 🟡
+
+- **Aberta:** 2026-12-22 (ordem `IF-20261222-005`, fila aprovada, origem DEV via MegaMan; decisão 2026-12-21, teste físico do NMarlon no menu da bandeja).
+- **Brief:** `briefs/2026-12-22-if-20261222-005-trayprojects-icones-velocidade.md` (registrado seq 77 antes do primeiro commit do intervalo; F3).
+- **Problemas relatados no teste físico:** (1) ícones do menu continuam bugados na tela dele apesar da correção BMP/DIB da T-P09-009; (2) clicar no ícone da bandeja demora muito para abrir o menu.
+- **Causas raízes medidas pelo gestor (22/12 ~03:40–03:45):** (1) o hub em execução (pid 6348, criado 21/12 09:44:09) carregou os ícones na cache de `Get-TrayIcon` (indexada só pelo caminho, sem invalidação) antes de os 5 ícones serem regenerados às 09:51:17 (commits 09:52:39) — o processo segue com os `Icon` antigos (frames PNG → ruído), enquanto `hub.ico` e o ícone do P-09 (09:42) são os novos. (2) `Update-HubMenu` no `Opening` do menu roda na thread da UI: medido em processo novo com as funções reais 10091 ms (frio) / 8454 ms (quente) para os 6 projetos; cada projeto é consultado 2× (`Update-HubMenu` + `Add-TrayProjectMenu`); o P-09 parado custa o timeout inteiro (2 s × 2) porque conexão loopback recusada demora ~2 s neste Windows; WMI (`Win32_Process`) em posse/heartbeat e o `command` health (`opencode-cli service status`) somam centenas de ms; o timer de 10 s também roda `Invoke-TrayWatchdog` na UI (CPU do hub ~4244 s).
+- **Escopo:** corrigir a cache de ícone (assinatura caminho + mtime + tamanho); snapshot de status em background fora da UI (menu renderiza do snapshot, sem health/WMI/HTTP no `Opening`, sem checagem duplicada); manter watchdog e ações reais; instalar em `%LOCALAPPDATA%\TrayProjects\app`, reiniciar o hub e medir antes/depois; evidência visual do menu; testes e docs. Reescrita em outra tecnologia só com aprovação nova (não é o caso).
+- **Estado:** 🟡 em execução (OpenCode).
+
+---
+
 ## T-P02-020 · P-02: boot quebrado pelo Smart App Control (DLL do SQLAlchemy) ✅
 
 - **Aberta:** 2026-12-02 (ordem direta do DEV: "verifique esse bug e corrija-o").
