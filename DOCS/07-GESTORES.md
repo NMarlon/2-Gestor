@@ -30,12 +30,18 @@ Nunca dois gestores no mesmo projeto; nunca dois OpenCode no mesmo repositório.
 | P-01 Hermes-Mobile | — (arquivado) | 🔵 em manutenção — API parada em 23/11 |
 | P-02 Reconhecedor | a designar | 🟡 serviço de pé, sem dono definido (Q-024) |
 | P-03 Jessica Haguiwara | **perfil `jessica-p03`** (nasceu `p03-gestor`, virou `p03-jessica`, hoje `jessica-p03`) | 🟢 ativo, prioridade — 1.3.10 no ar, 4 páginas publicadas |
-| P-04 Portfólio | a designar | 🟡 construído, não publicado, sem dono (Q-024) |
+| P-04 Tech Finder (Portfólio) | **perfil `techfinder-p04`** (criado 21/12 21:36, clone de `painel-p05`; SOUL em correção via OpenCode pela ordem IF-20261221-007) | 🟢 no ar em https://techfinder.dev.br (HTTPS); repo `Site TechFinder Servicos` com remoto GitHub (`main`); CertificadoEmLote em execução (IF-20261221-007) |
 | P-05 Painel Hermes | **perfil `painel-p05`** (nasceu `p05-gestor`, virou `p05-painel`, hoje `painel-p05`) | 🟢 ativo — T-P05-001 a T-P05-003 entregues; UI local no ar |
 | P-06 Alerta Planejamento Missionário | **perfil `ctm-p06`** (criado 25/11, clonado de `painel-p05`) | 🟡 motor pronto e medido (`a60414e`, exit 0/10/1/2); `agendar.ps1` entregue e provado com `-WhatIf`, sem instalar — falta só a `Q-040` |
 
 *Estados medidos em **2026-11-24**. Detalhe em `02-PROJETOS.md`; medição em
 `08-GERENTE/AUDITORIA-2026-11-23.md`.*
+
+*Atualização 2026-12-21 (IF-20261221-007): P-04 ganhou perfil dedicado `techfinder-p04`
+(criado às 21:36, clone de `painel-p05`). O `SOUL.md` ainda era o modelo do P-05 na
+criação e será substituído pelo OpenCode a partir de brief do gestor — regra nova do
+DEV (21/12 23:45): `SOUL.md`/`AGENTS.md` de perfil só via OpenCode delegado pelo
+gestor, nunca pela ferramenta do Hermes. Precedente: IF-20261221-002.*
 
 ## Gestor é perfil Hermes, não subagente
 
