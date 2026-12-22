@@ -199,9 +199,9 @@ Commit `79013d5`. Verificação independente depois do commit:
 | Estado | 🟢 no ar em `https://techfinder.dev.br` (HTTPS; `curl` 200 em 22/12 00:00 -03, duas leituras) |
 | Stack | HTML + CSS + JS estáticos, sem build; CSP estrita (`script-src 'self'`, `style-src 'self'`) |
 | Publicação | HostGator; `python scripts/deploy.py --upload --remote-dir /` (whitelist `PUBLISHABLE_DIRS` em `scripts/deploy.py`; sitemap por `scripts/gen-sitemap.py`) |
-| Gestor | Perfil Hermes dedicado **`techfinder-p04`** (criado 21/12 21:36, clone de `painel-p05`; `SOUL.md` em correção pelo OpenCode na ordem IF-20261221-007) |
+| Gestor | Perfil Hermes dedicado **`techfinder-p04`** (criado 21/12 21:36, clone de `painel-p05`; `SOUL.md` P-04 escrito pelo OpenCode na IF-20261221-007) |
 | Caderno do gestor | `C:\MarlonScripts\Site TechFinder Servicos\docs\GESTOR.md` (desatualizado desde 26/11: ainda diz que não há gestor dedicado) |
-| Frente ativa | Ordem **IF-20261221-007** — CertificadoEmLote (ferramenta no navegador, rota própria; meta de lançamento 26/12/2026) |
+| Frente ativa | Ordem **IF-20261221-007** — CertificadoEmLote **concluída**: no ar em `https://techfinder.dev.br/certificados/` (HTTP 200; veredito fiscal seq 53, leve F3, sem pausa) |
 | Git no despacho | HEAD `7cc1628` (Marlon, Lenis), `git status` limpo, **2 commits à frente de `origin/main`** (`61bfeae` + `7cc1628`), push pendente |
 
 
