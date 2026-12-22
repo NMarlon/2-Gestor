@@ -1333,3 +1333,21 @@ registrado no despachante. O Gestor escreve o brief (`briefs/AAAA-MM-DD-*.md`) e
 evento (`despachante.py brief --order <order_id> --arquivo <caminho> --ator gestor`) antes de
 commitar o plano/resultado no caderno; o Gerente só commita fichas depois do evento. Depois de
 registrado, o brief não se edita (F7). Correção enfileirada para quem faltou; sem pausa.
+
+## E-065 — Porta padrão de serviço local fixada no brief sem conferir uso (2026-12-22)
+
+**O que aconteceu:** na ordem IF-20261222-003 (P-16 MacroHard Todo) o brief do Gerente fixou
+`127.0.0.1:8787` para o servidor WebDAV local e `tailscale serve :8445 → 8787` sem conferir a
+porta; 8787 já era do PainelHermes (P-05, PID 23088, `PainelHermes/1.0`, 501 a PROPFIND). O
+OpenCode cumpriu o brief e reportou o bloqueio; `test_webdav_server.py` 19/19 e `e2e` 28/28 em
+portas isoladas (8799/8446) passaram, mas a prova viva nas URLs oficiais falhou. Correção
+enfileirada na IF-20261222-004 (porta padrão 8789, sonda pós-instalação, saída 3 em bind ocupado).
+
+**Por que dói:** o brief é contrato — o executor não corrige por conta própria; a ordem fecha
+parcial e o retrabalho consome uma ordem nova; serviço local com porta fixa sem checagem colide
+com outros serviços da máquina (PainelHermes/Vigia/Tailscale já usam 8443/8444/8787/8788).
+
+**Regra:** antes de fixar porta/hostname/URL de serviço local no brief, medir o uso
+(`netstat -ano | findstr :<porta>`, `tailscale serve status`) e escolher porta livre; o
+instalador sonda o serviço após subir (espera `401`) e registra aviso quando a porta está
+ocupada; o servidor sai com código 3 e log quando o bind falha.

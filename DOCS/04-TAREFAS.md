@@ -2367,11 +2367,11 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
   não commitado). Relatório: `briefs/2026-12-21-p13-relatorio.md`.
 
 
-## T-P16-001 · P-16: MacroHard Todo local (portable + instalador), celular via Tailscale/WebDAV e docs das 3 features 🟡
+## T-P16-001 · P-16: MacroHard Todo local (portable + instalador), celular via Tailscale/WebDAV e docs das 3 features 🟢
 
 - **Aberta:** 2026-12-22 (ordem `IF-20261222-003`, origem DEV via MegaMan, decisão 2026-12-21 20:00).
 - **Escopo:** criar perfil/gestor P-16 e registrar o projeto; fork + repo novo no GitHub do NMarlon; MacroHard Todo rodando local pelo caminho simples (portable + instalador); acesso pelo celular (Tailscale/WebDAV); docs das 3 features no repo (abrir/rodar, celular, plano HostGator); sem migrar tarefas reais do Microsoft To Do nem nada para a HostGator.
 - **Brief:** `briefs/2026-12-22-p16-macrohard-todo.md`.
-- **Estado:** 🟡 parcial em 22/12 — OpenCode (`OPENCODE-WORKSPACE`, sessão `ses_d63bae7efffevmn3KbIehURrmF`) entregou perfil/SOUL `macrohard-p16`, 13 arquivos em `local/` + `docs/GESTOR.md` (commit `03d7982`, push `NMarlon/MacroHard-Todo`), build portátil/instalador e instalação real; app instalado abre. Prova viva em `127.0.0.1:8787`/`8445` falhou porque a porta é do PainelHermes (P-05, PID 23088) — correção enfileirada (`IF-20261222-004`).
+- **Estado:** 🟢 concluída em 22/12 — `IF-20261222-003` (commit `03d7982`, 13 arquivos em `local/` + `docs/GESTOR.md`, push, veredito sem_achado seq 68) + correção `IF-20261222-004` (commit `39b2bf2`, porta 8789, push). Provas do Gerente: unit 19/19; `e2e` 28/28 em `127.0.0.1:8789` e `https://marlon-dell-pc.tail6ded59.ts.net:8445`; `401` sem auth local e Tailscale; servidor `pythonw` LISTENING 8789; app instalado abre (`MacroHard Todo`, Responding); portátil `5.252.365 B`, instalador `15.629.312 B`. Pendências fora do escopo: teste no Android físico (passo único do DEV), HostGator (só plano), migração das tarefas reais do Microsoft To Do (exige aprovação).
 
 
