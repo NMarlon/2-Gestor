@@ -1370,3 +1370,10 @@ leve no mesmo projeto escala para grave (pausa).
 tocados pela ordem (execução e fichas/relato) e conferir
 `git rev-list --left-right --count origin/master...master` = `0 0`; só então fechar. Se o
 push falhar, registrar `falha-push` antes do fechamento (o Fiscal desconta falha relatada).
+## E-067 — Execução paralela da mesma ordem: o detach da retomada duplicou o escritor (2026-12-22)
+
+**O que aconteceu:** na ordem IF-20261222-008 (P-16 WebDAV HostGator) a primeira execução do OpenCode foi morta pelo timeout de 900 s do wrapper (`oc-brief`, exit 124) sem commit, deixando o pacote PHP em `local/macrohard-dav/` sem versionar. O Gerente registrou brief de retomada e relançou com `-Detach -TimeoutSec 3300`. Durante a retomada, porém, o processo original **continuou rodando** (o wrapper morto não matou o `opencode run` filho), e duas instâncias do mesmo brief trabalharam em paralelo no mesmo repo: uma commitou e pushou `5675352` enquanto a outra era a sessão que o Gerente acompanhava; esta última detectou a alteração concorrente, verificou o commit alheio e terminou revalidando o servidor, commitando `1f03dbc`. Sem perda de trabalho, mas com risco real de sobrescrita e relato duplicado.
+
+**Por que dói:** dois escritores no mesmo repo quebram a regra "um projeto, um gestor, um escritor"; o relato do executor vira ambíguo (quem mediu o quê) e um `git add` amplo ou um rewrite poderia ter apagado a entrega do outro. O timeout do wrapper é do wrapper: o processo `opencode run` pode sobreviver a ele.
+
+**Regra:** antes de relançar um brief (retomada), confirmar que não há `opencode run`/`opencode-cli` vivo para o mesmo diretório (`Get-CimInstance Win32_Process | Where CommandLine -match 'opencode'`); se houver, matar a árvore ou esperar. Tratar o exit 124 como "wrapper morreu", não como "execução acabou", conferindo `git log`/`git status` do repo antes de decidir. No relato, se houver commit concorrente, medir de novo na fonte em vez de confiar no relato da outra instância.
