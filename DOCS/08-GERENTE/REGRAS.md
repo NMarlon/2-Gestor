@@ -478,3 +478,9 @@ Plano completo e medição: `PLANO-CONSUMO-TOKENS-2026-11-26.md`. Aqui, o que vi
    de planejar antes e esperar o "pode" corta isso na origem.
 8. **Consumo do OpenCode Go:** quem mede é script/MegaMan, não o Gerente (`Dos GERENTES.md`,
    seção 7). Sinal de teto ou previsão de estouro → o Gerente para de despachar e escala.
+
+---
+
+## 17. Modelos (22/12/2026)
+
+Cadeia obrigatória: free infinito do `opencode-go` → `opencode/deepseek-v4.1-flash-free` → `opencode-go/deepseek-v4.1-flash`; nunca outro pago. A lista vigente vem de `C:\MarlonScripts\2.3 - Fiscal\estado\modelos-vigentes.json` (detector `scripts/vigia_modelos.py`, verificado a cada 24h pelo fiscal sem IA); não pinar modelo manualmente. Contributor que treina nos prompts é aprovado nos projetos atuais; projeto sensível usa perfil sem free. Nomes: Fluxo de Modelos Gratis Primeiro / Fluxo de Modelos Pago Direto. Ordem: `IF-20261222-007`.

@@ -246,3 +246,22 @@ própria ordem). Projeto em `C:\MarlonScripts\Plus-Plus-3D` (repo git local sem 
 aprovado (plano, especificação v1.1, schema, validador, visualizador, exemplos) depositado e
 validado; próxima fase só com aprovação do DEV (nome público, rota).*
 
+---
+
+## Modelos — Fluxo de Modelos Gratis Primeiro
+
+Regra do DEV (ordem `IF-20261222-007`, aprovada em 22/12/2026). Vale para Gerente, Gestores e executores.
+
+**A cadeia, sempre nesta ordem:**
+
+1. **Free infinito** dos modelos gratuitos vigentes do `opencode-go` (a lista muda e é detectada, nunca fixa: em 22/12 só `subq-savant-1.4-free` passou no probe).
+2. **DeepSeek free:** `opencode/deepseek-v4.1-flash-free` (só funciona dentro do cliente OpenCode).
+3. **Pago mínimo:** `opencode-go/deepseek-v4.1-flash` (US$ 0,15 entrada / US$ 0,60 saída por 1M; allowance de US$ 100/mês no Go de US$ 10).
+
+**Teto pago absoluto:** nunca escalar automaticamente para outro modelo pago (nem Fast, nem Pro, nem outro). Cadeia esgotada = falha e reporte, não sobe de preço. Cada modelo tem o seu fallback, em cadeia: nunca parar no meio.
+
+- **Fonte da lista:** `C:\MarlonScripts\2.3 - Fiscal\estado\modelos-vigentes.json` (`cadeia_opencode`, `cadeia_hermes`, `tier1_go`), gerado pelo detector `scripts/vigia_modelos.py` a partir de `https://models.dev/api.json`. O fiscal verifica a cada 24h por script sem IA (zero token), vê o que saiu/entrou, informa os gestores (`estado/modelos-aviso.md`) e ajusta o fallback respeitando a ordem.
+- **Proibido pinar modelo pago caro** em agente, subagente ou config: vale o detector.
+- **Contributor que treina nos prompts** (Beam/Iceman Contributor): aprovado para todos os projetos atuais (sem dado sensível). Projeto sensível ganha perfil à parte, configurado sem modelos free.
+- **Nomes dos fluxos:** *Fluxo de Modelos Gratis Primeiro* (free infinito → DeepSeek free → Flash pago) e *Fluxo de Modelos Pago Direto* (direto no pago, só por ordem expressa do DEV).
+

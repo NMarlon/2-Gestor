@@ -922,3 +922,16 @@ Duas regras novas do DEV (NMarlon), valem para Gerente, Gestores e Executores:
    `push --force` e `git add -A` continuam proibidos.
 
 Registro: `DOCS/08-GERENTE/REGRAS.md` (§1, §4.1), `DOCS/07-GESTORES.md`, `DOCS/01-PROTOCOLO.md`.
+
+---
+
+## M-031 · TODOS os projetos · 2026-12-22 · modelos gratis primeiro, fallback automático, teto pago absoluto
+
+Ordem `IF-20261222-007` (aprovada pelo DEV em 22/12). Vale para vocês e para os executores.
+
+- **Cadeia, sempre nesta ordem:** free infinito do `opencode-go` → `opencode/deepseek-v4.1-flash-free` (só no cliente OpenCode) → `opencode-go/deepseek-v4.1-flash`. **Nunca** escalar para outro pago (Fast, Pro, ...). Esgotou a cadeia: falha e reporta.
+- **Não pine modelo em agente/config.** A lista vigente vem do detector: `C:\MarlonScripts\2.3 - Fiscal\estado\modelos-vigentes.json` (`cadeia_opencode`, `cadeia_hermes`, `tier1_go`). O fiscal atualiza a cada 24h, sem IA, e deixa o aviso em `estado/modelos-aviso.md`.
+- **Contributor que treina nos prompts** (Beam/Iceman): aprovado nos projetos atuais; projeto sensível pede perfil sem modelos free.
+- Nomes: **Fluxo de Modelos Gratis Primeiro** e **Fluxo de Modelos Pago Direto**.
+
+Detalhe em `DOCS/07-GESTORES.md` → "Modelos — Fluxo de Modelos Gratis Primeiro".
