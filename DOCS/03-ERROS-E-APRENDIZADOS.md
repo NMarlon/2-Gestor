@@ -1385,6 +1385,29 @@ push falhar, registrar `falha-push` antes do fechamento (o Fiscal desconta falha
 
 **Regra:** se uma execução morrer sem commit e precisar de retomada, **não registre um segundo evento `brief`** depois que já existe commit da ordem: registre a retomada no relato (e no log do executor) e siga com o brief original; se o brief original estiver errado (F7/F3 de verdade), feche a ordem com relato honesto e abra uma ordem de correção com brief próprio. Antes de relançar um brief, confira `git log` do repo e o último evento `brief` da ordem no JSONL.
 
+## E-070 — Commit de outra ordem em repo compartilhado com ordem aberta gera F2 nela (2026-12-23)
+
+**O que aconteceu:** na ordem IF-20261223-002 (subpagina privada do Industries Flow no Painel do
+Tech Finder), o brief foi commitado em `2-Gestor` (`51fb925`, trailer `Ordem: IF-20261223-002`)
+depois do despacho da IF-20261223-003 (P-16, base `30e4b2c`). O veredito seq 122 da IF-003
+apontou **F2 grave** (commit `51fb925`, de outra ordem ainda sem `fechamento`) e **F5 leve**
+(`relato` da IF-003 ainda não registrado), pausando P-16. O P-16 registrou `excecao` (seq 123) e
+o novo veredito seq 126 saiu `sem_achado`; em 05:42Z o `status --projeto P-16` ainda mostrava
+`pausa: true` (a retomada depende de `retomar`).
+
+**Por que dói:** o escopo por ordem do Fiscal (IF-20261223-001) só cobre commit de outra ordem
+quando a cadeia dela está completa (trailer + ordem + fechamento + veredito). Enquanto a ordem
+nova está aberta, o commit dela no `base..HEAD` de outra ordem aberta vira F2 dessa outra; em
+repo compartilhado (`2-Gestor`), duas ordens abertas colidem mesmo com brief registrado antes do
+commit.
+
+**Regra:** antes de commitar em repo compartilhado, conferir no `despachante.py status` se há
+outra ordem aberta com base anterior no mesmo repo; se houver, tratar o cruzamento como
+estrutural (exceção/precedente do projeto afetado, com o commit citado, em vez de pausa) e
+relatar ao MegaMan com o plano de retomada do projeto pausado. A ordem nova não deve atrasar o
+`fechar` por causa disso; o registro próprio de erro fica no relato da ordem que causou o
+cruzamento.
+
 ## E-069 — Ordem longeva audita commits de outras ordens e leva F2 em massa (2026-12-22)
 
 **O que aconteceu:** a ordem IF-20261222-001 (otimizacao do fluxo) ficou aberta ~20 h. Nesse tempo as ordens IF-20261222-002..008 foram registradas, despachadas e fechadas nos mesmos tres repos (2.1, 2-Gestor, 2.3). No fechamento da IF-20261222-001 o Fiscal mediu `base..HEAD` de cada repo despachado e apontou **41 F2 grave** ("trailer Ordem: divergente") por commits que pertencem as outras ordens, mais 1 F11 leve do commit do relato ainda nao enviado. Veredito seq 106: grave, pausa=true.
