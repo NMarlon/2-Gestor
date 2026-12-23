@@ -1384,3 +1384,11 @@ push falhar, registrar `falha-push` antes do fechamento (o Fiscal desconta falha
 **Por que dói:** o Fiscal compara o evento `brief` mais recente da ordem com o primeiro commit da ordem; um segundo brief de retomada parece "brief depois do commit" mesmo quando o primeiro brief foi correto. Reincidência da mesma checagem leve no mesmo projeto escala para grave (pausa).
 
 **Regra:** se uma execução morrer sem commit e precisar de retomada, **não registre um segundo evento `brief`** depois que já existe commit da ordem: registre a retomada no relato (e no log do executor) e siga com o brief original; se o brief original estiver errado (F7/F3 de verdade), feche a ordem com relato honesto e abra uma ordem de correção com brief próprio. Antes de relançar um brief, confira `git log` do repo e o último evento `brief` da ordem no JSONL.
+
+## E-069 — Ordem longeva audita commits de outras ordens e leva F2 em massa (2026-12-22)
+
+**O que aconteceu:** a ordem IF-20261222-001 (otimizacao do fluxo) ficou aberta ~20 h. Nesse tempo as ordens IF-20261222-002..008 foram registradas, despachadas e fechadas nos mesmos tres repos (2.1, 2-Gestor, 2.3). No fechamento da IF-20261222-001 o Fiscal mediu `base..HEAD` de cada repo despachado e apontou **41 F2 grave** ("trailer Ordem: divergente") por commits que pertencem as outras ordens, mais 1 F11 leve do commit do relato ainda nao enviado. Veredito seq 106: grave, pausa=true.
+
+**Por que doi:** o achado e falso positivo estrutural: a cadeia da ordem longeva estava correta (brief seq 56, relato registrado), mas o intervalo do despacho inclui trabalho alheio legitimo. Pausa a fila por um erro que nao e da ordem; e o mesmo padrao tende a repetir em toda ordem que atravesse varias outras.
+
+**Regra:** ordem longeva fecha com o F2 em massa tratado como estrutural: relatar os commits alheios com o order_id de origem de cada um, retomar citando a instrucao do DEV (quebra apontada nao pausa; correcao enfileirada) e registrar este aprendizado. Correcao definitiva e do Fiscal: escopo por ordem (filtrar commits pelo despacho/trailer da ordem, ou intervalo despacho..fechamento) — proposta ao MegaMan, nao executada nesta ordem.
