@@ -1434,3 +1434,11 @@ cruzamento.
 
 **Regra:** para enumerar listas do Microsoft To Do use **`/me/todo/lists/delta`** (paginado até o fim), nunca só `/me/todo/lists`. Antes de concluir qualquer ausência ou pareamento completo, **confira o total obtido contra o conhecido** (~65 listas aqui); se der bem menos, pare e relate o bloqueio com evidência em vez de parear. O total de listas/tarefas medido fica no relato com o endpoint usado, e o número antigo não pode ser reafirmado como completo depois de uma leitura maior existir.
 
+
+## E-073 — Estado do Painel parado e aviso de pausa antigo (2026-12-23)
+
+**O que aconteceu:** o Painel Industries Flow recebeu o estado uma unica vez (IF-20261223-002) e a pagina ficou parada desde entao, mostrando aviso de dados desatualizados e um "Fluxo em pausa" do veredito seq 122 (P-16) que ja tinha sido resolvido (status atual: pausa false). O envio era manual e ninguem o repetia.
+
+**Por que doi:** a pagina privada passa a mentir por omissao: mostra pausa que nao existe e esconde a fila real; quem olha o painel decide com dado velho.
+
+**Regra:** estado exibido a humano nao pode depender de envio manual unico. Quem publica estado publica por script deterministico agendado (heartbeat), refletindo a fonte viva (status do despachante), sem recalcular pausa a partir de veredito antigo. Correcao aplicada na IF-20261223-011 (P-04): scripts/sincronizar_fila_estado.py + tarefa agendada IndustriesFlow-SyncEstadoPainel a cada 5 min.
