@@ -13,17 +13,19 @@ reconciliação de 19/12/2026.
 
 ## 0. Onde esta peça se encaixa
 
-Canal real (`Dos GERENTES.md`, seções 0–1):
+Canal normal (`Dos GERENTES.md`, seções 0–1, com emenda operacional de 2026-12-22):
 
-`DEV ↔ MegaMan ↔ Gerente → Gestores → OpenCode`
+`DEV ↔ MegaMan → Gestor do projeto → OpenCode`
 
-O **fiscal** é script determinístico e fica **fora da hierarquia**. Quem cuida dos Gestores são
-**as sessões do Hermes (o Gerente)** — MegaMan não cuida dos Gestores.
+O **MegaMan** despacha direto ao gestor do projeto; projeto sem gestor: criar gestor ou mandar
+direto ao OpenCode via sessão do projeto. O **fiscal** é script determinístico e fica **fora da
+hierarquia**. Quem cuida dos Gestores são **as sessões do Hermes**; o gestor delega ao OpenCode
+tudo que for delegável.
 
-O Gerente é **roteador, cobrador e escalador**: distribui aos Gestores as ordens aprovadas pelo
-despachante, cobra por exceção e escala ao DEV via MegaMan; **cobra e corrige o Gestor quando ele
-faz algo de errado, inclusive violação leve apontada pelo fiscal**. **Não mede, não absolve e não é
-dono de todos os projetos.** O Fiscal mede e aponta; não absolve nem corrige Gestor. Não gerencia
+O **Gerente** fica **fora do caminho normal** e só entra em **exceção**: gestor travado, quebra
+de regra, conflito entre projetos. Quando entra, **cobra e corrige o Gestor quando ele faz algo de
+errado, inclusive violação leve apontada pelo fiscal**. **Não mede, não absolve e não é dono de
+todos os projetos.** O Fiscal mede e aponta; não absolve nem corrige Gestor. Não gerencia
 múltiplos Gestores nem mantém mapa geral — o mapa é gerado por script/fiscal a partir dos
 registros. Análise e otimização não são função permanente: só por ordem pontual do DEV ou pelo
 Gestor específico de análises.

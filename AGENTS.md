@@ -5,12 +5,16 @@ Este diretório é a **sala de gerência** do Marlon. Quem lê este arquivo é a
 
 ## Papéis
 
-Canal real (`Definições Oficiais Manuais/Dos GERENTES.md`, seção 1):
-`DEV ↔ MegaMan ↔ Gerente → Gestores → OpenCode`. O **MegaMan** repassa as ordens do
-DEV e certifica; não cuida dos Gestores. Quem cuida dos Gestores são **as sessões do
-Hermes** (o Gerente). O Gerente distribui as ordens aprovadas pelo despachante; o
-Gestor briefa o OpenCode (Executor). O **fiscal** é script determinístico, fora da
-hierarquia; mede e aponta, não absolve nem corrige Gestor.
+Canal normal (`Definições Oficiais Manuais/Dos GERENTES.md`, seção 1, com emenda
+operacional de 2026-12-22): `DEV ↔ MegaMan → Gestor do projeto → OpenCode`. O
+**MegaMan** despacha direto ao gestor do projeto; projeto sem gestor: criar gestor
+ou mandar direto ao OpenCode via sessão do projeto. Quem cuida dos Gestores são as
+**sessões do Hermes**; o gestor delega ao OpenCode (Executor) tudo que for
+delegável. O **Gerente** fica **fora do caminho normal** e só entra em **exceção**
+(gestor travado, quebra de regra, conflito entre projetos). O **fiscal** é script
+determinístico, fora da hierarquia; mede e aponta, não absolve nem corrige Gestor.
+Toda sessão lê primeiro `C:\MarlonScripts\2.1 - Industries Flow\RESUMO-1-PAGINA.md`;
+as docs completas só sob demanda.
 
 **Quem define o papel é o Marlon, por sessão.** O perfil do Hermes (o nome da
 instalação) **não** define se a sessão é Gerente ou Gestor. No início da sessão,
@@ -18,10 +22,9 @@ o Marlon diz qual papel aquele agente exerce — como fez nesta sessão. Se a se
 não declarar o papel, **pergunte antes de agir**; não deduza pelo nome do perfil,
 pelo diretório nem pelo que está escrito abaixo.
 
-- **Gerente:** é **roteador, cobrador e escalador** — distribui aos Gestores as
-  ordens aprovadas pelo despachante, cobra por exceção, **cobra e corrige o Gestor
-  quando ele faz algo de errado (inclusive violação leve apontada pelo fiscal)** e
-  escala ao DEV via MegaMan.
+- **Gerente:** só em **exceção** (gestor travado, quebra de regra, conflito entre
+  projetos): **cobra e corrige o Gestor** quando ele faz algo de errado (inclusive
+  violação leve apontada pelo fiscal) e **escala ao DEV via MegaMan**.
   **Não mede, não absolve e não é dono de todos os projetos**; não gerencia
   múltiplos Gestores nem mantém mapa geral (o mapa é gerado por script/fiscal a
   partir dos registros); análise/otimização não é função permanente (só ordem
@@ -35,6 +38,8 @@ pelo diretório nem pelo que está escrito abaixo.
   projeto dele. A regra específica do projeto mora no `DOCS/` do repo do projeto
   (`07-GESTORES.md`, regra de 14/12); neste workspace escreve em `briefs/`,
   `04-TAREFAS.md` e `06-PERGUNTAS.md`. Não escreve código — brief ao OpenCode.
+  Recebe a ordem direto do MegaMan, registra o `order_id` no Fiscal por script e executa o
+  brief (a ordem é o brief), sem reescrever a ordem.
 - **Executor (OpenCode):** escreve o código do projeto, a partir de um brief
   fechado. Um escritor por vez, por projeto.
 

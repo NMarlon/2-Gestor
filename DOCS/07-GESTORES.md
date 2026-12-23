@@ -189,21 +189,24 @@ depois do primeiro commit é F3 leve; brief registrado não se edita (F7).
 
 ## A camada acima: Gerente
 
-O canal real (`Definições Oficiais Manuais/Dos GERENTES.md`, seções 0–1) é:
+O canal normal (`Definições Oficiais Manuais/Dos GERENTES.md`, seções 0–1, com emenda
+operacional de 2026-12-22) é:
 
-**DEV ↔ MegaMan ↔ Gerente → Gestores → OpenCode**; o fiscal é script determinístico, fora da
-hierarquia.
+**DEV ↔ MegaMan → Gestor do projeto → OpenCode**; o fiscal é script determinístico, fora da
+hierarquia. O **MegaMan** despacha direto ao gestor do projeto; projeto sem gestor: criar gestor
+ou mandar direto ao OpenCode via sessão do projeto.
 
-O Gerente é **roteador, cobrador e escalador**: distribui as ordens aprovadas pelo despachante,
-cobra por exceção e escala ao DEV via MegaMan; **cobra e corrige o Gestor quando ele faz algo de
-errado, inclusive violação leve apontada pelo fiscal** (o fiscal mede e aponta; não absolve nem
-corrige Gestor). **Não mede, não absolve e não é dono de todos os projetos**; não gerencia
-múltiplos Gestores nem mantém mapa geral (o mapa é gerado por script/fiscal a partir dos
-registros).
+O **Gerente** fica **fora do caminho normal** e só entra em **exceção** (gestor travado, quebra
+de regra, conflito entre projetos): **cobra e corrige o Gestor** quando ele faz algo de errado,
+inclusive violação leve apontada pelo fiscal (o fiscal mede e aponta; não absolve nem corrige
+Gestor), e **escala ao DEV via MegaMan**. **Não mede, não absolve e não é dono de todos os
+projetos**; não gerencia múltiplos Gestores nem mantém mapa geral (o mapa é gerado por
+script/fiscal a partir dos registros).
 
 O que muda para o gestor, na prática:
 
-- O Gerente pode **dar ordem direta de execução e de interrupção** ao gestor. Ordem de
+- O Gerente pode **dar ordem direta de execução e de interrupção** ao gestor em exceção
+  (gestor travado, quebra de regra, conflito entre projetos). Ordem de
   Gerente não se discute com o Marlon; executa-se, e se houver risco, o gestor diz o
   risco ao Gerente antes.
 - O Gerente só despacha **ordem aprovada pelo DEV e registrada no despachante com
@@ -222,10 +225,9 @@ O que muda para o gestor, na prática:
 
 ### O que o Gerente deve ao conjunto
 
-- **Roteamento das ordens aprovadas** — distribui as ordens com `order_id` aos
-  Gestores dos respectivos projetos.
-- **Cobrança do Gestor** — cobra e corrige o Gestor quando ele faz algo de errado, inclusive
-  violação leve apontada pelo fiscal; o fiscal mede e aponta, não absolve nem corrige Gestor.
+- **Exceção e cobrança do Gestor** — entra quando o gestor trava, quebra regra ou há conflito
+  entre projetos; cobra e corrige o Gestor quando ele faz algo de errado, inclusive violação
+  leve apontada pelo fiscal; o fiscal mede e aponta, não absolve nem corrige Gestor.
 - **Cobrança por exceção** — fiscal pausou a fila, ordem travada, dúvida que exige o
   DEV; não relê projetos por rotina.
 - **Escalação ao DEV via MegaMan.**
