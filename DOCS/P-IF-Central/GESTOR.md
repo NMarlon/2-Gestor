@@ -1,6 +1,6 @@
 # P-IF · Central do Industries Flow
 
-**Estado:** 2026-12-23 · Ordem IF-20261223-008 em execução (aposentar os Gerentes por decisão do NMarlon); plano registrado abaixo; IF-20261223-007 concluída antes (veredito seq 172 sem_achado, sem pausa).
+**Estado:** 2026-12-23 · Ordem IF-20261223-008 concluída (aposentar os Gerentes por decisão do NMarlon); veredito do fiscal seq 179 sem_achado, sem pausa. O Gerente está aposentado (perfil arquivado) e a exceção escala ao MegaMan.
 
 ## Ordem IF-20261223-008 (2026-12-23) — aposentar os Gerentes
 
