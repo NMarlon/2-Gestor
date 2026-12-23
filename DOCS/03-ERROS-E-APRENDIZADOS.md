@@ -1426,3 +1426,11 @@ cruzamento.
 
 **Regra:** ao parear duas bases de tarefas, o critério de identidade é lista + título normalizado **com fallback de prefixo emoji removido**, e antes de criar qualquer coisa confira também as concluídas (tarefa aberta num lado e concluída no outro é divergência, não faltante). Preserve o título original do Microsoft; se a tarefa do MacroHard tiver emoji a mais e o original não, retitule o MacroHard para o título do Microsoft e guarde o original em nota. Onde o Microsoft é a fonte, nunca acrescente emoji ao título.
 
+## E-072 — Leitura parcial de 38 listas pareou só parte das tarefas e concluiu "faltantes = 0" (2026-12-23)
+
+**O que aconteceu:** a IF-20261223-004 pareou o Microsoft To Do com o MacroHard a partir de uma leitura de **38 listas / 369 abertas** e concluiu "faltantes = 0". A ordem que a abriu já avisava que a leitura conhecida é de **~65 listas** e que uma leitura bem menor está incompleta. Medido na correção (IF-20261223-005): `/me/todo/lists` devolve 38 (1 página), mas **`/me/todo/lists/delta` devolve 65** (2 páginas, `truncated=False`, 27 listas a mais, incluindo `🛒Lista de compras (atual)`). A leitura completa tem **678 tarefas abertas e 319 concluídas** — não 369. As 28 listas que faltavam não têm par no MacroHard e somam **309 tarefas abertas** que ficaram fora do pareamento. O relatorio da IF-20261223-004 registrou como "não reproduzido" o "~65 listas" em vez de tratar a diferença como bloqueio.
+
+**Por que dói:** o veredito do fiscal (seq 147) deu `sem_achado` e o caderno do projeto afirmou pareamento completo a partir de uma leitura parcial; 309 tarefas reais ficaram sem par e a conclusão "0 faltantes" era falsa no conjunto todo. Paginar o endpoint simples não resolve: o conjunto já vem incompleto (o próprio `todo_core.list_todo_lists` usa esse endpoint, então o app do P-08 herdou o mesmo limite).
+
+**Regra:** para enumerar listas do Microsoft To Do use **`/me/todo/lists/delta`** (paginado até o fim), nunca só `/me/todo/lists`. Antes de concluir qualquer ausência ou pareamento completo, **confira o total obtido contra o conhecido** (~65 listas aqui); se der bem menos, pare e relate o bloqueio com evidência em vez de parear. O total de listas/tarefas medido fica no relato com o endpoint usado, e o número antigo não pode ser reafirmado como completo depois de uma leitura maior existir.
+
