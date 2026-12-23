@@ -1,6 +1,18 @@
 # P-IF · Central do Industries Flow
 
-**Estado:** 2026-12-23 · Ordem IF-20261223-007 concluída (fases 1–3 do aperfeiçoamento: regras de 1 página, prova de uso no fiscal F5, vigia de sessão com handover); suíte 48 testes OK; veredito do fiscal seq 172 sem_achado, sem pausa.
+**Estado:** 2026-12-23 · Ordem IF-20261223-008 em execução (aposentar os Gerentes por decisão do NMarlon); plano registrado abaixo; IF-20261223-007 concluída antes (veredito seq 172 sem_achado, sem pausa).
+
+## Ordem IF-20261223-008 (2026-12-23) — aposentar os Gerentes
+
+- Pedido (DEV via MegaMan, aprovado 11:50, posição 22.5 da fila): aposentar os Gerentes; ficam os gestores trabalhando normal e o MegaMan gerencia o Industries Flow. Motivo: consumo de tokens. Não apagar; arquivar com caminho de retorno.
+- Plano registrado antes da execução (este bloco), brief em `briefs/2026-12-23-if-20261223-008-aposentar-gerentes.md`, evento `brief` no despachante antes de qualquer commit.
+- Execução: OpenCode (um escritor); o gestor só leu regras, mediu fatos e coordena a verificação.
+- Decisões que o plano fixa:
+  1. As regras vigentes deixam de chamar o Gerente: exceção (gestor travado, quebra de regra, conflito) passa a escalar ao **MegaMan**; correção continua gestor → OpenCode; falha de gestor escala ao MegaMan/NMarlon.
+  2. O perfil `manager-developer-hermes` fica **aposentado, não apagado**: marcado em `MAPA.md` e `07-GESTORES.md`, com caminho de retorno documentado; o `SOUL.md` dele fica intocado (é a identidade do perfil arquivado; não há cron/despacho que o acorde).
+  3. O JSONL do fiscal, os relatórios antigos e os briefs antigos **não são reescritos** (histórico). O vocabulário do despachante (`gerente` como ator legado, `--ator`, campo `gestor`) fica aceito por compatibilidade, com a regra nova dizendo que quem despacha é o MegaMan; nada chama o Gerente.
+  4. O cron `Digest 6h30` do perfil aposentado roda script puro (`digest-manha.py`: lê `PENDENTES.md` e roda 3 auditorias) e não acorda IA nenhuma; o agendamento é do Hermes, não do perfil. Fica como está, registrado como pendência para o DEV decidir onde ele deve morar.
+- Fora do escopo: site Tech Finder, credenciais/gateway, histórico.
 
 ## Ordem IF-20261223-007 (2026-12-23)
 
