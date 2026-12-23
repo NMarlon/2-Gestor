@@ -109,10 +109,14 @@ exatamente o que essa regra existe para impedir.
 
 ## 4. Fluxo obrigatório de alteração
 
+> **Emenda 2026-12-22 (ordem `IF-20261222-001`):** `SOUL.md`/`AGENTS.md` de perfil só são alterados via **OpenCode delegado pelo gestor** (brief, commit, auditoria do fiscal), **nunca** pela ferramenta do Hermes Agent. Um bloqueio ao alterar esses arquivos escala imediatamente ao MegaMan e não vira tempo morto. A autorização do DEV de 2026-12-21 23:45 cobre essa via.
+
 1. **Proposta escrita** — o texto exato (ou o diff), o que muda e por quê.
 2. **Aprovação do Marlon por escrito** — para `AGENTS.md` sempre; para `SOUL.md` de gestor,
    aprovação do Gerente; para o SOUL do próprio Gerente, aprovação do DEV.
-3. **Aplicação** — commit por caminho explícito, com assinatura do agente (`commit-agent.sh`).
+3. **Aplicação** — via OpenCode delegado pelo gestor quando for `AGENTS.md`/`SOUL.md` de perfil
+   (o Hermes Agent não escreve nesses arquivos); nos demais casos, commit por caminho explícito,
+   com assinatura do agente (`commit-agent.sh`).
 4. **Registro** — o que mudou e por quê, no caderno correspondente.
 
 Alteração silenciosa em qualquer um dos dois é falha de processo, mesmo que o texto seja bom.

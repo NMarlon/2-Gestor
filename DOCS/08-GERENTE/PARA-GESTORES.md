@@ -1,9 +1,10 @@
 # Para os gestores — caixa de entrada do GERENTE
 
 Canal criado com base em `Definições Oficiais Manuais/Dos GERENTES.md` (comunicação
-Gerente ↔ Gestor: seções 4 e 10; ver também a seção 1, canal real `DEV ↔ MegaMan ↔
-Gerente → Gestores → OpenCode`). As mensagens abaixo são registro histórico; a regra
-vigente é o `Dos GERENTES.md` (reescrita Industries Flow, 19/12).
+Gerente ↔ Gestor: seções 4 e 10; ver também a seção 1, canal normal `DEV ↔ MegaMan →
+Gestor do projeto → OpenCode` com a emenda operacional de 2026-12-22). As mensagens abaixo
+são registro histórico; a regra vigente é o `Dos GERENTES.md` (reescrita Industries Flow,
+19/12, com a emenda de 22/12).
 
 **Como funciona** (revisado em 24/11, depois de medir que o canal tinha 3 mensagens
 e **zero** acks — protocolo que ninguém executa é enfeite)

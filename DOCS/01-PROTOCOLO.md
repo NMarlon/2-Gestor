@@ -2,14 +2,15 @@
 
 ## 1. Papéis
 
-Canal real: `DEV ↔ MegaMan ↔ Gerente → Gestores → OpenCode`; o fiscal é script
-determinístico, fora da hierarquia (`Dos GERENTES.md`, seção 1).
+Canal normal: `DEV ↔ MegaMan → Gestor do projeto → OpenCode`; o fiscal é script
+determinístico, fora da hierarquia (`Dos GERENTES.md`, seção 1, com a emenda operacional
+de 2026-12-22: o Gerente só entra em exceção).
 
 | Papel | Quem | Faz |
 |---|---|---|
-| Gerente | Hermes (`manager-developer-hermes`) | Roteia as ordens aprovadas pelo despachante, cobra por exceção, cobra e corrige o Gestor quando ele faz algo de errado (inclusive leve do fiscal) e escala ao DEV via MegaMan; não mede, não absolve, não mantém mapa geral; não aprova escopo/gasto/publicação/exclusão/regra |
-| MegaMan | canal | Repassa as ordens do DEV e certifica; não cuida dos Gestores |
-| Gestor | Hermes (um por projeto) | Descobre estado, decide, briefa, verifica, commita, reporta |
+| Gerente | Hermes (`manager-developer-hermes`) | Só em exceção (gestor travado, quebra de regra, conflito entre projetos): cobra e corrige o Gestor quando ele faz algo de errado (inclusive leve do fiscal) e escala ao DEV via MegaMan; não mede, não absolve, não mantém mapa geral; não aprova escopo/gasto/publicação/exclusão/regra |
+| MegaMan | canal | Despacha as ordens aprovadas direto ao gestor do projeto; certifica |
+| Gestor | Hermes (um por projeto) | Recebe a ordem do MegaMan, registra o `order_id` no Fiscal por script, decide, briefa, verifica, commita, reporta |
 | Executor | OpenCode (CLI, via `oc-brief.ps1`) | Escreve código, roda comandos, entrega diff |
 | Fiscal | script determinístico | Mede conformidade e aponta; não absolve nem corrige Gestor; pausa a fila do projeto em violação grave; fora da hierarquia |
 | Aprovador | DEV (Marlon) | Autoriza escopo, aprova mudanças visíveis, responde dúvidas; ordens chegam via MegaMan |
