@@ -3,21 +3,22 @@
 ## 1. Papéis
 
 Canal normal: `DEV ↔ MegaMan → Gestor do projeto → OpenCode`; o fiscal é script
-determinístico, fora da hierarquia (`Dos GERENTES.md`, seção 1, com a emenda operacional
-de 2026-12-22: o Gerente só entra em exceção).
+determinístico, fora da hierarquia (`Dos GERENTES.md`, seção 1, com as emendas
+operacionais de 2026-12-22 e 2026-12-23: o Gerente está aposentado e a exceção escala ao
+MegaMan).
 
 | Papel | Quem | Faz |
 |---|---|---|
-| Gerente | Hermes (`manager-developer-hermes`) | Só em exceção (gestor travado, quebra de regra, conflito entre projetos): cobra e corrige o Gestor quando ele faz algo de errado (inclusive leve do fiscal) e escala ao DEV via MegaMan; não mede, não absolve, não mantém mapa geral; não aprova escopo/gasto/publicação/exclusão/regra |
-| MegaMan | canal | Despacha as ordens aprovadas direto ao gestor do projeto; certifica |
+| Gerente | **aposentado (2026-12-23)** | Cargo aposentado por decisão do DEV; histórico em `08-GERENTE/REGRAS.md`. Exceção (gestor travado, quebra de regra, conflito entre projetos) escala ao MegaMan |
+| MegaMan | canal | Despacha as ordens aprovadas direto ao gestor do projeto; recebe a escalação de exceção; certifica |
 | Gestor | Hermes (um por projeto) | Recebe a ordem do MegaMan, registra o `order_id` no Fiscal por script, decide, briefa, verifica, commita, reporta |
 | Executor | OpenCode (CLI, via `oc-brief.ps1`) | Escreve código, roda comandos, entrega diff |
 | Fiscal | script determinístico | Mede conformidade e aponta; não absolve nem corrige Gestor; pausa a fila do projeto em violação grave; fora da hierarquia |
 | Aprovador | DEV (Marlon) | Autoriza escopo, aprova mudanças visíveis, responde dúvidas; ordens chegam via MegaMan |
 
 O gestor **não digita código de projeto**. Ele lê, inspeciona, roda verificação e
-escreve brief. Exceção: documentação de gestão deste workspace. O Gerente também
-**não escreve código** — de projeto, ferramenta, medição ou script; tudo vira brief
+escreve brief. Exceção: documentação de gestão deste workspace. Nenhum cargo da
+hierarquia escreve código de projeto, ferramenta, medição ou script: tudo vira brief
 ao OpenCode (`Dos GERENTES.md`, seções 2 e 3).
 
 ## 2. Canal com o OpenCode
@@ -35,8 +36,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/oc-brief.ps1 \
 - Log: `<Dir>\logs\oc-<timestamp>.log` (ou `-LogPath`).
 - Exit code ≠ 0 = falha do executor. Nunca presumir sucesso.
 
-O canal normal é Gestor → OpenCode. O Gerente só briefa o OpenCode diretamente no
-último caso — projeto sem Gestor (`Dos GERENTES.md`, seção 3).
+O canal normal é Gestor → OpenCode. Projeto sem Gestor: o MegaMan cria gestor ou
+manda direto ao OpenCode via sessão do projeto (`Dos GERENTES.md`, seção 3).
 
 ## 3. Anatomia de um brief que funciona
 
@@ -76,7 +77,7 @@ Regra: **relatório do executor não é evidência**. Evidência é artefato.
   `docs:`, `chore:`).
 - **Commit sempre + push sempre (regra do DEV, 19/12/2026):** com remoto, a IA responsável faz
   `push` por conta própria assim que o commit fica pronto; se falhar, relata na hora. Nunca
-  `push --force`. O repo deste workspace segue também a regra do Gerente (`AGENTS.md`).
+  `push --force`. O repo deste workspace segue também o `AGENTS.md`.
 
 ## 6. Concorrência
 

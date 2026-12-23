@@ -684,8 +684,8 @@ Forminator **não testada** pelo executor (admitido no relatório) nem por mim.
 
 | Campo | Valor |
 |---|---|
-| Status | 🟡 em andamento — aberta pelo GERENTE em 2026-11-23 |
-| Dono | GERENTE (`DOCS/08-GERENTE/`) |
+| Status | 🟡 em andamento — aberta pelo GERENTE em 2026-11-23; migrada ao MegaMan |
+| Dono | **MegaMan** (era GERENTE, `DOCS/08-GERENTE/`) — ordem IF-20261223-008: Gerente aposentado; a tarefa não fica órfã |
 | Origem | `08-GERENTE/AUDITORIA-2026-11-23.md` §7 |
 | Escopo | registro, gate e dono. **Nenhuma linha de código de projeto.** |
 | Pendente de | `Q-023` (gate), `Q-024` (donos), `Q-025` (depoimentos) |

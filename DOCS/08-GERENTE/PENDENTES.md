@@ -20,6 +20,9 @@
 | **P-06** | Nada — o bloqueio de download foi contornado e o painel está fechado ponta a ponta | — | — |
 <!-- DIGEST:FIM -->
 
+> **2026-12-23:** o Gerente está aposentado (ordem `IF-20261223-008`, decisão do DEV); a
+> pendência da **PAT** (`GITHUB_PAT` no `.env` do 2-Gestor) continua válida.
+
 ## Em execução agora
 
 | # | Tarefa | Onde | O que se espera |

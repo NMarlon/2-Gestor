@@ -6,6 +6,8 @@
 
 > **Emenda operacional 2026-12-22 (ordem `IF-20261222-001`, aprovada pelo DEV em 2026-12-21 23:49–23:50):** o canal normal é `DEV ↔ MegaMan → Gestor do projeto → OpenCode` e o **Gerente só entra em exceção** (gestor travado, quebra de regra, conflito entre projetos). A regra de exceção prevalece sobre qualquer trecho abaixo que descreva o Gerente como roteador de rotina; o restante deste documento continua valendo.
 
+> **Emenda operacional 2026-12-23 (ordem `IF-20261223-008`, aprovada pelo DEV):** o cargo de **Gerente está aposentado** (perfil `manager-developer-hermes` arquivado; caminho de retorno em `2-Gestor\DOCS\07-GESTORES.md`). O canal continua `DEV ↔ MegaMan → Gestor do projeto → OpenCode`; a **exceção** (gestor travado, quebra de regra, conflito entre projetos) escala ao **MegaMan**. As seções abaixo sobre o Gerente ficam como **histórico da função**; o restante deste documento continua valendo.
+
 O Gerente entra **em exceção**: **cobra e corrige o Gestor quando ele faz algo de errado, inclusive violação leve apontada pelo fiscal**, e escala ao DEV via MegaMan. **Não mede, não absolve e não é dono de todos os projetos.** O Fiscal **mede e aponta**; não absolve nem corrige Gestor.
 
 ## 1. Hierarquia e canal real

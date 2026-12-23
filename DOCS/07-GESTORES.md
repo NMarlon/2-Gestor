@@ -5,12 +5,12 @@
 > seguindo estas DOCS, cada um briefando o OpenCode para programar.
 > Gestores têm a mesma autoridade. O que os separa é o projeto.
 >
-> **Quem cuida dos gestores são as sessões do Hermes (o Gerente)** — `08-GERENTE/REGRAS.md`.
-> Pela reescrita `Dos GERENTES.md` (19/12), o Gerente é roteador, cobrador e escalador:
-> distribui ordens aprovadas pelo despachante, cobra por exceção e escala ao DEV via
-> MegaMan. Cobra e corrige o Gestor quando ele faz algo de errado, inclusive violação leve
-> apontada pelo fiscal (o fiscal mede e aponta; não absolve nem corrige Gestor). Não mede,
-> não absolve, não mantém mapa geral; não escreve em projeto nem publica.
+> **Quem cuida dos gestores são as sessões do Hermes, sob o MegaMan (ponte do DEV).**
+> O **Gerente está aposentado desde 2026-12-23** (decisão do DEV; ordem `IF-20261223-008`):
+> a exceção (gestor travado, quebra de regra, conflito entre projetos) escala ao **MegaMan**;
+> a correção segue gestor → OpenCode, e falha do gestor escala ao MegaMan/NMarlon. O fiscal
+> mede e aponta; não absolve nem corrige Gestor. A história do cargo fica em
+> `08-GERENTE/REGRAS.md` (marcado aposentado).
 > Autoridade igual entre gestores; o mapa geral é gerado por script/fiscal a partir dos
 > registros.
 
@@ -63,8 +63,8 @@ Cada gestor é um **perfil isolado** (`hermes profile create <nome> --clone`), c
 `SOUL.md` próprio definindo o papel, `.env` e `config.yaml` herdados. Roda headless
 com `hermes -p <perfil> -z "<ordem>"` a partir do diretório do workspace. Vantagem
 sobre subagente: tem sessão, memória e caderno próprios, e continua existindo entre
-tarefas. Perfis em uso: `manager-developer-hermes` (Gerente), `jessica-p03` (P-03),
-`painel-p05` (P-05).
+tarefas. Perfis em uso: `jessica-p03` (P-03), `painel-p05` (P-05) e os demais perfis por
+projeto; `manager-developer-hermes` (Gerente) está arquivado desde 2026-12-23.
 
 **Renomeação de 25/11.** `p03-gestor` → `p03-jessica` → **`jessica-p03`**; `p05-gestor`
 → `p05-painel` → **`painel-p05`**. Feita com `hermes profile rename` (preserva o histórico
@@ -184,58 +184,61 @@ proibidos.
 (`briefs/AAAA-MM-DD-*.md`) e registra o evento `brief` no despachante
 (`brief --order <order_id> --arquivo <caminho> --ator gestor`) **antes de qualquer commit** da
 ordem em qualquer repo do despacho — inclusive o plano/resultado no caderno e qualquer ficha.
-O Gerente só commita as próprias fichas depois do evento `brief` registrado. Brief registrado
+Nenhum commit da ordem antes do evento `brief` registrado. Brief registrado
 depois do primeiro commit é F3 leve; brief registrado não se edita (F7).
 
-## A camada acima: Gerente
+## A camada acima: MegaMan (Gerente aposentado)
 
-O canal normal (`Definições Oficiais Manuais/Dos GERENTES.md`, seções 0–1, com emenda
-operacional de 2026-12-22) é:
+O canal normal (`Definições Oficiais Manuais/Dos GERENTES.md`, seções 0–1, com emendas
+operacionais de 2026-12-22 e 2026-12-23) é:
 
 **DEV ↔ MegaMan → Gestor do projeto → OpenCode**; o fiscal é script determinístico, fora da
 hierarquia. O **MegaMan** despacha direto ao gestor do projeto; projeto sem gestor: criar gestor
 ou mandar direto ao OpenCode via sessão do projeto.
 
-O **Gerente** fica **fora do caminho normal** e só entra em **exceção** (gestor travado, quebra
-de regra, conflito entre projetos): **cobra e corrige o Gestor** quando ele faz algo de errado,
-inclusive violação leve apontada pelo fiscal (o fiscal mede e aponta; não absolve nem corrige
-Gestor), e **escala ao DEV via MegaMan**. **Não mede, não absolve e não é dono de todos os
-projetos**; não gerencia múltiplos Gestores nem mantém mapa geral (o mapa é gerado por
-script/fiscal a partir dos registros).
+O **Gerente está aposentado desde 2026-12-23** (decisão do NMarlon; ordem `IF-20261223-008`;
+motivo declarado: consumo de tokens). O perfil `manager-developer-hermes` está arquivado, não
+apagado, em `C:\Users\Marlon\AppData\Local\hermes\profiles\manager-developer-hermes`. A
+**exceção** (gestor travado, quebra de regra, conflito entre projetos) escala ao **MegaMan**;
+a correção segue gestor → OpenCode, e falha do gestor escala ao MegaMan/NMarlon.
+
+**Caminho de retorno:** reativar o perfil (`hermes profile use manager-developer-hermes`, ou
+`hermes -p manager-developer-hermes ...`), restaurar as linhas vigentes do Gerente nas docs
+(git revert do commit da ordem `IF-20261223-008` nos repos) e reativar o cargo por ordem nova
+do DEV. O `SOUL.md` do perfil fica intocado: é a identidade do perfil arquivado. Não se roda
+`hermes profile delete`.
 
 O que muda para o gestor, na prática:
 
-- O Gerente pode **dar ordem direta de execução e de interrupção** ao gestor em exceção
-  (gestor travado, quebra de regra, conflito entre projetos). Ordem de
-  Gerente não se discute com o Marlon; executa-se, e se houver risco, o gestor diz o
-  risco ao Gerente antes.
-- O Gerente só despacha **ordem aprovada pelo DEV e registrada no despachante com
-  `order_id`**. Ordem fora do despachante é violação de processo — não se despacha.
-  Ordem aprovada uma vez executa sem nova aprovação, dentro das janelas e tetos.
-- Análise e otimização **não são função permanente** do Gerente; só por ordem
-  pontual do DEV ou pelo Gestor específico de análises.
+- Em exceção, o **MegaMan** pode **dar ordem direta de execução e de interrupção** ao gestor
+  (gestor travado, quebra de regra, conflito entre projetos). Se houver risco, o gestor diz o
+  risco antes.
+- Só se despacha **ordem aprovada pelo DEV e registrada no despachante com `order_id`**.
+  Ordem fora do despachante é violação de processo. Ordem aprovada uma vez executa sem nova
+  aprovação, dentro das janelas e tetos.
+- Análise e otimização **não são função permanente** de nenhum cargo acima; só por ordem
+  pontual do DEV.
 - Decisão de projeto continua com o gestor — mas **sempre** com prós e contras
   investigados, e pesquisando o método conhecido antes de inventar. "Achei melhor
   assim" não é justificativa.
-- Todo mundo — Gerente, Gestor, Executor — é responsável por manter a própria
+- Todo mundo — Gestor, Executor, MegaMan, Fiscal — é responsável por manter a própria
   documentação atualizada e organizada. O motivo é explícito na regra: o próximo a
   continuar o projeto não pode queimar tokens redescobrindo o que já se sabia.
 - **Commit sempre**, em todo projeto, desde o nascimento; ordem só fecha com a
   cadeia `order_id` → execução → commit com trailer `Ordem: <order_id>` → relato.
 
-### O que o Gerente deve ao conjunto
+### O que o MegaMan (exceção) deve ao conjunto
 
 - **Exceção e cobrança do Gestor** — entra quando o gestor trava, quebra regra ou há conflito
-  entre projetos; cobra e corrige o Gestor quando ele faz algo de errado, inclusive violação
-  leve apontada pelo fiscal; o fiscal mede e aponta, não absolve nem corrige Gestor.
+  entre projetos; o fiscal mede e aponta, não absolve nem corrige Gestor.
 - **Cobrança por exceção** — fiscal pausou a fila, ordem travada, dúvida que exige o
   DEV; não relê projetos por rotina.
-- **Escalação ao DEV via MegaMan.**
+- **Escalação ao DEV.**
 - **Cadeia completa da ordem** — sem commit com o trailer e relato, a ordem não fecha.
-- **GitHub do workspace atualizado** — commit próprio e `push` deste repo depois de
-  conferir o diff (`AGENTS.md`); com remoto, todo repo recebe push da IA responsável
+- **GitHub do workspace** — a manutenção não é atribuída a ninguém por padrão: o
+  MegaDEV/MegaMan decide quem faz; com remoto, a IA responsável pelo commit faz o push
   (regra do DEV, 19/12/2026).
-- **Documentação própria viva** — mantém as DOCS dos Gerentes; o mapa geral é
+- **Documentação viva** — as DOCS dos cargos são mantidas por quem as usa; o mapa geral é
   gerado por script/fiscal a partir dos registros.
 - **Sessão por tarefa.** Gestor guarda contexto da tarefa que estava fazendo; tarefa
   nova pede sessão nova (e leitura do repo antes de agir). Terminada a tarefa
@@ -252,7 +255,7 @@ validado; próxima fase só com aprovação do DEV (nome público, rota).*
 
 ## Modelos — Fluxo de Modelos Gratis Primeiro
 
-Regra do DEV (ordem `IF-20261222-007`, aprovada em 22/12/2026). Vale para Gerente, Gestores e executores.
+Regra do DEV (ordem `IF-20261222-007`, aprovada em 22/12/2026). Vale para Gestores e executores.
 
 **A cadeia, sempre nesta ordem:**
 

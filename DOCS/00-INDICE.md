@@ -15,7 +15,7 @@
 | "O que está esperando o Marlon?" | [`06-PERGUNTAS.md`](06-PERGUNTAS.md) |
 | "Peguei um projeto: onde está o caderno e o que é só meu?" | O caderno `GESTOR.md` mora no `DOCS/` do repo do projeto (regra de 14/12, ver `07-GESTORES.md`); neste workspace só quando for o caso (ex.: [`P-15-Hermes-API-Server/GESTOR.md`](P-15-Hermes-API-Server/GESTOR.md)) |
 | "Somos vários gestores: quem é de quê e como não colidir?" | [`07-GESTORES.md`](07-GESTORES.md) |
-| "Qual o papel do Gerente (roteador, cobrador, escalador) e o que ele não faz?" | [`08-GERENTE/REGRAS.md`](08-GERENTE/REGRAS.md) |
+| "O Gerente foi aposentado: onde está o histórico e quem escala exceção?" | [`08-GERENTE/REGRAS.md`](08-GERENTE/REGRAS.md) (histórico, aposentado em 2026-12-23); exceção: `07-GESTORES.md` / `MAPA.md` da central |
 | "Quando compactar a sessão e com que parâmetro?" | [`08-GERENTE/COMPACTACAO.md`](08-GERENTE/COMPACTACAO.md) |
 | "Como está o andamento (mapa/estatística gerados por script/fiscal)?" | [`08-GERENTE/PAINEL-DE-GESTORES.md`](08-GERENTE/PAINEL-DE-GESTORES.md) é snapshot histórico (25/11); o mapa geral é gerado por script/fiscal a partir dos registros |
 | "O que o Marlon pediu e ainda não foi entregue?" | [`08-GERENTE/LISTA-DE-PEDIDOS.md`](08-GERENTE/LISTA-DE-PEDIDOS.md) |
@@ -25,14 +25,15 @@ Desde 14/12/2026 a regra específica do projeto (incluindo o caderno `GESTOR.md`
 `DOCS/` do repo do projeto (`07-GESTORES.md`). Neste workspace só fica o que serve a todos,
 mais o caderno que for exceção (ex.: `DOCS/P-15-Hermes-API-Server/GESTOR.md`).
 
-`08-GERENTE/` guarda as regras e os documentos do **Gerente**: `REGRAS.md` (como o
-Gerente trabalha, conforme `Dos GERENTES.md` — reescrita Industries Flow, seções 0–14),
-`PARA-GESTORES.md` (canal direto Gerente ↔ Gestor, ver `Dos GERENTES.md` seções 4 e 10),
+`08-GERENTE/` guarda o **histórico do cargo de Gerente, aposentado em 2026-12-23**
+(ordem `IF-20261223-008`, decisão do DEV): `REGRAS.md` (como o Gerente trabalhava,
+conforme `Dos GERENTES.md` — reescrita Industries Flow, seções 0–14),
+`PARA-GESTORES.md` (canal aposentado Gerente ↔ Gestor, ver `Dos GERENTES.md` seções 4 e 10),
 `LISTA-DE-PEDIDOS.md` e `PARA-O-MARLON.md` (pendências do DEV).
 `PAINEL-DE-GESTORES.md`, `AUDITORIA-AAAA-MM-DD.md` e `MEDICOES-AAAA-MM-DD.md` são
 **snapshots históricos** de medição; pela regra vigente o mapa geral e a conformidade
-são gerados por script/fiscal a partir dos registros — o Gerente não mede nem mantém
-mapa geral. Gestor de projeto lê; não escreve ali.
+são gerados por script/fiscal a partir dos registros. A exceção (gestor travado, quebra de
+regra, conflito entre projetos) escala ao **MegaMan**. Gestor de projeto lê; não escreve ali.
 
 ## Documentos externos ao workspace (referência)
 
@@ -40,7 +41,7 @@ mapa geral. Gestor de projeto lê; não escreve ali.
 |---|---|
 | `../PROJETOS_APROVADOS.md` | Lista de projetos que o Marlon autorizou. Fonte de escopo. |
 | `../Definições Oficiais Manuais/Principais Regras e Princípios.md` | Princípios do Marlon. **Somente leitura.** |
-| `../Definições Oficiais Manuais/Dos GERENTES.md` | Regra do Gerente — reescrita Industries Flow (seções 0–14). **Referência máxima.** |
+| `../Definições Oficiais Manuais/Dos GERENTES.md` | Regra da organização — reescrita Industries Flow (seções 0–14), com a emenda de 2026-12-23: Gerente aposentado, exceção ao MegaMan. **Referência máxima.** |
 | `../IDEA.md` | O que este workspace deve ser. |
 | `../scripts/oc-brief.ps1` | Canal oficial gestor → OpenCode. |
 | `../briefs/` | Histórico de briefs enviados ao OpenCode. |
@@ -50,8 +51,8 @@ mapa geral. Gestor de projeto lê; não escreve ali.
 ## Convenções
 
 - Nomes de arquivo em `DOCS/` são numerados: `00` a `07`; a pasta `08-GERENTE/`
-  guarda as regras e documentos do Gerente. Documento novo entra com o próximo
-  número livre.
+  guarda o histórico do cargo de Gerente, aposentado em 2026-12-23. Documento novo entra
+  com o próximo número livre.
 - Status: 🟢 feito e verificado · 🟡 em andamento · 🔴 bloqueado · ⚪ não iniciado.
 - Toda afirmação de estado carrega **data** e **evidência** (comando + saída,
   caminho de log, URL, hash de commit).

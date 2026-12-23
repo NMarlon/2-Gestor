@@ -1,4 +1,9 @@
-# Para os gestores — caixa de entrada do GERENTE
+# Para os gestores — caixa de entrada do GERENTE (aposentada)
+
+> **Canal aposentado em 2026-12-23 (ordem `IF-20261223-008`).** O Gerente foi aposentado
+> por decisão do DEV. O gestor escala exceção ao **MegaMan** (ponte do DEV), pela seção
+> `Escalonamento` do caderno do projeto e pelo próprio MegaMan. As mensagens abaixo ficam
+> como registro histórico e não são apagadas.
 
 Canal criado com base em `Definições Oficiais Manuais/Dos GERENTES.md` (comunicação
 Gerente ↔ Gestor: seções 4 e 10; ver também a seção 1, canal normal `DEV ↔ MegaMan →

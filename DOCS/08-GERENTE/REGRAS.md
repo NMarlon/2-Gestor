@@ -1,5 +1,11 @@
 # Regras do GERENTE — Industries Flow
 
+> **APOSENTADO em 2026-12-23 (ordem `IF-20261223-008`), histórico.** O cargo de Gerente foi
+> aposentado por decisão do DEV; a operação vigente é a do MegaMan/gestor, em
+> `C:\MarlonScripts\2.1 - Industries Flow\MAPA.md` e `DOCS/07-GESTORES.md`. Este documento
+> fica como histórico da função (as seções 12 e 15 continuam historicamente válidas para o
+> que resta). Nada aqui manda chamar, esperar ou escalar para o Gerente.
+
 **Atualizado em 2026-12-19** — alinhado à reescrita `Dos GERENTES.md` (estrutura 0–14).
 **Referência máxima:** `Definições Oficiais Manuais/Dos GERENTES.md`. Em conflito, vale o
 `Dos GERENTES.md`; este documento organiza a operação da função. O contrato do workspace é
