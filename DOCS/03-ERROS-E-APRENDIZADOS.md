@@ -1470,3 +1470,17 @@ veredito da 018.
 **Por que doi:** duas sessoes de gestor na mesma ordem quebram "um projeto, um gestor, um escritor": se as duas avancassem, haveria segundo evento `brief`/`relato` (F3/F5; em `IF`, F5 reincidente vira grave + pausa) e dois relatos/fechamentos para o mesmo `order_id`.
 
 **Regra:** o `cron-disparar.py` deve pular o disparo quando o ultimo `disparo` do mesmo `order_id` ainda tem pid vivo (ou tem menos de ~30-60 min), registrando `skip: disparo-em-andamento <order_id> pid=<pid>`. Enquanto o fix nao existir, a sessao que chegar depois e vir `em_execucao` com a propria ordem nao duplica nada: segue a retomada sob o mesmo `order_id` e so age se a sessao dona morrer.
+
+## E-076 — Helper de credencial do git aponta para pasta WindowsApps de versao antiga do Hermes depois da atualizacao (2026-12-24)
+
+**O que aconteceu:** ao tentar o `git push` do adendo da IF-20261224-005 no `2-Gestor`, o push travou ate o timeout. O `~/.gitconfig` fixa `credential.helper` em `!"C:/Program Files/WindowsApps/NousResearchInc.HermesAgent_2026.7946.591.0_x64__sznbd6dv1j3v4/app/resources/agent-payload/tools/git-2.56.1+1-win32-x64/ucrt64/bin/git-credential-manager.exe"`; essa pasta desapareceu com a atualizacao do Hermes (agora `2026.8388...`/`2026.8478...`), entao o git falha com `No such file or directory` no helper ou cai no prompt de usuario e pendura (sem `GIT_TERMINAL_PROMPT=0`), ou `fatal: could not read Username`. O `2-Gestor/.env` (que o `scripts/push.sh` le para `GITHUB_PAT`) nao existe nesta instalacao, entao o `push.sh` sai com `erro: GITHUB_PAT nao definido`.
+
+**Por que doi:** o repo fica com commit local a frente do `origin` (F11) e a sessao perde minutos esperando um push que nunca termina; `-c credential.helper="\"C:/...propriedade com espaco...\""` via git config tambem nao funciona porque o git trata o valor literalmente como `git credential-<valor>`.
+
+**Regra:** quando o push falhar/travar assim, use o credential manager que existe no PATH do git atual, resetando a lista antes do helper:
+
+```sh
+GIT_TERMINAL_PROMPT=0 git -c credential.helper= -c credential.helper=manager push origin master
+```
+
+O credencial do GitHub do NMarlon ja esta no Windows Credential Manager (`git:https://github.com`), entao o `manager` resolve sozinho sem pedir PAT. Confira depois `git rev-parse HEAD origin/master` (iguais) e nunca imprima token/senha.
