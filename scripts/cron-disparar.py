@@ -5,7 +5,8 @@ Feito para rodar por cron no_agent (sem IA): nao pensa, so aplica travas e
 despacha a proxima ordem pendente aprovada registrada no despachante.
 
 Fluxo (nesta ordem):
-  1. janela/dia   domingo -> skip; 23:00-06:00 (America/Sao_Paulo) -> skip
+  1. dia          domingo -> skip; 24h de segunda a sabado (America/Sao_Paulo)
+                  (decisao NMarlon 2026-12-23 21:15: madrugada liberada)
   2. teto diario  conta disparos do proprio dia no JSONL do launcher
   3. duplicacao   qualquer projeto com em_execucao -> skip (nunca dois disparos)
   4. pausa/rio    projeto pausado nao recebe; escolhe a proxima de outro projeto
@@ -23,8 +24,8 @@ Uso:
       [--comando-disparo CMD] [--aguardar]
 
 Exemplos de teste:
-  python scripts/cron-disparar.py --dry-run --simular-agora 2026-12-27T10:00
-  python scripts/cron-disparar.py --dry-run --simular-agora 2026-12-23T03:00
+  python scripts/cron-disparar.py --dry-run --simular-agora 2026-12-27T10:00  # domingo -> skip
+  python scripts/cron-disparar.py --dry-run --simular-agora 2026-12-23T03:00  # madrugada seg-sab -> segue
   python scripts/cron-disparar.py --dry-run --despachante-log <copia.jsonl>
 """
 
@@ -64,10 +65,6 @@ PERFIS = {
     "P-16": "macrohard-p16",
     "P-17": "plusplus-p17",
 }
-
-JANELA_INICIO = 6  # 06:00 local
-JANELA_FIM = 23  # 23:00 local
-
 
 class Erro(Exception):
     """Erro real: exit 1, sem traceback."""
@@ -301,11 +298,9 @@ def emitir(args, agora: dt.datetime, acao: str, *, motivo=None, order_id=None,
 def executar(args) -> int:
     agora = agora_efetiva(args.simular_agora)
 
-    # 1. janela/dia
+    # 1. dia: domingo nunca; 24h de segunda a sabado (decisao NMarlon 2026-12-23 21:15)
     if agora.weekday() == 6:
         return emitir(args, agora, "skip", motivo="domingo", dry_run=args.dry_run)
-    if agora.hour >= JANELA_FIM or agora.hour < JANELA_INICIO:
-        return emitir(args, agora, "skip", motivo="fora-da-janela", dry_run=args.dry_run)
 
     # 2. teto diario
     feitos = contar_disparos_do_dia(args.log_arquivo, agora.date())
@@ -369,7 +364,7 @@ def montar_parser() -> argparse.ArgumentParser:
     )
     p.add_argument("--dry-run", action="store_true", help="mostra a decisao sem disparar nem gravar log")
     p.add_argument("--simular-agora", dest="simular_agora", metavar="ISO",
-                   help="finge a hora local (ex.: 2026-12-27T10:00) para testar janela/domingo")
+                   help="finge a hora local (ex.: 2026-12-27T10:00) para testar domingo")
     p.add_argument("--log-arquivo", dest="log_arquivo", type=Path, default=log_padrao(),
                    help=f"JSONL do launcher (default: {log_padrao()})")
     p.add_argument("--despachante", type=Path, default=BASE_PADRAO / DESPACHANTE_REL,
