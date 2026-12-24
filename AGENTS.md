@@ -179,8 +179,30 @@ aposentado junto com o cargo de Gerente (2026-12-23); escalação de exceção v
 `RESULTADO / status / arquivos_alterados / comandos_executados / evidencia /
 nao_testado / riscos / proximo_passo`
 
+**Brief mínimo (Fase B4, `IF-20261224-002`):** ordem com arquivo próprio em
+`briefs\AAAA-MM-DD-*.md` usa **brief por referência** (`registrar-ordem --arquivo-ordem` +
+`brief --da-ordem`, sem reescrever a ordem; o arquivo traz `Ordem: <order_id>`). Sem arquivo
+próprio, o brief mínimo traz cabeçalho (order_id, projeto, origem, repos, trailer
+`Ordem: <order_id>`) e as seções `## Contexto já verificado (não re-investigue)`,
+`## Escopo único`, `## Proibido`, `## Critério de aceite (verificável)` e
+`## Contrato de retorno`.
+
 O brief sempre traz: **escopo único**, "CONTEXTO JÁ VERIFICADO (não re-investigue)",
 o que é proibido tocar, critério de aceite verificável e contrato de retorno.
+Template copiável: `DOCS/TEMPLATE-BRIEF-MINIMO.md`.
 
 Brief de ordem aprovada traz o `order_id` do despachante; o commit da entrega leva o
 trailer `Ordem: <order_id>`. Ordem fora do despachante não se despacha.
+
+**Relato curto fixo v1:** arquivo `briefs\AAAA-MM-DD-*-relatorio.md`, até 8.000 caracteres,
+título `# ...` na primeira linha não vazia, as 9 seções `## <rótulo>` (`RESULTADO`, `status`,
+`arquivos_alterados`, `comandos_executados`, `evidencia`, `nao_testado`, `riscos`,
+`proximo_passo`, `Onde está registrado`) exatamente uma vez cada e na ordem canônica, com
+conteúdo não vazio (seções extras `## ...` são permitidas), e última linha não vazia
+exatamente `Ordem: <order_id>`. Template copiável: `DOCS/TEMPLATE-RELATO-CURTO.md`.
+
+**Vigência:** o Fiscal reprova o relato fora do formato v1 (`F5` leve) e o brief mínimo sem
+`Ordem: <order_id>` / arquivo da ordem alterado (`F3`/`F7` leves) para eventos `brief`/`relato`
+com `ts >= 2026-12-24T04:00:00Z`; eventos anteriores ao corte não mudam. Reincidência de leve
+escala para grave. A norma do relato curto fixo v1 está em
+`C:\MarlonScripts\2.1 - Industries Flow\DOCS\BRIEF-E-RELATO-PADRAO.md`.

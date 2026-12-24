@@ -9,6 +9,8 @@
 | "O que é este workspace e quais são as regras?" | [`../AGENTS.md`](../AGENTS.md) |
 | "Como eu executo uma tarefa daqui?" | [`01-PROTOCOLO.md`](01-PROTOCOLO.md) |
 | "Qual projeto existe, em que pé está, qual a evidência?" | [`02-PROJETOS.md`](02-PROJETOS.md) |
+| "Qual o template copiável de brief mínimo?" | [`TEMPLATE-BRIEF-MINIMO.md`](TEMPLATE-BRIEF-MINIMO.md) |
+| "Qual o formato v1 e o template copiável do relato curto fixo?" | [`TEMPLATE-RELATO-CURTO.md`](TEMPLATE-RELATO-CURTO.md) e `C:\MarlonScripts\2.1 - Industries Flow\DOCS\BRIEF-E-RELATO-PADRAO.md` |
 | "Já tentaram isso e deu errado?" | [`03-ERROS-E-APRENDIZADOS.md`](03-ERROS-E-APRENDIZADOS.md) |
 | "O que eu faço agora?" | [`04-TAREFAS.md`](04-TAREFAS.md) |
 | "O que ficou para depois?" | [`05-BACKLOG-E-IDEIAS.md`](05-BACKLOG-E-IDEIAS.md) |
