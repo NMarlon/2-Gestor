@@ -7,11 +7,13 @@ despacha a proxima ordem pendente aprovada registrada no despachante.
 Fluxo (nesta ordem):
   1. dia          domingo -> skip; 24h de segunda a sabado (America/Sao_Paulo)
                   (decisao NMarlon 2026-12-23 21:15: madrugada liberada)
-  2. teto diario  conta disparos do proprio dia no JSONL do launcher
-  3. duplicacao   qualquer projeto com em_execucao -> skip (nunca dois disparos)
-  4. pausa/rio    projeto pausado nao recebe; escolhe a proxima de outro projeto
-  5. disparo      hermes -p <perfil> -z "<ordem curta>" (destacado por padrao)
-  6. registro     uma linha JSONL por execucao (disparo|skip)
+  2. duplicacao   qualquer projeto com em_execucao -> skip (nunca dois disparos)
+  3. pausa/rio    projeto pausado nao recebe; escolhe a proxima de outro projeto
+  4. disparo      hermes -p <perfil> -z "<ordem curta>" (destacado por padrao)
+  5. registro     uma linha JSONL por execucao (disparo|skip)
+
+Nao ha teto diario de disparos (decisao NMarlon 2026-12-23 21:53: sem teto
+por enquanto).
 
 Exit: 0 pulou com motivo (ou dry-run), 2 disparou, 1 erro real.
 O launcher do cron (cron_disparo_industries.py) traduz 2 -> 0 porque o Hermes
@@ -20,7 +22,7 @@ trata exit != 0 como falha do job; a linha do disparo continua sendo entregue.
 Uso:
   python scripts/cron-disparar.py [--dry-run] [--simular-agora ISO]
       [--log-arquivo PATH] [--despachante PATH] [--despachante-log PATH]
-      [--base C:/MarlonScripts] [--max-por-dia N] [--json]
+      [--base C:/MarlonScripts] [--json]
       [--comando-disparo CMD] [--aguardar]
 
 Exemplos de teste:
@@ -134,23 +136,6 @@ def registrar(caminho: Path, registro: dict) -> None:
     caminho.parent.mkdir(parents=True, exist_ok=True)
     with caminho.open("a", encoding="utf-8") as arq:
         arq.write(json.dumps(registro, ensure_ascii=False, sort_keys=True) + "\n")
-
-
-def contar_disparos_do_dia(caminho: Path, dia: dt.date) -> int:
-    total = 0
-    for ev in ler_log(caminho):
-        if ev.get("acao") != "disparo":
-            continue
-        ts = ev.get("ts")
-        try:
-            quando = dt.datetime.fromisoformat(str(ts))
-        except (TypeError, ValueError):
-            continue
-        if quando.tzinfo is None:
-            quando = quando.replace(tzinfo=TZ)
-        if quando.astimezone(TZ).date() == dia:
-            total += 1
-    return total
 
 
 # ---------------------------------------------------------------------------
@@ -302,12 +287,7 @@ def executar(args) -> int:
     if agora.weekday() == 6:
         return emitir(args, agora, "skip", motivo="domingo", dry_run=args.dry_run)
 
-    # 2. teto diario
-    feitos = contar_disparos_do_dia(args.log_arquivo, agora.date())
-    if feitos >= args.max_por_dia:
-        return emitir(args, agora, "skip", motivo="teto-diario", dry_run=args.dry_run)
-
-    # 3. duplicacao
+    # 2. duplicacao
     status = ler_status(args.despachante, args.despachante_log)
     em_execucao = status.get("em_execucao") or []
     if em_execucao:
@@ -316,7 +296,7 @@ def executar(args) -> int:
             order_id=em_execucao[0], dry_run=args.dry_run,
         )
 
-    # 4. pausa/rio + escolha
+    # 3. pausa/rio + escolha
     pausados = projetos_pausados(status)
     pendentes = [
         o for o in ordens_unicas(status)
@@ -346,7 +326,7 @@ def executar(args) -> int:
     perfil = PERFIS[projeto]
     texto = texto_da_ordem(order_id, projeto)
 
-    # 5. disparo
+    # 4. disparo
     if args.dry_run:
         return emitir(args, agora, "disparo", order_id=order_id, projeto=projeto,
                       perfil=perfil, dry_run=True)
@@ -373,8 +353,6 @@ def montar_parser() -> argparse.ArgumentParser:
                    help="log alternativo do despachante (fixture de teste; repassado como --log)")
     p.add_argument("--base", type=Path, default=BASE_PADRAO,
                    help="raiz dos workspaces (cwd do disparo)")
-    p.add_argument("--max-por-dia", dest="max_por_dia", type=int, default=8,
-                   help="teto de disparos por dia (default: 8)")
     p.add_argument("--json", action="store_true", help="imprime so o JSON do resultado")
     p.add_argument("--comando-disparo", dest="comando_disparo", default=None,
                    help="teste: troca o executavel do disparo (ex.: echo); recebe os mesmos -p/-z")
