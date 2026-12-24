@@ -1,6 +1,18 @@
 # P-IF · Central do Industries Flow
 
-**Estado:** 2026-12-23 · Ordem IF-20261223-008 concluída (aposentar os Gerentes por decisão do NMarlon); veredito do fiscal seq 179 sem_achado, sem pausa. O Gerente está aposentado (perfil arquivado) e a exceção escala ao MegaMan.
+**Estado:** 2026-12-24 · Ordem IF-20261224-002 (Fase B4) executada: brief mínimo por referência + relato curto fixo v1, Fiscal reprova fora do formato a partir de 2026-12-24T04:00:00Z.
+
+## Ordem IF-20261224-002 (2026-12-24) — Fase B4: brief mínimo por referência + relato curto fixo
+
+- Pedido (DEV via MegaMan, fila aprovada posição 20.93; decisão NMarlon 2026-12-23 12:31 — plano fluxo eficiente): brief mínimo padrão (ordem por referência) + relato curto fixo, com o Fiscal reprovando relato fora do formato.
+- Execução: OpenCode (`OPENCODE-WORKSPACE`, sessão `ses_d59cb3200ffeXCR7QDCH19IwJb`, `opencode/deepseek-v4.1-flash-free`) no código/docs; GESTOR-IF registrou/despachou, escreveu o brief e o relato, mediu e fecha.
+- Entregue:
+  - `2.3 - Fiscal/scripts/fiscal.py`: `RELATO_MAX_CHARS=8000`, `FORMATO_B4_DESDE="2026-12-24T04:00:00Z"`, `RELATO_NAME_RE`, `problemas_formato_relato()`; F5 pós-corte valida o relato v1 (título `# `, 9 seções `## ` na ordem canônica, conteúdo não vazio, última linha `Ordem: <order_id>`, ≤ 8000 chars, nome `*-relatorio.md`); F3 pós-corte exige `Ordem: <order_id>` no brief; F7 pós-corte acusa arquivo da ordem alterado no brief por referência. Corte por `ts` do evento: histórico anterior não muda (`--auto` seguro).
+  - `2.3 - Fiscal/scripts/test_fiscal.py`: fixture `conteudo_relato` no formato v1 + classe `FormatoRelatoV1Test` (12 testes); suíte 75 testes OK.
+  - Docs: `2.1/DOCS/BRIEF-E-RELATO-PADRAO.md` (norma v1 + templates), `RESUMO-1-PAGINA.md`, `REGRAS.md` (regra 24), `README.md`; `2.3 - Fiscal/DOCS/FASE-0.md`, `CHECAGENS-F1-F14.md`; `2-Gestor/AGENTS.md`, `DOCS/TEMPLATE-BRIEF-MINIMO.md`, `DOCS/TEMPLATE-RELATO-CURTO.md`, `DOCS/00-INDICE.md`.
+- Commits OpenCode: Fiscal `d927cfe` (sem remoto), 2.1 `22d993c` (sem remoto), 2-Gestor `e45c98b` (push do gestor antes de fechar). Brief `93b5381` (GESTOR-IF).
+- Decisão de vigência: corte `2026-12-24T04:00:00Z` porque o `fiscal.py auditar --auto` audita todo o histórico; F5 já é reincidente no projeto IF (seq 122 e 274) — aplicar o formato ao passado viraria grave/pausa.
+- Prova: `FormatoRelatoV1Test` 12 testes OK (124,8 s) e suíte Fiscal inteira 75 testes OK (640,4 s), executada pelo gestor; relato desta ordem já no formato v1.
 
 ## Ordem IF-20261223-008 (2026-12-23) — aposentar os Gerentes
 
