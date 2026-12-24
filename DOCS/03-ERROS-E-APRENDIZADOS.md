@@ -1462,3 +1462,11 @@ veredito da 018.
 **Por que doi:** F5 e leve, mas o achado aparece no fechamento de uma ordem antiga sem ninguem ter errado agora; e o Fiscal aplica reincidencia por projeto — o proximo F5 leve em `IF` vira grave/pausa.
 
 **Regra:** arquivo de relato registrado nao se edita: correcao vai em arquivo NOVO com evento `relato` novo, deixando o antigo intacto com o sha registrado (o mesmo vale para brief, F7). Em ordem legada, o achado historico sai no adendo com a origem medida, sem excecao inventada.
+
+## E-075 — Cron dispara duas sessoes para a mesma ordem quando o despacho passa de um tick (2026-12-24)
+
+**O que aconteceu:** na IF-20261224-004 o `cron-disparar.py` gravou `disparo` para o mesmo `order_id` duas vezes em `2-Gestor/logs` -> `hermes cron/output/estado-disparo.jsonl`: `02:15:33-03:00` (pid 10020) e `02:30:33-03:00` (pid 30420, 15 min depois). A guarda de duplicacao do cron so olha `em_execucao` do despachante, e a primeira sessao so chamou `despachar` as `02:33:55-03:00` (18 min apos nascer): no tick das 02:30 o projeto ainda parecia livre e o cron abriu uma segunda sessao de gestor para a mesma ordem. As duas rodaram em paralelo; a primeira (10020) fez despacho, brief, `oc-brief`, relato e fechamento; a segunda (30420) viu `em_execucao` preenchido ao checar o status, ficou somente leitura e nao duplicou nada (sem segundo despacho, brief, relato ou fechamento). JSONL sem evento duplicado; veredito seq 318 `sem_achado`.
+
+**Por que doi:** duas sessoes de gestor na mesma ordem quebram "um projeto, um gestor, um escritor": se as duas avancassem, haveria segundo evento `brief`/`relato` (F3/F5; em `IF`, F5 reincidente vira grave + pausa) e dois relatos/fechamentos para o mesmo `order_id`.
+
+**Regra:** o `cron-disparar.py` deve pular o disparo quando o ultimo `disparo` do mesmo `order_id` ainda tem pid vivo (ou tem menos de ~30-60 min), registrando `skip: disparo-em-andamento <order_id> pid=<pid>`. Enquanto o fix nao existir, a sessao que chegar depois e vir `em_execucao` com a propria ordem nao duplica nada: segue a retomada sob o mesmo `order_id` e so age se a sessao dona morrer.
