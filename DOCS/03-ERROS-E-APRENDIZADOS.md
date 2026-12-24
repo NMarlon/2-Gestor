@@ -1454,3 +1454,11 @@ veredito da 018.
 **Por que doi:** a pagina privada passa a mentir por omissao: mostra pausa que nao existe e esconde a fila real; quem olha o painel decide com dado velho.
 
 **Regra:** estado exibido a humano nao pode depender de envio manual unico. Quem publica estado publica por script deterministico agendado (heartbeat), refletindo a fonte viva (status do despachante), sem recalcular pausa a partir de veredito antigo. Correcao aplicada na IF-20261223-011 (P-04): scripts/sincronizar_fila_estado.py + tarefa agendada IndustriesFlow-SyncEstadoPainel a cada 5 min.
+
+## E-074 — Relato re-registrado no mesmo arquivo deixa o evento antigo com sha vencido (F5 leve em ordem legada) (2026-12-23)
+
+**O que aconteceu:** o fechamento da ordem legada IF-20261221-001 (Fase 0) deu veredito seq 274 `leve` com 1 achado F5: o evento `relato` **seq 5** (21/12) registrou o arquivo `2026-12-21-if-20261221-001-fiscal-relatorio.md` com sha `d8da2de0…`; o arquivo foi editado (correcao da contagem de relatorios) e re-registrado no **seq 6** com sha `f72a70db…`. O F5 confere o sha de CADA evento `relato` contra o arquivo atual — o seq 5 fica divergente para sempre, mesmo com o seq 6 correto.
+
+**Por que doi:** F5 e leve, mas o achado aparece no fechamento de uma ordem antiga sem ninguem ter errado agora; e o Fiscal aplica reincidencia por projeto — o proximo F5 leve em `IF` vira grave/pausa.
+
+**Regra:** arquivo de relato registrado nao se edita: correcao vai em arquivo NOVO com evento `relato` novo, deixando o antigo intacto com o sha registrado (o mesmo vale para brief, F7). Em ordem legada, o achado historico sai no adendo com a origem medida, sem excecao inventada.
