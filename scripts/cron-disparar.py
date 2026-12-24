@@ -9,6 +9,7 @@ Fluxo (nesta ordem):
                   (decisao NMarlon 2026-12-23 21:15: madrugada liberada)
   2. duplicacao   qualquer projeto com em_execucao -> skip (nunca dois disparos)
   3. pausa/rio    projeto pausado nao recebe; escolhe a proxima de outro projeto
+                  com perfil no mapa e sem gate (gate pulado pela regra do rio)
   4. disparo      hermes -p <perfil> -z "<ordem curta>" (destacado por padrao)
   5. registro     uma linha JSONL por execucao (disparo|skip)
 
@@ -308,6 +309,11 @@ def executar(args) -> int:
     escolhida = None
     motivo_recusa = None
     for ordem in pendentes:
+        order_id = str(ordem.get("order_id") or "")
+        gate = str(ordem.get("gate") or "").strip()
+        if gate:
+            motivo_recusa = motivo_recusa or f"gate {order_id}"
+            continue
         projeto = str(ordem.get("projeto") or "IF")
         if projeto in pausados or "*" in pausados:
             motivo_recusa = motivo_recusa or f"pausado {projeto}"
