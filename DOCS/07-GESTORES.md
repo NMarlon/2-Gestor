@@ -63,6 +63,13 @@ local 8789; `tailscale serve` `:8445 → http://127.0.0.1:8789`; servidor instal
 `https://marlon-dell-pc.tail6ded59.ts.net:8445`; commit `39b2bf2` e push; veredito do Fiscal em
 `briefs/2026-12-22-p16-macrohard-todo-veredito-fiscal-004.md`; erro/aprendizado E-065.*
 
+*Atualização 2026-12-24 (IF-20261224-009): P-04 CertificadoEmLote ganhou entrada manual de
+nomes em `/certificados/` (textarea `#nomes-manuais`, um por linha, somada ao CSV; limite de
+30 por lote vale para o total). Commit `658d5b8` (OPENCODE-WORKSPACE, 4 arquivos, trailer
+`Ordem: IF-20261224-009`), push `569d964..658d5b8` em `origin/main`; deploy FTP e medição do
+gestor: `/certificados/` HTTP 200, 11.889 B, sha256 `13d5884d…` (2 leituras iguais), teste
+`python scripts/test_certificados.py` 1669 PASS / 0 FAIL; veredito fiscal fica para o MegaMan.*
+
 ## Gestor é perfil Hermes, não subagente
 
 Cada gestor é um **perfil isolado** (`hermes profile create <nome> --clone`), com

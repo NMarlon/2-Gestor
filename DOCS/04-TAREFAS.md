@@ -2434,3 +2434,11 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 - **Estado:** 🟢 concluída em 24/12 — repo `INFO` commit `9c1f834c1fbc0272d03f886e9ea2412fe7255094` (`IA/PERFIL/` 6 arquivos + `docs/GESTOR.md` + docs); `SOUL.md` do `curriculos-p18` gravado; fichas neste commit; veredito fiscal no adendo do relato.
 
 
+## T-P04-001 · P-04: CertificadoEmLote — entrada manual de nomes além do CSV 🟢
+
+- **Aberta:** 2026-12-24 (ordem `IF-20261224-009`, origem DEV via MegaMan, decisão NMarlon 2026-12-23 23:48; fila aprovada pos. 36; registro seq 291).
+- **Escopo:** acrescentar entrada manual de nomes (textarea `#nomes-manuais`, um por linha) ao CertificadoEmLote em `/certificados/`, somada ao CSV no mesmo lote: validação/deduplicação entre as fontes, contagens combinadas, `#manual-info`, inválidas `Manual N: motivo`, limite de 30 sobre o total; nada além disso.
+- **Brief:** `briefs/2026-12-24-p04-certificado-entrada-manual.md` (sha256 `e974ab28…`, evento brief seq 371, registrado antes do primeiro commit).
+- **Estado:** 🟢 concluída em 24/12 — OpenCode (log `logs/oc-20261224-if-20261224-009-certificado-entrada-manual.log`, exit 0, fallback `opencode-go/deepseek-v4.1-flash`): commit `658d5b8` (OPENCODE-WORKSPACE, 4 arquivos, +581/-31, trailer da ordem), push `569d964..658d5b8`, deploy 141 arquivos/2.543.561 B; teste do gestor `python scripts/test_certificados.py` 1669 PASS / 0 FAIL (só manual 4/3/1 → 3 PDFs; CSV+manual 29/24/5 → 24 PDFs; 31 bloqueia; 30 → 30 PDFs); no ar `/certificados/` HTTP 200, 11.889 B, sha256 `13d5884d…` (2 leituras iguais); caderno `docs/GESTOR.md`; relato `briefs/2026-12-24-p04-certificado-entrada-manual-relatorio.md` (seq 372).
+
+

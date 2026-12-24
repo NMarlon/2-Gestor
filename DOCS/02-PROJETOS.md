@@ -204,6 +204,15 @@ Commit `79013d5`. Verificação independente depois do commit:
 | Frente ativa | Ordem **IF-20261221-007** — CertificadoEmLote **concluída**: no ar em `https://techfinder.dev.br/certificados/` (HTTP 200; veredito fiscal seq 53, leve F3, sem pausa) |
 | Git no despacho | HEAD `7cc1628` (Marlon, Lenis), `git status` limpo, **2 commits à frente de `origin/main`** (`61bfeae` + `7cc1628`), push pendente |
 
+**Atualização 2026-12-24 (Ordem IF-20261224-009) — medido pelo gestor:** CertificadoEmLote em
+`https://techfinder.dev.br/certificados/` ganhou **entrada manual de nomes** (`#nomes-manuais`,
+um por linha, somada ao CSV no mesmo lote; validação/deduplicação entre fontes; limite de 30
+sobre o total). Commit `658d5b8` (OPENCODE-WORKSPACE, 4 arquivos: `certificados/index.html`,
+`certificados/certificados.css`, `certificados/certificados.js`, `scripts/test_certificados.py`;
+trailer `Ordem: IF-20261224-009`), push `569d964..658d5b8` em `origin/main`; `/certificados/` HTTP 200,
+11.889 B, sha256 `13d5884d…` (2 leituras iguais); `python scripts/test_certificados.py`
+1669 PASS / 0 FAIL; `origin/main == HEAD == 8280b18` após o caderno; veredito fiscal fica para o MegaMan.
+
 
 | Campo | Valor |
 |---|---|
