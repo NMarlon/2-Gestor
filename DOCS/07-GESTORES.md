@@ -14,6 +14,11 @@
 > Autoridade igual entre gestores; o mapa geral é gerado por script/fiscal a partir dos
 > registros.
 
+> **Ponte API por perfil (Fase B3, ordem IF-20261223-017):** o gestor de projeto é
+> alcançável direto pela API do próprio perfil (`/p/<perfil>/...`, chave do próprio
+> perfil); contrato em `C:\MarlonScripts\2.1 - Industries Flow\DOCS\PONTE-API-PERFIL.md`.
+> A ponte por sessão nova por ordem (perfil `default`) segue como contingência documentada.
+
 > **Pasta central (19/12/2026):** todo cargo novo/criado lê `C:\MarlonScripts\2.1 - Industries Flow`
 > (`README.md`, `MAPA.md`, `REGRAS.md`) ao nascer — mapa único de cargos/pastas e regras da
 > organização. As docs de cada cargo continuam nas pastas dos cargos; a central aponta, não duplica.
