@@ -485,3 +485,23 @@ Release: `https://github.com/NMarlon/FileFuse-Releases/releases/tag/v0.2.3` (pub
 
 *Número P-17 atribuído em 22/12 (P-01..P-16 são os anteriores).*
 
+---
+
+## P-18 · Currículos/INFO
+
+| Campo | Valor |
+|---|---|
+| Caminho | `C:\Users\Marlon\OneDrive\Desktop\Marlon\03 - 👤 Pessoal\📜 Documentação\Currículos\INFO` |
+| Repo | git local — **sem remoto** (baseline `576e7a4`; última entrega anterior à ordem: `0e48cf6`) |
+| Objetivo do Marlon | Acervo profissional do Marlon Viana: pasta `Currículos\INFO` organizada e atualizada (CTM, agentes, projetos recentes) para uma IA montar currículo sob medida para uma vaga específica; contém dados pessoais — nada é publicado |
+| Estado | 🟢 **24/12 — projeto/gestor nascidos** (ordem `IF-20261224-007`; perfil `curriculos-p18`): base `IA/PERFIL/` criada, docs atualizados (CTM desde 05/10/2026; agentes; projetos 2026) e caderno `docs/GESTOR.md` |
+| Stack | Markdown + git local; currículo em PDF via Python (`IA/CURRICULO`, PyMuPDF); sem site publicado |
+| Gestor | perfil Hermes **`curriculos-p18`** (criado 24/12 06:38, clone de `painel-p05`; SOUL P-18 escrito pelo OpenCode na própria ordem) |
+| Docs do projeto | `AGENTS.md` (raiz), `IA/DOCS/00-INDICE.md` … `14-CHANGELOG.md`, `IA/PERFIL/` (base por vaga), `IA/CURRICULO/` |
+| Caderno | `docs/GESTOR.md` no repo do projeto (regra 14/12) |
+| Brief | `briefs/2026-12-24-if-20261224-007-p18-curriculos-info-gestor.md` (ordem `IF-20261224-007`) |
+| Risco principal | O repo contém dados pessoais — nunca publicar nem criar remoto sem ordem do DEV; nada inventado (lacuna fica "A confirmar") |
+| Evidência (24/12) | `IA/PERFIL/` com 6 arquivos: README 2.674 B sha256 `80058bc6…`, 01 5.219 B `49dc2b9b…`, 02 3.543 B `eb11429b…`, 03 6.290 B `82bccf22…`, 04 5.149 B `56349def…`, 05 3.762 B `cffd1214…`; `docs/GESTOR.md` 2.971 B sha256 `1da3cfbd…`; commit do `INFO`: `9c1f834c1fbc0272d03f886e9ea2412fe7255094`; `SOUL.md` do `curriculos-p18`: 3.671 B, sha256 `4bd9a5efe79d05e781381f326cea6fed696bba95cad79ae47fe05d059274e14f`; commit das fichas: este commit (hash no relato da ordem) |
+
+*Número P-18 atribuído em 24/12 (P-01..P-17 são os anteriores).*
+

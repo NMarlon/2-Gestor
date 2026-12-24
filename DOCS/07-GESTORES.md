@@ -40,6 +40,7 @@ Nunca dois gestores no mesmo projeto; nunca dois OpenCode no mesmo repositório.
 | P-06 Alerta Planejamento Missionário | **perfil `ctm-p06`** (criado 25/11, clonado de `painel-p05`) | 🟡 motor pronto e medido (`a60414e`, exit 0/10/1/2); `agendar.ps1` entregue e provado com `-WhatIf`, sem instalar — falta só a `Q-040` |
 | P-16 MacroHard Todo | **perfil `macrohard-p16`** (criado 22/12 02:40, clone de `painel-p05`; SOUL P-16 escrito pelo OpenCode na IF-20261222-003) | 🟢 instalado e medido na máquina do Marlon — app abre (portable + instalador), servidor WebDAV local :8789 + HTTPS Tailscale :8445, e2e 28/28 nas duas URLs, docs das 3 features no repo (IF-20261222-003 + correção IF-20261222-004); HostGator só plano |
 | P-17 Plus-Plus 3D | **perfil `plusplus-p17`** (criado 22/12 04:33, clone de `painel-p05`; SOUL P-17 escrito pelo OpenCode na IF-20261222-006) | 🟡 nascido — pacote aprovado depositado e validado em `C:\MarlonScripts\Plus-Plus-3D` (repo local sem remoto); fases seguintes (site Tech Finder, limitador de peças por cor, publicação) aguardam aprovação do DEV |
+| P-18 Currículos/INFO | **perfil `curriculos-p18`** (criado 24/12 06:38, clone de `painel-p05`; SOUL P-18 escrito pelo OpenCode na IF-20261224-007) | 🟢 nascido — acervo profissional em `...\Currículos\INFO` (repo local sem remoto); base `IA/PERFIL/` e caderno `docs/GESTOR.md` criados; nada publicado |
 
 *Estados medidos em **2026-11-24**. Detalhe em `02-PROJETOS.md`; medição em
 `08-GERENTE/AUDITORIA-2026-11-23.md`.*
@@ -255,6 +256,10 @@ O que muda para o gestor, na prática:
 própria ordem). Projeto em `C:\MarlonScripts\Plus-Plus-3D` (repo git local sem remoto). Pacote
 aprovado (plano, especificação v1.1, schema, validador, visualizador, exemplos) depositado e
 validado; próxima fase só com aprovação do DEV (nome público, rota).*
+
+*Atualização 2026-12-24 (IF-20261224-007): P-18 Currículos/INFO nasceu com perfil dedicado
+`curriculos-p18` (criado 24/12 06:38, clone de `painel-p05`; SOUL P-18 escrito pelo OpenCode na
+própria ordem). Projeto no repo git local sem remoto em `C:\Users\Marlon\OneDrive\Desktop\Marlon\03 - 👤 Pessoal\📜 Documentação\Currículos\INFO`; base `IA/PERFIL/` para currículos por vaga e docs atualizados (CTM desde 05/10/2026, agentes, projetos 2026). Nada é publicado.*
 
 ---
 

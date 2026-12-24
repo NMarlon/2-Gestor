@@ -2419,4 +2419,11 @@ servido (duas leituras iguais) e, nas de tema, `--dry-run` limpo + print por
 - **Brief:** `briefs/2026-12-22-plusplus3d-p17-nascimento-gestor.md`.
 - **Estado:** 🟢 concluída em 22/12 — repo `Plus-Plus-3D` commit `7d655d5` (7 arquivos do pacote + `docs/GESTOR.md`; base `dfb1a9a`); `SOUL.md` do perfil `plusplus-p17` 3.988 B sha256 `114afb44…`; validador cadeira ok (12 peças/16 travas, exit 0) e cachorro ok (18/21, exit 0, aviso single-lock); fichas no `2-Gestor`: este commit (hash no relatório da ordem); veredito do Fiscal no adendo do relato.
 
+## T-P18-001 · P-18: nascimento do projeto/gestor Currículos/INFO (perfil, base IA/PERFIL e fichas) 🟢
+
+- **Aberta:** 2026-12-24 (ordem `IF-20261224-007`, origem DEV via MegaMan, decisão NMarlon 2026-12-23 12:26).
+- **Escopo:** criar perfil/gestor `curriculos-p18` e registrar o projeto nas fichas; organizar o acervo `Currículos/INFO` e atualizar as informações profissionais (CTM, agentes, projetos) numa base por vaga (`IA/PERFIL/`); caderno `docs/GESTOR.md`. Fora do escopo: publicar, mover/renomear arquivos existentes, gerar PDF novo, alterar `IA/CURRICULO`.
+- **Brief:** `briefs/2026-12-24-if-20261224-007-p18-curriculos-info-gestor.md`.
+- **Estado:** 🟢 concluída em 24/12 — repo `INFO` commit `9c1f834c1fbc0272d03f886e9ea2412fe7255094` (`IA/PERFIL/` 6 arquivos + `docs/GESTOR.md` + docs); `SOUL.md` do `curriculos-p18` gravado; fichas neste commit; veredito fiscal no adendo do relato.
+
 
