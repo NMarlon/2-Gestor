@@ -22,6 +22,7 @@
 | "Como está o andamento (mapa/estatística gerados por script/fiscal)?" | [`08-GERENTE/PAINEL-DE-GESTORES.md`](08-GERENTE/PAINEL-DE-GESTORES.md) é snapshot histórico (25/11); o mapa geral é gerado por script/fiscal a partir dos registros |
 | "O que o Marlon pediu e ainda não foi entregue?" | [`08-GERENTE/LISTA-DE-PEDIDOS.md`](08-GERENTE/LISTA-DE-PEDIDOS.md) |
 | "Quanto cada agente e cada projeto consumiu?" | `python scripts/consumo.py --dias 7` |
+| "Como funciona a auto-recuperação de bloqueios conhecidos (Fase B5)?" | `scripts\auto_recuperacao.py` (playbook) e `C:\MarlonScripts\2.1 - Industries Flow\DOCS\AUTO-RECUPERACAO.md` (contrato) |
 
 Desde 14/12/2026 a regra específica do projeto (incluindo o caderno `GESTOR.md`) mora no
 `DOCS/` do repo do projeto (`07-GESTORES.md`). Neste workspace só fica o que serve a todos,
