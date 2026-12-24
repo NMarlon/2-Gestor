@@ -10,8 +10,13 @@ Fluxo (nesta ordem):
   2. duplicacao   qualquer projeto com em_execucao -> skip (nunca dois disparos)
   3. pausa/rio    projeto pausado nao recebe; escolhe a proxima de outro projeto
                   com perfil no mapa e sem gate (gate pulado pela regra do rio)
-  4. disparo      hermes -p <perfil> -z "<ordem curta>" (destacado por padrao)
-  5. registro     uma linha JSONL por execucao (disparo|skip)
+  4. claim        claim atomico por order_id em <claims-dir>/<order_id>.json
+                  (default: <dir do --log-arquivo>/cron-disparo-claims): claim
+                  ativo (agora - ts_epoch < --claim-ttl-min*60 OU pid vivo) ->
+                  skip disparo-em-andamento; vencido e pid morto -> retoma
+  5. disparo      hermes -p <perfil> -z "<ordem curta>" (destacado por padrao);
+                  claim criado com pid null antes do Popen e atualizado com o pid
+  6. registro     uma linha JSONL por execucao (disparo|skip)
 
 Nao ha teto diario de disparos (decisao NMarlon 2026-12-23 21:53: sem teto
 por enquanto).
@@ -23,6 +28,7 @@ trata exit != 0 como falha do job; a linha do disparo continua sendo entregue.
 Uso:
   python scripts/cron-disparar.py [--dry-run] [--simular-agora ISO]
       [--log-arquivo PATH] [--despachante PATH] [--despachante-log PATH]
+      [--claims-dir PATH] [--claim-ttl-min N]
       [--base C:/MarlonScripts] [--json]
       [--comando-disparo CMD] [--aguardar]
 
@@ -35,6 +41,7 @@ Exemplos de teste:
 from __future__ import annotations
 
 import argparse
+import ctypes
 import datetime as dt
 import json
 import os
@@ -239,6 +246,108 @@ def disparar(argv: list[str], base: Path, aguardar: bool) -> tuple[int, int | No
 
 
 # ---------------------------------------------------------------------------
+# Claim atomico por order_id (E-075, ordem IF-20261224-010)
+# ---------------------------------------------------------------------------
+
+def pid_vivo(pid) -> bool:
+    """True se o pid existe e esta ativo; None/<=0 ou qualquer falha -> False."""
+    if pid is None:
+        return False
+    try:
+        pid = int(pid)
+    except (TypeError, ValueError):
+        return False
+    if pid <= 0:
+        return False
+    try:
+        if os.name == "nt":
+            from ctypes import wintypes
+
+            PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
+            STILL_ACTIVE = 259
+            kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+            kernel32.OpenProcess.restype = wintypes.HANDLE
+            kernel32.OpenProcess.argtypes = [
+                wintypes.DWORD, wintypes.BOOL, wintypes.DWORD,
+            ]
+            kernel32.GetExitCodeProcess.restype = wintypes.BOOL
+            kernel32.GetExitCodeProcess.argtypes = [
+                wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD),
+            ]
+            kernel32.CloseHandle.restype = wintypes.BOOL
+            kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
+            handle = kernel32.OpenProcess(
+                PROCESS_QUERY_LIMITED_INFORMATION, False, pid,
+            )
+            if not handle:
+                return False
+            try:
+                codigo = wintypes.DWORD()
+                if not kernel32.GetExitCodeProcess(handle, ctypes.byref(codigo)):
+                    return False
+                return codigo.value == STILL_ACTIVE
+            finally:
+                kernel32.CloseHandle(handle)
+        os.kill(pid, 0)
+        return True
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    except Exception:  # noqa: BLE001 - qualquer excecao conta como morto
+        return False
+
+
+def ler_claim(caminho: Path) -> dict | None:
+    """Le o claim; ausente, corrompido ou ilegivel -> None (tratado como stale)."""
+    try:
+        dados = json.loads(caminho.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError, ValueError):
+        return None
+    return dados if isinstance(dados, dict) else None
+
+
+def claim_ativo(claim: dict | None, agora: dt.datetime, ttl_min: float) -> bool:
+    """Ativo = dentro do TTL (agora - ts_epoch < ttl*60) OU pid vivo."""
+    if not claim:
+        return False
+    if pid_vivo(claim.get("pid")):
+        return True
+    try:
+        ts_epoch = float(claim.get("ts_epoch"))
+    except (TypeError, ValueError):
+        return False
+    return (agora.timestamp() - ts_epoch) < ttl_min * 60
+
+
+def criar_claim(caminho: Path, dados: dict) -> bool:
+    """Cria o claim atomicamente (O_CREAT|O_EXCL). False se ja existia."""
+    caminho.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        fd = os.open(caminho, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    except FileExistsError:
+        return False
+    with os.fdopen(fd, "w", encoding="utf-8") as arq:
+        arq.write(json.dumps(dados, ensure_ascii=False, sort_keys=True) + "\n")
+    return True
+
+
+def atualizar_claim(caminho: Path, dados: dict) -> None:
+    """Atualiza o claim de forma atomica: temporario no mesmo dir + os.replace."""
+    tmp = caminho.with_name(f"{caminho.name}.{os.getpid()}.tmp")
+    try:
+        with tmp.open("w", encoding="utf-8") as arq:
+            arq.write(json.dumps(dados, ensure_ascii=False, sort_keys=True) + "\n")
+        os.replace(tmp, caminho)
+    finally:
+        if tmp.exists():
+            try:
+                tmp.unlink()
+            except OSError:
+                pass
+
+
+# ---------------------------------------------------------------------------
 # Saida
 # ---------------------------------------------------------------------------
 
@@ -282,6 +391,8 @@ def emitir(args, agora: dt.datetime, acao: str, *, motivo=None, order_id=None,
 # ---------------------------------------------------------------------------
 
 def executar(args) -> int:
+    if args.claim_ttl_min < 0:
+        raise Erro("--claim-ttl-min deve ser >= 0")
     agora = agora_efetiva(args.simular_agora)
 
     # 1. dia: domingo nunca; 24h de segunda a sabado (decisao NMarlon 2026-12-23 21:15)
@@ -332,14 +443,76 @@ def executar(args) -> int:
     perfil = PERFIS[projeto]
     texto = texto_da_ordem(order_id, projeto)
 
-    # 4. disparo
+    # 4. claim atomico por order_id
+    claims_dir = args.claims_dir
+    if claims_dir is None:
+        claims_dir = Path(args.log_arquivo).parent / "cron-disparo-claims"
+    claim_path = Path(claims_dir) / f"{order_id}.json"
+
+    if claim_path.exists():
+        existente = ler_claim(claim_path)
+        if claim_ativo(existente, agora, args.claim_ttl_min):
+            return emitir(
+                args, agora, "skip",
+                motivo=f"disparo-em-andamento {order_id} pid={existente.get('pid')}",
+                order_id=order_id, projeto=projeto, perfil=perfil,
+                dry_run=args.dry_run,
+            )
+
+    # 5. disparo
     if args.dry_run:
         return emitir(args, agora, "disparo", order_id=order_id, projeto=projeto,
                       perfil=perfil, dry_run=True)
 
+    claim = {
+        "order_id": order_id,
+        "projeto": projeto,
+        "perfil": perfil,
+        "pid": None,
+        "ts": agora.isoformat(timespec="seconds"),
+        "ts_epoch": agora.timestamp(),
+    }
+    criado = criar_claim(claim_path, claim)
+    if not criado:
+        existente = ler_claim(claim_path)
+        if claim_ativo(existente, agora, args.claim_ttl_min):
+            return emitir(
+                args, agora, "skip",
+                motivo=f"disparo-em-andamento {order_id} pid={existente.get('pid')}",
+                order_id=order_id, projeto=projeto, perfil=perfil,
+            )
+        # claim vencido e pid morto (ou ilegivel): remove e tenta criar mais uma vez
+        try:
+            claim_path.unlink()
+        except FileNotFoundError:
+            pass
+        except OSError as exc:
+            raise Erro(f"falha ao remover claim vencido {claim_path}: {exc}") from exc
+        criado = criar_claim(claim_path, claim)
+        if not criado:
+            existente = ler_claim(claim_path)
+            pid_claim = existente.get("pid") if existente else None
+            return emitir(
+                args, agora, "skip",
+                motivo=f"disparo-em-andamento {order_id} pid={pid_claim}",
+                order_id=order_id, projeto=projeto, perfil=perfil,
+            )
+
     base = shlex.split(args.comando_disparo) if args.comando_disparo else ["hermes"]
     argv = base + ["-p", perfil, "-z", texto]
-    pid, exit_code = disparar(argv, args.base, args.aguardar)
+    try:
+        pid, exit_code = disparar(argv, args.base, args.aguardar)
+    except Erro:
+        try:
+            claim_path.unlink()
+        except OSError:
+            pass
+        raise
+    claim["pid"] = pid
+    try:
+        atualizar_claim(claim_path, claim)
+    except OSError as exc:
+        raise Erro(f"falha ao atualizar claim {claim_path}: {exc}") from exc
     return emitir(args, agora, "disparo", order_id=order_id, projeto=projeto,
                   perfil=perfil, pid=pid, exit_code=exit_code, codigo=2)
 
@@ -357,6 +530,11 @@ def montar_parser() -> argparse.ArgumentParser:
                    help="caminho do despachante.py")
     p.add_argument("--despachante-log", dest="despachante_log", type=Path, default=None,
                    help="log alternativo do despachante (fixture de teste; repassado como --log)")
+    p.add_argument("--claims-dir", dest="claims_dir", type=Path, default=None,
+                   help="diretorio dos claims atomicos por order_id (default: "
+                        "<dir do --log-arquivo>/cron-disparo-claims)")
+    p.add_argument("--claim-ttl-min", dest="claim_ttl_min", type=float, default=60.0,
+                   help="minutos em que um claim vale como ativo mesmo com pid morto (default: 60)")
     p.add_argument("--base", type=Path, default=BASE_PADRAO,
                    help="raiz dos workspaces (cwd do disparo)")
     p.add_argument("--json", action="store_true", help="imprime so o JSON do resultado")

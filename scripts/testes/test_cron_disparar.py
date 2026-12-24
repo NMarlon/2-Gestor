@@ -8,6 +8,10 @@ montado via despachante.py --log <tmp> registrar-ordem.
 
 from __future__ import annotations
 
+import datetime as dt
+import json
+import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -62,6 +66,51 @@ def rodar_cron(despachante_log: Path, log_arquivo: Path) -> subprocess.Completed
     )
 
 
+def rodar_cron_raw(
+    despachante_log: Path,
+    log_arquivo: Path,
+    claims_dir: Path,
+    *,
+    dry_run: bool = False,
+    comando_disparo: str | None = None,
+    claim_ttl_min: str | None = None,
+) -> subprocess.CompletedProcess:
+    cmd = [
+        sys.executable,
+        str(CRON),
+        "--simular-agora", "2026-12-24T12:00",
+        "--despachante", str(DESPACHANTE),
+        "--despachante-log", str(despachante_log),
+        "--log-arquivo", str(log_arquivo),
+        "--claims-dir", str(claims_dir),
+    ]
+    if dry_run:
+        cmd.append("--dry-run")
+    if comando_disparo:
+        cmd += ["--comando-disparo", comando_disparo]
+    if claim_ttl_min is not None:
+        cmd += ["--claim-ttl-min", claim_ttl_min]
+    return subprocess.run(
+        cmd, capture_output=True, text=True, encoding="utf-8",
+        errors="replace", shell=False,
+    )
+
+
+def escrever_claim(caminho: Path, order_id: str, *, pid, ts_epoch: float) -> str:
+    caminho.parent.mkdir(parents=True, exist_ok=True)
+    dados = {
+        "order_id": order_id,
+        "projeto": "IF",
+        "perfil": "default",
+        "pid": pid,
+        "ts": "2026-12-24T10:00:00-03:00",
+        "ts_epoch": ts_epoch,
+    }
+    texto = json.dumps(dados, ensure_ascii=False, sort_keys=True) + "\n"
+    caminho.write_text(texto, encoding="utf-8")
+    return texto
+
+
 class CronGateTest(unittest.TestCase):
 
     def test_gate_e_pulado_e_proxima_sem_gate_e_escolhida(self) -> None:
@@ -106,6 +155,142 @@ class CronGateTest(unittest.TestCase):
                 "dry-run: dispararia IF-20261224-221 projeto=IF perfil=default",
             )
             self.assertFalse(saida_log.exists())
+
+
+class CronClaimTest(unittest.TestCase):
+
+    def test_tick_duplo_segundo_pula(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            log = base / "industries-flow.jsonl"
+            saida_log = base / "estado-disparo.jsonl"
+            claims = base / "cron-disparo-claims"
+            registrar_ordem(log, "IF-20261224-301")
+            kwargs = dict(
+                despachante_log=log, log_arquivo=saida_log, claims_dir=claims,
+                comando_disparo="cmd /c echo",
+            )
+            cp1 = rodar_cron_raw(**kwargs)
+            self.assertEqual(cp1.returncode, 2, cp1.stdout + cp1.stderr)
+            m = re.match(
+                r"^disparo: IF-20261224-301 projeto=IF perfil=default pid=(\d+)$",
+                cp1.stdout.strip(),
+            )
+            self.assertIsNotNone(m, cp1.stdout)
+            pid1 = int(m.group(1))
+
+            claim_path = claims / "IF-20261224-301.json"
+            self.assertTrue(claim_path.exists())
+            claim = json.loads(claim_path.read_text(encoding="utf-8"))
+            self.assertEqual(claim["order_id"], "IF-20261224-301")
+            self.assertEqual(claim["projeto"], "IF")
+            self.assertEqual(claim["perfil"], "default")
+            self.assertEqual(claim["pid"], pid1)
+            self.assertIn("ts", claim)
+            self.assertIn("ts_epoch", claim)
+
+            cp2 = rodar_cron_raw(**kwargs)
+            self.assertEqual(cp2.returncode, 0, cp2.stdout + cp2.stderr)
+            self.assertEqual(
+                cp2.stdout.strip(),
+                f"skip: disparo-em-andamento IF-20261224-301 pid={pid1}",
+            )
+            linhas = [
+                json.loads(linha)
+                for linha in saida_log.read_text(encoding="utf-8").splitlines()
+                if linha.strip()
+            ]
+            disparos = [l for l in linhas if l.get("acao") == "disparo"]
+            self.assertEqual(len(disparos), 1)
+            self.assertEqual(disparos[0]["order_id"], "IF-20261224-301")
+            claim2 = json.loads(claim_path.read_text(encoding="utf-8"))
+            self.assertEqual(claim2["pid"], pid1)
+            self.assertEqual(claim2["ts"], claim["ts"])
+            self.assertEqual(claim2["ts_epoch"], claim["ts_epoch"])
+
+    def test_claim_pid_vivo_pula_mesmo_vencido(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            log = base / "industries-flow.jsonl"
+            saida_log = base / "estado-disparo.jsonl"
+            claims = base / "cron-disparo-claims"
+            registrar_ordem(log, "IF-20261224-302")
+            pid = os.getpid()
+            claim_path = claims / "IF-20261224-302.json"
+            antes = escrever_claim(claim_path, "IF-20261224-302", pid=pid, ts_epoch=1000.0)
+            cp = rodar_cron_raw(
+                log, saida_log, claims, dry_run=True, comando_disparo="cmd /c echo",
+            )
+            self.assertEqual(cp.returncode, 0, cp.stdout + cp.stderr)
+            self.assertEqual(
+                cp.stdout.strip(),
+                f"skip: disparo-em-andamento IF-20261224-302 pid={pid}",
+            )
+            self.assertFalse(saida_log.exists())
+            self.assertEqual(claim_path.read_text(encoding="utf-8"), antes)
+
+    def test_claim_vencido_e_pid_morto_retoma(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            log = base / "industries-flow.jsonl"
+            saida_log = base / "estado-disparo.jsonl"
+            claims = base / "cron-disparo-claims"
+            registrar_ordem(log, "IF-20261224-303")
+            claim_path = claims / "IF-20261224-303.json"
+            escrever_claim(claim_path, "IF-20261224-303", pid=999999, ts_epoch=1000.0)
+            cp = rodar_cron_raw(
+                log, saida_log, claims, comando_disparo="cmd /c echo",
+            )
+            self.assertEqual(cp.returncode, 2, cp.stdout + cp.stderr)
+            m = re.match(
+                r"^disparo: IF-20261224-303 projeto=IF perfil=default pid=(\d+)$",
+                cp.stdout.strip(),
+            )
+            self.assertIsNotNone(m, cp.stdout)
+            pid1 = int(m.group(1))
+            claim = json.loads(claim_path.read_text(encoding="utf-8"))
+            self.assertNotEqual(claim["pid"], 999999)
+            self.assertEqual(claim["pid"], pid1)
+            self.assertGreater(claim["ts_epoch"], 1000.0)
+
+    def test_dry_run_com_claim_ativo_pula_sem_gravar(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            log = base / "industries-flow.jsonl"
+            saida_log = base / "estado-disparo.jsonl"
+            claims = base / "cron-disparo-claims"
+            registrar_ordem(log, "IF-20261224-304")
+            timestamp = dt.datetime(2026, 12, 24, 12, 0, tzinfo=dt.timezone(dt.timedelta(hours=-3)))
+            claim_path = claims / "IF-20261224-304.json"
+            antes = escrever_claim(
+                claim_path, "IF-20261224-304", pid=None, ts_epoch=timestamp.timestamp(),
+            )
+            cp = rodar_cron_raw(log, saida_log, claims, dry_run=True)
+            self.assertEqual(cp.returncode, 0, cp.stdout + cp.stderr)
+            self.assertEqual(
+                cp.stdout.strip(),
+                "skip: disparo-em-andamento IF-20261224-304 pid=None",
+            )
+            self.assertFalse(saida_log.exists())
+            self.assertEqual(claim_path.read_text(encoding="utf-8"), antes)
+
+    def test_claim_stale_dry_run_nao_grava(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            log = base / "industries-flow.jsonl"
+            saida_log = base / "estado-disparo.jsonl"
+            claims = base / "cron-disparo-claims"
+            registrar_ordem(log, "IF-20261224-305")
+            claim_path = claims / "IF-20261224-305.json"
+            antes = escrever_claim(claim_path, "IF-20261224-305", pid=999999, ts_epoch=1000.0)
+            cp = rodar_cron_raw(log, saida_log, claims, dry_run=True)
+            self.assertEqual(cp.returncode, 0, cp.stdout + cp.stderr)
+            self.assertEqual(
+                cp.stdout.strip(),
+                "dry-run: dispararia IF-20261224-305 projeto=IF perfil=default",
+            )
+            self.assertFalse(saida_log.exists())
+            self.assertEqual(claim_path.read_text(encoding="utf-8"), antes)
 
 
 if __name__ == "__main__":
