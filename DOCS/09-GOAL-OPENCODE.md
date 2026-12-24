@@ -62,6 +62,72 @@ Recusado/reformulado antes de rodar: falta a meta em inglês, faltam **condiçõ
 aceitação** verificáveis extraídas do plano aprovado, falta **teto** de tempo/tokens e
 falta **condição de parada**. Um goal sem aceite **ou** sem teto não se aceita.
 
+## Acionamento com coleira (IF-20261224-015)
+
+### Como acionar de verdade (OpenCode v2.4.2)
+
+O `/goal` é comando da sessão do OpenCode. Pela API do servidor
+(`opencode-cli.exe api ...`, servidor de fundo em `http://127.0.0.1:28894`):
+
+- Disparar/atualizar: `opencode-cli.exe api POST /api/session/<session_id>/command`
+  com corpo `{"name":"goal","text":"<objective>"}`.
+- `pause` / `resume` / `clear`: o mesmo comando com `text` igual a `pause` /
+  `resume` / `clear`.
+- Sessão nova: `opencode-cli.exe api POST /api/session` com
+  `{"title":"...","location":{"directory":"<dir>"}}`.
+
+O goal fica gravado no `opencode.db`, tabela `kv`, chave
+`plugin:...opencode.goal:session:<session_id>`, com `objective`, `status`
+(`active`/`paused`/`complete`) e `maxRounds` (padrão 50). Conferir sempre em
+somente leitura (`mode=ro`). O objetivo é limitado a **4.000 caracteres**; texto
+vazio devolve `Usage: /goal <objective> | pause | resume | clear` e nada é criado.
+
+### Coleira obrigatória (texto do goal em inglês)
+
+Todo goal disparado por gestor leva, escritos no próprio texto do objetivo:
+
+1. **Objetivo** claro, em inglês.
+2. **Condições de aceitação verificáveis**, extraídas do plano aprovado.
+3. **Teto explícito** de tempo e/ou tokens que **respeite o teto de consumo vigente**:
+   hoje o teto temporário é **110% mensal** (`excecao` TETO seq 356, escopo IF,
+   aprovada por NMarlon em 2026-12-24 09:49, válida até 2027-01-01T02:59:59Z).
+   O gestor lê o consumo antes de disparar com `python scripts/fiscal.py teto --json`
+   (`percentual_atual`, `projecao_fim`, `excecoes_teto`); o cap não pode exceder a
+   margem até o teto.
+4. **Condição de parada explícita**: aceite cumprido, teto atingido, ou bug/novidade
+   → parar e replanejar.
+
+**Goal sem aceite ou sem teto não se dispara.**
+
+### Conferência com evidência
+
+O gestor confere o resultado **na fonte** — commits com trailer `Ordem: <order_id>`,
+saídas de testes, arquivos, logs e a chave do goal no `kv` do `opencode.db`
+(somente leitura) — e registra no relato. A palavra do OpenCode (texto final) é
+hipótese, nunca prova; critério de aceite do goal só vale com evidência medida pelo
+gestor. O `/goal` não substitui o plano aprovado nem a auditoria do Fiscal.
+
+### Exemplos com coleira
+
+Bem-formado (inglês; objetivo + acceptance criteria + cap citando o teto vigente +
+stop condition):
+
+```text
+/goal Create the file goal-proof.txt in the session directory containing exactly OK.
+Acceptance criteria: the file exists and its content is OK.
+Cap: stop after at most 1 minute of work or 3000 tokens, whichever comes first; this cap respects the current monthly consumption ceiling of 110% (temporary exception, fiscal seq 356).
+Stop condition: stop and report when the acceptance criteria are met, the cap is reached, or any bug/blocker appears.
+```
+
+Malformado (recusar e reformular — falta acceptance criteria e falta cap/teto):
+
+```text
+/goal Fix the deploy bug
+```
+
+Também se recusa goal só com aceite (sem teto) ou só com teto (sem aceite). Nenhum
+dos casos pode deixar goal ativo no `kv`.
+
 ## Onde mora
 
 Este arquivo é o lugar canônico. `00-INDICE.md` (rota rápida) e
