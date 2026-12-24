@@ -1,6 +1,19 @@
 # P-IF · Central do Industries Flow
 
-**Estado:** 2026-12-24 · Ordem IF-20261224-003 (Fase B5) executada: auto-recuperação de bloqueios conhecidos (playbook determinístico `auto_recuperacao.py` + tarefa agendada `IndustriesFlow-AutoRecuperacao`).
+**Estado:** 2026-12-24 · Ordem IF-20261224-004 (Fase C) executada: instrumento de certificação de eficiência (`certificacao_eficiencia.py`, 4 metas + C2) e semana de medição aberta (2026-12-24T05:46:30Z → 2026-12-31T05:46:30Z, tarefa `IndustriesFlow-CertificacaoEficiencia`).
+
+## Ordem IF-20261224-004 (2026-12-24) — Fase C: semana de medição com metas e certificação de eficiência
+
+- Pedido (DEV via MegaMan; fila aprovada posição 20.95; decisão NMarlon 2026-12-23 12:31 — plano fluxo eficiente, Fase C): C1 semana de medição com metas (tempo morto < 5 min, 0 ordem parada sem aviso > 15 min, custo médio por ordem dentro do teto, painel nunca > 30 min velho em horário de fluxo); C2 certificação final com evidência (docs sem contradição, fiscal sem_achado nas ordens da semana, relatório de eficiência no diário).
+- Execução: OpenCode (`OPENCODE-WORKSPACE`, sessão `ses_d59743aceffeG548Ic0KhqtFvi`, `opencode/deepseek-v4.1-flash-free`, 2 tentativas) no script, testes e docs; GESTOR-IF despachou (seq 313), registrou brief (314), abriu a semana, criou a tarefa, mediu, relata e fecha.
+- Entregue:
+  - `2-Gestor/scripts/certificacao_eficiencia.py` (novo, 1795 linhas, stdlib, sem IA/rede, somente leitura): `abrir-semana`, `amostrar` (amostra de 5 min; finaliza sozinha no 1º ciclo após `fim` → `relatorio-final-<AAAAMMDD>.md/.json`), `relatorio` (`--json`, `--saida`, `--desde/--ate`), `status`. Metas: `tempo_morto` (régua B1, par elegível = próxima registrada antes do fechamento anterior, exclui domingo local, meta < 300 s), `ordem_parada` (ordem aberta sem atividade > 900 s; atividade = JSONL + sessões `opencode.db` dos repos do despacho; emite aviso de 1 página em `avisos/`), `custo` (pp da cota oficial no `stats.jsonl` vs orçamento da janela pela média permitida; teto 90%), `painel` (idade pelo último `ok` do log local do sync; > 1800 s em dia não-domingo). C2: `fiscal_sem_achado` (último veredito por ordem fechada na janela), `docs_sem_contradicao` (4 marcadores), `relatorio_no_diario` (`null` — lado MegaMan/Muse). Estado em `2-Gestor/logs/certificacao-eficiencia/` (gitignored).
+  - `2-Gestor/scripts/testes/test_certificacao_eficiencia.py` (novo, 856 linhas, 22 testes; fixtures em `tempfile` incluindo `opencode.db` mínimo).
+  - Docs: `2.1/DOCS/CERTIFICACAO-EFICIENCIA.md` (novo), `2.1/DOCS/RELATORIO-EFICIENCIA-2026-12-24.md` (novo, linha de base gerada pelo script: avulsa, PARCIAL), `2.1/RESUMO-1-PAGINA.md`, `2-Gestor/DOCS/00-INDICE.md`.
+  - Tarefa `IndustriesFlow-CertificacaoEficiencia` no Windows Task Scheduler (criada pelo gestor; `pythonw.exe ... certificacao_eficiencia.py amostrar --json`, 5 min, WD `C:\MarlonScripts\2-Gestor`, InteractiveToken): execução manual e tick automático com `LastTaskResult 0`.
+- Semana aberta pelo gestor: `2026-12-24T05:46:30Z → 2026-12-31T05:46:30Z`; 3 amostras até 05:47:55Z (painel idade 20 s; cota 14%; ordem 004 em execução com atividade OpenCode detectada).
+- Prova: 22 testes OK (gestor: 22,268 s); linha de base: tempo morto 6 pares / 6 violações (mediana 1413,5 s), custo 10 pp vs orçamento 11,60 pp (38 ordens, 0,2632 pp/ordem vs teto 0,3053), fiscal 32 sem_achado / 4 leve / 2 grave (FALHOU), docs 4/4 OK, veredito PARCIAL.
+- Limites declarados no doc: custo é pp global (não por ordem, sem R$); atividade só JSONL + OpenCode nos repos; painel pelo log local (não lê o servidor); docs por marcadores; cobertura < 80% → meta `null`; domingo local fora; `relatorio_no_diario` é do MegaMan/Muse; certificação final só depois de 7 dias.
 
 ## Ordem IF-20261224-003 (2026-12-24) — Fase B5: auto-recuperação de bloqueios conhecidos (AGENTS/SOUL, Hermes fora, sessão parada)
 
