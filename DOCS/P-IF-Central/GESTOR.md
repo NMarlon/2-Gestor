@@ -1,6 +1,19 @@
 # P-IF · Central do Industries Flow
 
-**Estado:** 2026-12-24 · Ordem IF-20261224-002 (Fase B4) executada: brief mínimo por referência + relato curto fixo v1, Fiscal reprova fora do formato a partir de 2026-12-24T04:00:00Z.
+**Estado:** 2026-12-24 · Ordem IF-20261224-003 (Fase B5) executada: auto-recuperação de bloqueios conhecidos (playbook determinístico `auto_recuperacao.py` + tarefa agendada `IndustriesFlow-AutoRecuperacao`).
+
+## Ordem IF-20261224-003 (2026-12-24) — Fase B5: auto-recuperação de bloqueios conhecidos (AGENTS/SOUL, Hermes fora, sessão parada)
+
+- Pedido (DEV via MegaMan, fila aprovada posição 20.94; decisão NMarlon 2026-12-23 12:31 — plano fluxo eficiente, item B5): transformar em playbook automático os 3 bloqueios conhecidos (bloqueio AGENTS/SOUL, Hermes inacessível, sessão parada) com escalação ao MegaMan na hora, regra do rio e retomada em sessão nova com inventário, sem esperar o MegaMan voltar.
+- Execução: OpenCode (`OPENCODE-WORKSPACE`, sessão `ses_d59950d84ffepK2iJvoBHZYmJV`, `opencode/deepseek-v4.1-flash-free`) no script, testes e docs; GESTOR-IF despachou (seq 306), registrou o brief (seq 307), mediu, criou a tarefa agendada, faz push e fecha.
+- Entregue:
+  - `2-Gestor/scripts/auto_recuperacao.py` (novo): playbook determinístico (stdlib, sem IA) com `detectar`, `sinalizar --tipo agents_soul --order <id>` e `executar [--dry-run] [--json] [--order IF-...] [--limite-min 20]`. Detecta `sessao_parada` (`ponte_api_perfil.py status --json` com `travada: true` + ordem aberta), `hermes_fora` (`GET /health` falha + fila com trabalho) e `agents_soul` (sinal em `logs/auto-recuperacao/sinais/agents_soul-<order>.json`). Escreve escalação de 1 página para o MegaMan em `logs/auto-recuperacao/`; regra do rio = `cron-disparar.py` em `hermes_fora` e `despachante.py ociosidade --json --limite-min 0` nos demais (sem pausar projeto nem tocar o JSONL do Fiscal); retomada em sessão nova com inventário (teto 2 por ordem, cooldown 15 min; `contingencia` na ponte ou `hermes -p <perfil> -z <nota>` destacado). Estado e journal próprios em `logs/`; roda com `pythonw.exe`.
+  - `2-Gestor/scripts/testes/test_auto_recuperacao.py` (novo): 10 testes por subprocesso com fakes e stub HTTP de `/health`.
+  - Docs: `2.1/DOCS/AUTO-RECUPERACAO.md` (novo), `2.1/RESUMO-1-PAGINA.md`, `2-Gestor/DOCS/00-INDICE.md`.
+  - Tarefa `IndustriesFlow-AutoRecuperacao` no Windows Task Scheduler (criada pelo gestor; padrão da `IndustriesFlow-SyncEstadoPainel`): `pythonw.exe "C:\MarlonScripts\2-Gestor\scripts\auto_recuperacao.py" executar --json`, a cada 5 min, `WorkingDirectory C:\MarlonScripts\2-Gestor`; execução manual de prova com `LastTaskResult 0`.
+- Commits OpenCode: 2-Gestor `c6ccec9` (código+testes+índice), 2.1 `994f99d` (docs); brief `24f7386` e relato (GESTOR-IF).
+- Prova: 10 testes OK (24,5 s, execução do gestor); `detectar --json` real → `{"bloqueios": []}` exit 0; `executar --dry-run --json` real → exit 0 sem arquivo novo; tarefa executada com `LastTaskResult 0`.
+- Limites declarados no doc: `sessao_parada` cobre só ordem com run aberto no registro da ponte; `hermes_fora` prova o gateway local (`/health`), não o CLI nem perfis; o playbook não pausa projeto, não edita o JSONL do Fiscal e não despacha ordem de outro projeto.
 
 ## Ordem IF-20261224-002 (2026-12-24) — Fase B4: brief mínimo por referência + relato curto fixo
 
