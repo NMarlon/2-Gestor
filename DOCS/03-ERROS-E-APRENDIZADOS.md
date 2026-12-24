@@ -1408,6 +1408,18 @@ relatar ao MegaMan com o plano de retomada do projeto pausado. A ordem nova não
 `fechar` por causa disso; o registro próprio de erro fica no relato da ordem que causou o
 cruzamento.
 
+**Ocorrência (IF-20261223-017, 2026-12-23):** o cruzamento repetiu. A IF-20261223-018 (P-16)
+registrou/despachou/commitou `293bc78` em `2-Gestor` às 22:17 enquanto a IF-20261223-017 (IF)
+estava aberta; o `fechar` da 017 voltou seq 253 `grave`/`pausa=true` com 1 F2 (commit da 018
+com trailer, ordem sem `fechamento`). Procedimento usado (sem editar histórico, sem fechar a
+ordem alheia): `excecao --regra F2 --escopo IF-20261223-017` (seq 254) → `retomar --projeto IF`
+(seq 255) → `fiscal.py auditar --order IF-20261223-017` → seq 257 `sem_achado`, `pausa=false`,
+`excecoes_aplicadas` com o F2. Confirma que o cruzamento ocorre mesmo com brief registrado antes
+do commit enquanto a outra ordem não tem `fechamento`; a ordem que fecha não atrasa o `fechar`
+por isso (exceção + reauditoria) e a ordem de origem fecha normal — com a cadeia da 017 completa
+(ordem/despacho/brief/relato/fechamento/vereditos), os commits dela saem `fora_de_escopo` no
+veredito da 018.
+
 ## E-069 — Ordem longeva audita commits de outras ordens e leva F2 em massa (2026-12-22)
 
 **O que aconteceu:** a ordem IF-20261222-001 (otimizacao do fluxo) ficou aberta ~20 h. Nesse tempo as ordens IF-20261222-002..008 foram registradas, despachadas e fechadas nos mesmos tres repos (2.1, 2-Gestor, 2.3). No fechamento da IF-20261222-001 o Fiscal mediu `base..HEAD` de cada repo despachado e apontou **41 F2 grave** ("trailer Ordem: divergente") por commits que pertencem as outras ordens, mais 1 F11 leve do commit do relato ainda nao enviado. Veredito seq 106: grave, pausa=true.
