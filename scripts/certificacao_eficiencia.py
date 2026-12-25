@@ -44,7 +44,7 @@ META_INATIVIDADE_S = 900
 META_PAINEL_S = 1800
 PASSO_AMOSTRA_S = 300
 COBERTURA_MIN_PCT = 80
-TETO_VIGENTE_PATH = r"C:\MarlonScripts\2.3 - Fiscal\estado\teto-vigente.json"
+TETO_VIGENTE_PATH = os.environ.get("IF_TETO_VIGENTE_JSON") or r"C:\MarlonScripts\2.3 - Fiscal\estado\teto-vigente.json"
 
 # Horario local = UTC-3 fixo (America/Sao_Paulo sem DST desde 2019).
 TZ_LOCAL = _dt.timezone(_dt.timedelta(hours=-3))

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import os
 import sqlite3
 import subprocess
 import sys
@@ -54,8 +55,19 @@ class TestCertificacaoEficiencia(unittest.TestCase):
         self.sync.write_text("", encoding="utf-8")
         self.criar_docs()
         self.criar_db()
+        self.teto_cfg = self.base / "teto-vigente.json"
+        self.teto_cfg.write_text(
+            json.dumps({"teto_pct": 90, "ate": "2099-01-01T00:00:00Z"}),
+            encoding="utf-8",
+        )
+        self._teto_env_anterior = os.environ.get("IF_TETO_VIGENTE_JSON")
+        os.environ["IF_TETO_VIGENTE_JSON"] = str(self.teto_cfg)
 
     def tearDown(self):
+        if self._teto_env_anterior is None:
+            os.environ.pop("IF_TETO_VIGENTE_JSON", None)
+        else:
+            os.environ["IF_TETO_VIGENTE_JSON"] = self._teto_env_anterior
         self.tmp.cleanup()
 
     # ------------------------------------------------------------------ helpers
@@ -540,6 +552,30 @@ class TestCertificacaoEficiencia(unittest.TestCase):
         self.assertIsNone(cu["orcamento_pp"])
         self.assertIsNone(cu["custo_medio_pp_por_ordem"])
         self.assertIn("motivo", cu)
+
+    # 7d ----------------------------------------------------------------------
+    def test_07d_custo_com_teto_120(self):
+        self.teto_cfg.write_text(
+            json.dumps({"teto_pct": 120, "ate": "2099-01-01T00:00:00Z"}),
+            encoding="utf-8",
+        )
+        self.set_stats([
+            self.stats_line("2026-12-24T00:10:00Z", 14),
+            self.stats_line("2026-12-24T12:00:00Z", 17),
+        ])
+        self.set_eventos([
+            {"tipo": "fechamento", "order_id": "IF-A", "projeto": "IF",
+             "ts": "2026-12-24T10:00:00Z"},
+        ])
+        r = self.cli(
+            "relatorio", "--desde", "2026-12-24T00:00:00Z",
+            "--ate", "2026-12-25T00:00:00Z", "--json",
+        )
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        cu = json.loads(r.stdout)["metas"]["custo"]
+        self.assertTrue(cu["ok"])
+        self.assertAlmostEqual(cu["media_permitida_pp_dia"], 106 / 21, places=3)
+        self.assertAlmostEqual(cu["orcamento_pp"], 106 / 21, places=3)
 
     # 8a ----------------------------------------------------------------------
     def test_08a_painel_velho_violacao_falhou(self):
