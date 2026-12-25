@@ -40,6 +40,10 @@
   - Sessao arquivada: nao polui a lista de sessoes do usuario.
   - stdout vai para o console E para -LogPath (default: <Dir>\logs\oc-<timestamp>.log).
   - Em timeout encerra a arvore do opencode-cli (taskkill /T /F) e sai 124.
+  - Identidade de commit do filho (E-084): exporta GIT_AUTHOR_NAME/EMAIL e
+    GIT_COMMITTER_NAME/EMAIL como OPENCODE-WORKSPACE
+    <opencode-workspace@2gestor.local>, para rodada complementar nao herdar
+    a identidade global do DEV (Marlon Rebello Viana).
 #>
 param(
   [Parameter(Mandatory = $true)][string]$Dir,
@@ -198,6 +202,12 @@ try {
   if (Test-Path -LiteralPath (Join-Path $gitCmd 'git.exe')) {
     $env:PATH = $gitCmd + ';' + (($env:PATH -split ';' | Where-Object { $_ -and $_ -notlike '*WindowsApps*HermesAgent*\git*' }) -join ';')
   }
+  # E-084: identidade de commit do OpenCode para o processo filho; sem isso a
+  # rodada complementar herda a identidade global do DEV (Marlon Rebello Viana).
+  $env:GIT_AUTHOR_NAME = 'OPENCODE-WORKSPACE'
+  $env:GIT_AUTHOR_EMAIL = 'opencode-workspace@2gestor.local'
+  $env:GIT_COMMITTER_NAME = 'OPENCODE-WORKSPACE'
+  $env:GIT_COMMITTER_EMAIL = 'opencode-workspace@2gestor.local'
 
   Write-Host "[oc-brief] exe=$exe"
   Write-Host "[oc-brief] dir=$Dir"
