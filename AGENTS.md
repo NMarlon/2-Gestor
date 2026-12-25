@@ -202,3 +202,7 @@ exatamente `Ordem: <order_id>`. Template copiável: `DOCS/TEMPLATE-RELATO-CURTO.
 com `ts >= 2026-12-24T04:00:00Z`; eventos anteriores ao corte não mudam. Reincidência de leve
 escala para grave. A norma do relato curto fixo v1 está em
 `C:\MarlonScripts\2.1 - Industries Flow\DOCS\BRIEF-E-RELATO-PADRAO.md`.
+
+## Tarefa nova no seu projeto (Fase 3, IF-20261225-011)
+
+**Tarefa nova no seu projeto:** bug ou sub-tarefa → rode `python "C:/MarlonScripts/2.1 - Industries Flow/motor/propor.py" --projeto <P> --tipo bug|subtarefa --titulo "..." --descricao "..." --evidencia "arquivo:linha|teste|ordem" --origem <order_id> --autor <perfil> --perfil <perfil>`; NÃO crie ordem nova nem mexa na fila. Ideia nova, escopo maior, gasto ou mudança de regra → escreva em IDEIAS.md e pergunte ao NMarlon (não use o propor). Outro projeto: não. Repetida: o comando devolve a existente. Limites: 2 por ordem e 3 abertas por projeto; excedente fica registrada e aparece no relatório (IF-20261225-011).

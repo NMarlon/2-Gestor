@@ -286,3 +286,11 @@ Regra do DEV (ordem `IF-20261222-007`, aprovada em 22/12/2026). Vale para Gestor
 - **Contributor que treina nos prompts** (Beam/Iceman Contributor): aprovado para todos os projetos atuais (sem dado sensível). Projeto sensível ganha perfil à parte, configurado sem modelos free.
 - **Nomes dos fluxos:** *Fluxo de Modelos Gratis Primeiro* (free infinito → DeepSeek free → Flash pago) e *Fluxo de Modelos Pago Direto* (direto no pago, só por ordem expressa do DEV).
 
+
+## Tarefa nova do gestor (Fase 3, IF-20261225-011)
+
+**Tarefa nova no seu projeto:** bug ou sub-tarefa → rode `python "C:/MarlonScripts/2.1 - Industries Flow/motor/propor.py" --projeto <P> --tipo bug|subtarefa --titulo "..." --descricao "..." --evidencia "arquivo:linha|teste|ordem" --origem <order_id> --autor <perfil> --perfil <perfil>`; NÃO crie ordem nova nem mexa na fila (contrato em `motor/propor.py`).
+Ideia nova, escopo maior, gasto ou mudança de regra → escreva em IDEIAS.md e pergunte ao NMarlon (não use o propor).
+Outro projeto: não.
+Repetida: o comando devolve a existente.
+Limites: 2 por ordem e 3 abertas por projeto; excedente fica registrada e aparece no relatório (IF-20261225-011).
