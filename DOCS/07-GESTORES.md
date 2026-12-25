@@ -79,6 +79,8 @@ sobre subagente: tem sessão, memória e caderno próprios, e continua existindo
 tarefas. Perfis em uso: `jessica-p03` (P-03), `painel-p05` (P-05) e os demais perfis por
 projeto; `manager-developer-hermes` (Gerente) está arquivado desde 2026-12-23.
 
+**Chave única (IF-20261225-001):** após criar qualquer perfil de gestor novo, rodar `python scripts\chave_mestra_gestores.py aplicar --perfil <perfil>` (determinístico, nunca imprime a chave) — o clone do Hermes não herda `API_SERVER_KEY` (`api_server` é canal e é removido pelo clone). `verificar --perfil <perfil>` deve dar `status=ok`. Contrato em `2.1 - Industries Flow\DOCS\PONTE-API-PERFIL.md`.
+
 **Renomeação de 25/11.** `p03-gestor` → `p03-jessica` → **`jessica-p03`**; `p05-gestor`
 → `p05-painel` → **`painel-p05`**. Feita com `hermes profile rename` (preserva o histórico
 de sessão) e apelidos de linha de comando com `hermes profile alias --name jessica|painel`
