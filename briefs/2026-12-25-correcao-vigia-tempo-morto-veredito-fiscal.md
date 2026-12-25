@@ -1,0 +1,17 @@
+# IF-20261225-004 — Veredito do Fiscal e prova viva do despacho automático (adendo)
+
+- **order_id:** IF-20261225-004 · **Projeto:** IF · **Fechamento:** seq 468, 2026-12-25T15:45:43Z (12:45:43 BRT)
+- **Veredito do Fiscal:** seq 470, `2026-12-25T15:45:44Z`, `gravidade=sem_achado`, `pausa=false`, `achados=[]`, `excecoes_aplicadas=[]`, `fora_de_escopo=[]`, `nao_verificado`: F11 repo sem remoto em `2.1 - Industries Flow` e `2.3 - Fiscal`. Relatório: `C:\MarlonScripts\2.3 - Fiscal\relatorios\2026-12-25T154544Z-IF-20261225-004.md`.
+- **Consumo lido no veredito:** `percentual_atual=21.0`, `consumo_dia_pp=1.0`, `media_permitida_pp_dia=3.6316`, `projecao_fim=40.0`, `resets_at=2027-01-13T00:45:05Z`; exceção TETO seq 356 (110% dez/2026) vigente, `gatilho=false`.
+- **fila_livre:** seq 471, `2026-12-25T15:45:51Z`, `proxima={"order_id":"IF-20261225-005","projeto":"IF"}`, `pulados_gate=[]`.
+
+## Prova viva (fechamento → próxima despachada por caminho automático, sem rede de segurança e sem MegaMan)
+
+1. **Fechamento** de `IF-20261225-004`: seq 468 em `2026-12-25T15:45:43Z` (12:45:43 BRT); veredito seq 470 às `15:45:44Z`; `fila_livre` seq 471 às `15:45:51Z` já com `proxima=IF-20261225-005` (a posição 20.9247 `correcao-sessao-unica-cron`, promovida da fila local pelo vigia às 12:41:26 BRT, seq 466).
+2. **Despacho automático** pelo cron do Hermes `39d8e987eb53` (tick das 12:45:41.185→12:45:44.582 BRT, `executions.db` `status=completed`, `error=None`): `estado-disparo.jsonl` linha `{"acao":"disparo","order_id":"IF-20261225-005","perfil":"default","pid":21012,"projeto":"IF","ts":"2026-12-25T12:45:44-03:00"}`; claim atômico `cron-disparo-claims/IF-20261225-005.json` criado `12:45:43-03:00` (`pid=21012`). **Delta fechamento→despacho = 1 s** (limite pedido: ≤15 min). Nenhuma sessão de rede de segurança nem ação do MegaMan no intervalo.
+3. **Disparo duplo recusado ao vivo:** o vigia (tarefa `IndustriesFlow-VigiaDespacho`) rodou às `12:46:25-03:00` e registrou `skip: disparo-em-andamento IF-20261225-005 pid=21012` (`2-Gestor/logs/vigia-despacho.jsonl`), sem segundo disparo; apenas 1 linha `disparo` para `IF-20261225-005` no `estado-disparo.jsonl` e 1 claim.
+4. **Sessão do gestor aberta pelo caminho automático:** sessão `local-a19c8e9e3183ad811d794ab202c267d4bf345615976871b865fbec2c36d63834` (`source=oneshot`, perfil `default`) `started_at=2026-12-25 12:46:49 BRT`; 1ª mensagem `user`: "Voce e o gestor do projeto IF. Execute a ordem IF-20261225-005 ja aprovada e registrada no despachante (status em 2.3 - Fiscal)..."; em 12:50:19 BRT já tinha 32 mensagens (executando a 20.9247, escopo separado).
+5. **Painel "rodando agora" reflete o despacho por este caminho:** sync das 15:47:35Z (`logs/sincronizar-if.log`: `ok bytes=26602 fila=6 exec=0 sessoes_vivas=2 ... ociosidade=1`); página ao vivo `https://techfinder.dev.br/painel/industries-flow/` com auth `200` (33.095 B) mostra o topo **"Rodando · sessão viva do Hermes · ordem IF-20261225-005 · perfil default · sessão local-a19c8e9e... · última atividade há 3 min · aguardando despacho no despachante"**; sem banner "Fila ociosa" (`ociosidade.alerta=false`) — correto, pois a próxima foi despachada.
+6. **Alerta de ociosidade:** `2.3 - Fiscal/estado/ociosidade.json` (gravado pelo vigia a cada 5 min) com `limite_min=20`, `alerta=false`, `pendentes=[IF-20261225-005]`, `em_execucao=[IF-20261225-004]` no tick das 12:41:25; cenário `alerta=true` (>20 min) e banner provados nos testes (`test_vigia_despacho.py` e `test_painel_industries_flow.php`), sem custo de IA.
+
+Ordem: IF-20261225-004
