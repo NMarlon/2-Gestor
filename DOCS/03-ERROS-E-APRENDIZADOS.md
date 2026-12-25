@@ -1512,3 +1512,11 @@ O credencial do GitHub do NMarlon ja esta no Windows Credential Manager (`git:ht
 **Por que dói:** 10 caracteres viram F5; em IF a reincidência escala para grave+pausa, e corrigir o arquivo depois quebra o sha registrado (F5 de novo).
 
 **Regra:** antes de commitar/registrar relato, rodar o validador exigindo exit diferente de zero quando a lista não estiver vazia — ex.: `python -c "import sys; sys.path.insert(0, r'C:\MarlonScripts\2.3 - Fiscal\scripts'); import fiscal as f; t=open(r'<relato>', encoding='utf-8').read(); p=f.problemas_formato_relato(t, '<order_id>'); print(len(t), p); raise SystemExit(1 if p else 0)"` — e mirar <= 7.800 caracteres para folga.
+
+## E-080 — F11 acusa todos os commits à frente quando o remoto novo é adicionado sem upstream na branch (push sem -u) (2026-12-25)
+
+**O que aconteceu:** na IF-20261225-002 o remoto privado `NMarlon/Plus-Plus-3D` foi criado e o push feito com `git push origin HEAD:master` (sem `-u`); o push saiu 0 e `origin/master` = HEAD = `7d655d5` (0/0). No fechamento o F11 leu `git rev-parse --symbolic-full-name @{u}` vazio e caiu no fallback "remoto existe mas sem upstream configurado: todo commit local é pendente" (`rev-list --count HEAD`), acusando `repo C:\MarlonScripts\Plus-Plus-3D com 2 commit(s) local(is) a frente de remoto` — grave por reincidência de F11 no projeto IF, `pausa=true` (veredito seq 448).
+
+**Por que dói:** o push real existe, mas a branch sem upstream faz o Fiscal ver a história inteira do repo como não enviada; em IF o F11 reincidente vira grave+pausa, e a correção é só de configuração local (`branch.master.remote/merge`), não aparece em arquivo nenhum.
+
+**Regra:** ao adicionar remoto novo a repo existente, usar `git push -u origin HEAD:master` (ou rodar `git branch --set-upstream-to=origin/master master` logo após o push) e conferir com `fiscal_lib.git_upstream_status(repo)` = `ahead 0`; `git rev-list --left-right --count origin/master...master` sozinho não basta para o F11. Na IF-20261225-002 o upstream foi configurado, o F11 reauditado saiu sem achado e a exceção/retomada registradas no log.
