@@ -44,7 +44,7 @@ META_INATIVIDADE_S = 900
 META_PAINEL_S = 1800
 PASSO_AMOSTRA_S = 300
 COBERTURA_MIN_PCT = 80
-TETO_MENSAL_PCT = 90
+TETO_VIGENTE_PATH = r"C:\MarlonScripts\2.3 - Fiscal\estado\teto-vigente.json"
 
 # Horario local = UTC-3 fixo (America/Sao_Paulo sem DST desde 2019).
 TZ_LOCAL = _dt.timezone(_dt.timedelta(hours=-3))
@@ -95,6 +95,28 @@ def parse_iso(valor: Any) -> _dt.datetime | None:
 
 def local_dt(d: _dt.datetime) -> _dt.datetime:
     return d.astimezone(TZ_LOCAL)
+
+
+def teto_mensal_pct(now: _dt.datetime) -> float:
+    """Teto mensal vigente (%): le 2.3 - Fiscal/estado/teto-vigente.json; fallback 90."""
+    try:
+        with open(TETO_VIGENTE_PATH, "r", encoding="utf-8") as fh:
+            cfg = json.load(fh)
+        if not isinstance(cfg, dict):
+            return 90.0
+        pct = cfg.get("teto_pct")
+        ate = parse_iso(cfg.get("ate"))
+        if isinstance(pct, bool) or not isinstance(pct, (int, float)):
+            return 90.0
+        pct_f = float(pct)
+        if not math.isfinite(pct_f) or pct_f <= 0 or ate is None:
+            return 90.0
+        if now.tzinfo is None:
+            now = now.replace(tzinfo=_dt.timezone.utc)
+        now = now.astimezone(_dt.timezone.utc)
+        return pct_f if now <= ate else 90.0
+    except Exception:  # noqa: BLE001
+        return 90.0
 
 
 def dia_local_domingo(d: _dt.datetime) -> bool:
@@ -890,7 +912,7 @@ def calcular_custo(
     consumo_raw = pp_fim - pp_inicio
     segundos_restantes = (resets_dt - inicio).total_seconds() / 86400.0
     dias_restantes_inicio = max(1, int(math.ceil(segundos_restantes)))
-    media_raw = (TETO_MENSAL_PCT - pp_inicio) / dias_restantes_inicio
+    media_raw = (teto_mensal_pct(medido_ate) - pp_inicio) / dias_restantes_inicio
     orcamento_raw = dias_janela_raw * media_raw
     custo_medio = consumo_raw / ordens_concluidas if ordens_concluidas > 0 else None
     teto_medio = orcamento_raw / ordens_concluidas if ordens_concluidas > 0 else None
@@ -1342,9 +1364,10 @@ def render_markdown(rel: dict[str, Any]) -> str:
     linhas.append("")
 
     cu = metas["custo"]
+    pct_teto = teto_mensal_pct(parse_iso(rel.get("gerado_em")) or agora_utc())
     linhas.append(
         f"### Custo médio por ordem dentro do teto "
-        f"(meta: consumo ≤ orçamento; teto mensal {TETO_MENSAL_PCT} pp)"
+        f"(meta: consumo ≤ orçamento; teto mensal {pct_teto} pp)"
     )
     linhas.append("")
     linhas.append(f"- **Resultado:** {resultado_txt(cu['ok'])}")
