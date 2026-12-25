@@ -91,7 +91,7 @@ O canal normal é:
 - O Gerente deve manter a **documentação própria (dos Gerentes)** atualizada, de forma organizada, como um mapa, para que os próximos Gerentes saibam das coisas tratadas e como melhorar e progredir dali para frente.
 - **SEMPRE**, os Gerentes também DEVEM **registrar os erros e o aprendizado de cada erro**, para que os próximos Gerentes e as próximas IAs não caiam nos mesmos erros.
 - **Entregue um resumo do que foi feito.**
-- Leve em consideração que cada Gestor tem uma certa "especialidade" por tarefa por conta do contexto da sessão; talvez seja melhor abrir uma nova sessão para que não perca um contexto já preparado da sessão anterior para a tarefa que estava executando, economizando tokens. Se já terminou a tarefa ou objetivo completamente, pode ser usado o mesmo Gestor para o mesmo projeto. Avalie o que for melhor. Considere também a leitura do repositório na nova sessão.
+- **Sessão viva única por gestor/projeto** (regra 25 do NMarlon, canônico `11-REGRAS-NMARLON-2026-12-24.md`; confirmada em 2026-12-25): sessão nova só se a viva quebrar, começar a alucinar (sinais objetivos do motor/fiscal) ou por decisão do DEV; contexto grande é tratado pela compactação do Hermes, nunca por sessão nova. Registre qual sessão carrega qual ordem.
 
 ## 10. Comunicação e escalação ao DEV
 
