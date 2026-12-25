@@ -14,8 +14,11 @@ Fluxo (nesta ordem):
                   (default: <dir do --log-arquivo>/cron-disparo-claims): claim
                   ativo (agora - ts_epoch < --claim-ttl-min*60 OU pid vivo) ->
                   skip disparo-em-andamento; vencido e pid morto -> retoma
-  5. disparo      hermes -p <perfil> -z "<ordem curta>" (destacado por padrao);
-                  claim criado com pid null antes do Popen e atualizado com o pid
+  5. disparo      ponte_api_perfil.py despachar (sessao persistente "Gestor"
+                  por perfil via POST /p/<perfil>/v1/runs com session_id e
+                  Idempotency-Key: <order_id>); chamada sincrona com timeout;
+                  claim criado com pid null antes e atualizado com pid (e
+                  run_id/session_id quando a ponte devolve JSON)
   6. registro     uma linha JSONL por execucao (disparo|skip)
 
 Nao ha teto diario de disparos (decisao NMarlon 2026-12-23 21:53: sem teto
@@ -30,7 +33,7 @@ Uso:
       [--log-arquivo PATH] [--despachante PATH] [--despachante-log PATH]
       [--claims-dir PATH] [--claim-ttl-min N]
       [--base C:/MarlonScripts] [--json]
-      [--comando-disparo CMD] [--aguardar]
+      [--comando-disparo CMD] [--ponte PATH] [--timeout-disparo SEG]
 
 Exemplos de teste:
   python scripts/cron-disparar.py --dry-run --simular-agora 2026-12-27T10:00  # domingo -> skip
@@ -46,7 +49,6 @@ import datetime as dt
 import json
 import os
 import shlex
-import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -57,6 +59,7 @@ from pathlib import Path
 
 BASE_PADRAO = Path(r"C:\MarlonScripts")
 DESPACHANTE_REL = Path("2.3 - Fiscal") / "scripts" / "despachante.py"
+PONTE_REL = Path("2-Gestor") / "scripts" / "ponte_api_perfil.py"
 
 # Mapa projeto -> perfil Hermes que executa a ordem.
 # manager-developer-hermes esta APOSENTADO (2026-12-23) e nunca entra aqui.
@@ -214,35 +217,36 @@ def texto_da_ordem(order_id: str, projeto: str) -> str:
     )
 
 
-def disparar(argv: list[str], base: Path, aguardar: bool) -> tuple[int, int | None]:
-    """Roda o comando. Destacado por padrao: devolve (pid, None)."""
-    if shutil.which(argv[0]) is None:
-        raise Erro(f"comando de disparo nao encontrado: {argv[0]}")
-    kwargs: dict = {
-        "cwd": str(base),
-        "stdin": subprocess.DEVNULL,
-        "stdout": subprocess.DEVNULL,
-        "stderr": subprocess.DEVNULL,
-        "shell": False,
-    }
-    if not aguardar:
-        if os.name == "nt":
-            kwargs["creationflags"] = (
-                subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP
-            )
-        else:
-            kwargs["start_new_session"] = True
+def remover_claim(caminho: Path) -> None:
     try:
-        proc = subprocess.Popen(argv, **kwargs)
+        caminho.unlink()
+    except FileNotFoundError:
+        pass
     except OSError as exc:
-        raise Erro(f"falha ao iniciar o disparo: {exc}") from exc
-    if aguardar:
-        try:
-            return proc.pid, proc.wait(timeout=3600)
-        except subprocess.TimeoutExpired:
-            proc.kill()
-            return proc.pid, 124
-    return proc.pid, None
+        raise Erro(f"falha ao remover claim {caminho}: {exc}") from exc
+
+
+def montar_argv_disparo(args, order_id: str, perfil: str, projeto: str,
+                        texto: str) -> list[str]:
+    """Monta o argv de disparo: ponte_api_perfil.py despachar (ou override)."""
+    if args.comando_disparo:
+        base = shlex.split(args.comando_disparo)
+    else:
+        base = [sys.executable, str(args.ponte)]
+    return base + [
+        "despachar", "--order", order_id, "--perfil", perfil,
+        "--projeto", projeto, "--mensagem", texto, "--json",
+    ]
+
+
+def ultima_linha_nao_vazia(texto: str | None) -> str:
+    linhas = [l.strip() for l in (texto or "").splitlines() if l.strip()]
+    return linhas[-1] if linhas else ""
+
+
+def primeira_linha_nao_vazia(texto: str | None) -> str:
+    linhas = [l.strip() for l in (texto or "").splitlines() if l.strip()]
+    return linhas[0] if linhas else ""
 
 
 # ---------------------------------------------------------------------------
@@ -353,6 +357,7 @@ def atualizar_claim(caminho: Path, dados: dict) -> None:
 
 def emitir(args, agora: dt.datetime, acao: str, *, motivo=None, order_id=None,
            projeto=None, perfil=None, pid=None, exit_code=None,
+           run_id=None, session_id=None,
            codigo: int = 0, dry_run: bool = False) -> int:
     registro = {
         "ts": dt.datetime.now(TZ).isoformat(timespec="seconds"),
@@ -364,6 +369,10 @@ def emitir(args, agora: dt.datetime, acao: str, *, motivo=None, order_id=None,
         "pid": pid,
         "exit": exit_code,
     }
+    if run_id is not None:
+        registro["run_id"] = run_id
+    if session_id is not None:
+        registro["session_id"] = session_id
     if args.simular_agora:
         registro["simulado"] = agora.isoformat(timespec="seconds")
 
@@ -498,23 +507,78 @@ def executar(args) -> int:
                 order_id=order_id, projeto=projeto, perfil=perfil,
             )
 
-    base = shlex.split(args.comando_disparo) if args.comando_disparo else ["hermes"]
-    argv = base + ["-p", perfil, "-z", texto]
+    argv = montar_argv_disparo(args, order_id, perfil, projeto, texto)
     try:
-        pid, exit_code = disparar(argv, args.base, args.aguardar)
-    except Erro:
-        try:
-            claim_path.unlink()
-        except OSError:
-            pass
-        raise
-    claim["pid"] = pid
-    try:
-        atualizar_claim(claim_path, claim)
+        proc = subprocess.Popen(
+            argv,
+            cwd=str(args.base),
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            shell=False,
+        )
     except OSError as exc:
-        raise Erro(f"falha ao atualizar claim {claim_path}: {exc}") from exc
-    return emitir(args, agora, "disparo", order_id=order_id, projeto=projeto,
-                  perfil=perfil, pid=pid, exit_code=exit_code, codigo=2)
+        remover_claim(claim_path)
+        raise Erro(f"falha ao iniciar ponte_api_perfil.py despachar: {exc}") from exc
+
+    try:
+        stdout, stderr = proc.communicate(timeout=args.timeout_disparo)
+    except subprocess.TimeoutExpired as exc:
+        proc.kill()
+        try:
+            proc.communicate(timeout=10)
+        except Exception:  # noqa: BLE001 - processo ja morto
+            pass
+        remover_claim(claim_path)
+        raise Erro(
+            f"ponte_api_perfil.py despachar excedeu --timeout-disparo "
+            f"({args.timeout_disparo}s)"
+        ) from exc
+
+    rc = proc.returncode
+    if rc == 0:
+        run_id = None
+        session_id = None
+        linha = ultima_linha_nao_vazia(stdout)
+        if linha:
+            try:
+                dados = json.loads(linha)
+                if isinstance(dados, dict):
+                    run_id = dados.get("run_id")
+                    session_id = dados.get("session_id")
+            except (json.JSONDecodeError, ValueError):
+                pass  # stdout nao-JSON (ex.: --comando-disparo "cmd /c echo")
+        claim["pid"] = proc.pid
+        if run_id is not None:
+            claim["run_id"] = run_id
+        if session_id is not None:
+            claim["session_id"] = session_id
+        try:
+            atualizar_claim(claim_path, claim)
+        except OSError as exc:
+            raise Erro(f"falha ao atualizar claim {claim_path}: {exc}") from exc
+        return emitir(
+            args, agora, "disparo", order_id=order_id, projeto=projeto,
+            perfil=perfil, pid=proc.pid, exit_code=None,
+            run_id=run_id, session_id=session_id, codigo=2,
+        )
+
+    remover_claim(claim_path)
+    if rc == 2:
+        detalhe = primeira_linha_nao_vazia(stdout) or \
+            primeira_linha_nao_vazia(stderr) or "skip"
+        return emitir(
+            args, agora, "skip", motivo=f"ponte: {detalhe}",
+            order_id=order_id, projeto=projeto, perfil=perfil,
+        )
+
+    detalhe = ultima_linha_nao_vazia(stderr) or \
+        ultima_linha_nao_vazia(stdout) or "sem saida"
+    raise Erro(
+        f"ponte_api_perfil.py despachar falhou (exit {rc}): {detalhe}"
+    )
 
 
 def montar_parser() -> argparse.ArgumentParser:
@@ -539,9 +603,12 @@ def montar_parser() -> argparse.ArgumentParser:
                    help="raiz dos workspaces (cwd do disparo)")
     p.add_argument("--json", action="store_true", help="imprime so o JSON do resultado")
     p.add_argument("--comando-disparo", dest="comando_disparo", default=None,
-                   help="teste: troca o executavel do disparo (ex.: echo); recebe os mesmos -p/-z")
-    p.add_argument("--aguardar", action="store_true",
-                   help="espera o disparo terminar (default: destacado, registra o pid)")
+                   help="teste: troca o executavel/base do disparo (ex.: cmd /c echo); "
+                        "recebe despachar --order --perfil --projeto --mensagem --json")
+    p.add_argument("--ponte", type=Path, default=BASE_PADRAO / PONTE_REL,
+                   help=f"caminho do ponte_api_perfil.py (default: {BASE_PADRAO / PONTE_REL})")
+    p.add_argument("--timeout-disparo", dest="timeout_disparo", type=float, default=180.0,
+                   help="segundos maximos da chamada sincrona da ponte (default: 180)")
     return p
 
 

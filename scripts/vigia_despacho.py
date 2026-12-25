@@ -16,7 +16,8 @@ Travas:
 - nunca escreve em `fila-pendente.json` nem no JSONL do Fiscal; o vinculo
   item->ordem fica no marcador `[fila:<id>]` do evento `ordem`;
 - automatico e sem IA: nao chama Hermes/OpenCode diretamente (so o
-  cron-disparar.py, que em producao chama hermes como ja faz hoje).
+  cron-disparar.py, que em producao usa ponte_api_perfil.py despachar na
+  sessao persistente Gestor).
 
 Uso:
   python scripts/vigia_despacho.py executar [--fila PATH] [--despachante PATH]

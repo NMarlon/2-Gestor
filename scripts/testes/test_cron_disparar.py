@@ -74,6 +74,7 @@ def rodar_cron_raw(
     dry_run: bool = False,
     comando_disparo: str | None = None,
     claim_ttl_min: str | None = None,
+    ponte: Path | None = None,
 ) -> subprocess.CompletedProcess:
     cmd = [
         sys.executable,
@@ -90,10 +91,32 @@ def rodar_cron_raw(
         cmd += ["--comando-disparo", comando_disparo]
     if claim_ttl_min is not None:
         cmd += ["--claim-ttl-min", claim_ttl_min]
+    if ponte is not None:
+        cmd += ["--ponte", str(ponte)]
     return subprocess.run(
         cmd, capture_output=True, text=True, encoding="utf-8",
         errors="replace", shell=False,
     )
+
+
+def escrever_fake_ponte(caminho: Path, captura: Path, *, saida: str,
+                        exit_code: int, stderr: bool = False) -> Path:
+    stream = "sys.stderr" if stderr else "sys.stdout"
+    codigo = (
+        "import json, sys\n"
+        "from pathlib import Path\n"
+        f"CAMINHO = Path({str(captura)!r})\n"
+        "try:\n"
+        "    dados = json.loads(CAMINHO.read_text(encoding='utf-8'))\n"
+        "except Exception:\n"
+        "    dados = {'chamadas': []}\n"
+        "dados['chamadas'].append(sys.argv[1:])\n"
+        "CAMINHO.write_text(json.dumps(dados, ensure_ascii=False), encoding='utf-8')\n"
+        f"{stream}.write({saida!r} + '\\n')\n"
+        f"sys.exit({exit_code})\n"
+    )
+    caminho.write_text(codigo, encoding="utf-8")
+    return caminho
 
 
 def escrever_claim(caminho: Path, order_id: str, *, pid, ts_epoch: float) -> str:
@@ -291,6 +314,179 @@ class CronClaimTest(unittest.TestCase):
             )
             self.assertFalse(saida_log.exists())
             self.assertEqual(claim_path.read_text(encoding="utf-8"), antes)
+
+
+class CronPonteTest(unittest.TestCase):
+    """Caminho novo (IF-20261225-005): disparo por ponte_api_perfil.py despachar."""
+
+    TEXTO = (
+        "Voce e o gestor do projeto IF. Execute a ordem {oid} ja aprovada e "
+        "registrada no despachante (status em 2.3 - Fiscal). Fluxo normal; "
+        "relato curto ao final. Nao repasse a ordem a outro perfil."
+    )
+
+    def test_disparo_usa_ponte_e_sessao_persistente(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            log = base / "industries-flow.jsonl"
+            saida_log = base / "estado-disparo.jsonl"
+            claims = base / "cron-disparo-claims"
+            captura = base / "captura.json"
+            oid = "IF-20261224-401"
+            registrar_ordem(log, oid)
+            fake = escrever_fake_ponte(
+                base / "fake_ponte.py", captura,
+                saida=json.dumps({
+                    "evento": "despacho", "order_id": oid, "perfil": "default",
+                    "run_id": "run_teste_1", "session_id": "ses_teste_1",
+                }),
+                exit_code=0,
+            )
+            cp = rodar_cron_raw(
+                log, saida_log, claims, ponte=fake,
+            )
+            self.assertEqual(cp.returncode, 2, cp.stdout + cp.stderr)
+            m = re.match(
+                rf"^disparo: {oid} projeto=IF perfil=default pid=(\d+)$",
+                cp.stdout.strip(),
+            )
+            self.assertIsNotNone(m, cp.stdout)
+            pid = int(m.group(1))
+
+            chamadas = json.loads(captura.read_text(encoding="utf-8"))["chamadas"]
+            self.assertEqual(len(chamadas), 1)
+            argv = chamadas[0]
+            self.assertEqual(
+                argv,
+                [
+                    "despachar", "--order", oid, "--perfil", "default",
+                    "--projeto", "IF", "--mensagem", self.TEXTO.format(oid=oid),
+                    "--json",
+                ],
+            )
+            self.assertNotIn("-z", argv)
+
+            claim = json.loads(
+                (claims / f"{oid}.json").read_text(encoding="utf-8")
+            )
+            self.assertEqual(claim["pid"], pid)
+            self.assertEqual(claim["run_id"], "run_teste_1")
+            self.assertEqual(claim["session_id"], "ses_teste_1")
+
+            linhas = [
+                json.loads(linha)
+                for linha in saida_log.read_text(encoding="utf-8").splitlines()
+                if linha.strip()
+            ]
+            disparos = [l for l in linhas if l.get("acao") == "disparo"]
+            self.assertEqual(len(disparos), 1)
+            self.assertEqual(disparos[0]["order_id"], oid)
+            self.assertEqual(disparos[0]["run_id"], "run_teste_1")
+            self.assertEqual(disparos[0]["session_id"], "ses_teste_1")
+
+    def test_ponte_skip_vira_skip_e_remove_claim(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            log = base / "industries-flow.jsonl"
+            saida_log = base / "estado-disparo.jsonl"
+            claims = base / "cron-disparo-claims"
+            captura = base / "captura.json"
+            oid = "IF-20261224-402"
+            registrar_ordem(log, oid)
+            fake = escrever_fake_ponte(
+                base / "fake_ponte.py", captura,
+                saida="skip: ordem-em-andamento IF-20261224-999 status=running",
+                exit_code=2,
+            )
+            cp = rodar_cron_raw(log, saida_log, claims, ponte=fake)
+            self.assertEqual(cp.returncode, 0, cp.stdout + cp.stderr)
+            self.assertIn("skip: ponte:", cp.stdout)
+            self.assertIn("ordem-em-andamento IF-20261224-999", cp.stdout)
+            self.assertFalse((claims / f"{oid}.json").exists())
+
+            linhas = [
+                json.loads(linha)
+                for linha in saida_log.read_text(encoding="utf-8").splitlines()
+                if linha.strip()
+            ]
+            skips = [l for l in linhas if l.get("acao") == "skip"]
+            self.assertEqual(len(skips), 1)
+            self.assertIn("ordem-em-andamento IF-20261224-999", skips[0]["motivo"])
+
+    def test_ponte_erro_sai_1_e_remove_claim(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            log = base / "industries-flow.jsonl"
+            saida_log = base / "estado-disparo.jsonl"
+            claims = base / "cron-disparo-claims"
+            captura = base / "captura.json"
+            oid = "IF-20261224-403"
+            registrar_ordem(log, oid)
+            fake = escrever_fake_ponte(
+                base / "fake_ponte.py", captura,
+                saida="erro: falha de rede", exit_code=1, stderr=True,
+            )
+            cp = rodar_cron_raw(log, saida_log, claims, ponte=fake)
+            self.assertEqual(cp.returncode, 1, cp.stdout + cp.stderr)
+            saida = cp.stdout + cp.stderr
+            self.assertIn("erro:", saida)
+            self.assertIn("ponte_api_perfil.py despachar falhou", saida)
+            self.assertFalse((claims / f"{oid}.json").exists())
+            linhas = []
+            if saida_log.exists():
+                linhas = [
+                    json.loads(linha)
+                    for linha in saida_log.read_text(encoding="utf-8").splitlines()
+                    if linha.strip()
+                ]
+            self.assertEqual(
+                [l for l in linhas if l.get("acao") == "disparo"], []
+            )
+
+    def test_disparo_duplo_ponte_uma_vez(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            log = base / "industries-flow.jsonl"
+            saida_log = base / "estado-disparo.jsonl"
+            claims = base / "cron-disparo-claims"
+            captura = base / "captura.json"
+            oid = "IF-20261224-404"
+            registrar_ordem(log, oid)
+            fake = escrever_fake_ponte(
+                base / "fake_ponte.py", captura,
+                saida=json.dumps({
+                    "evento": "despacho", "order_id": oid, "perfil": "default",
+                    "run_id": "run_teste_2", "session_id": "ses_teste_2",
+                }),
+                exit_code=0,
+            )
+            cp1 = rodar_cron_raw(log, saida_log, claims, ponte=fake)
+            self.assertEqual(cp1.returncode, 2, cp1.stdout + cp1.stderr)
+            cp2 = rodar_cron_raw(log, saida_log, claims, ponte=fake)
+            self.assertEqual(cp2.returncode, 0, cp2.stdout + cp2.stderr)
+            self.assertIn("skip: disparo-em-andamento", cp2.stdout)
+
+            chamadas = json.loads(captura.read_text(encoding="utf-8"))["chamadas"]
+            self.assertEqual(len(chamadas), 1)
+            linhas = [
+                json.loads(linha)
+                for linha in saida_log.read_text(encoding="utf-8").splitlines()
+                if linha.strip()
+            ]
+            self.assertEqual(
+                len([l for l in linhas if l.get("acao") == "disparo"]), 1
+            )
+            self.assertGreaterEqual(
+                len([
+                    l for l in linhas
+                    if l.get("acao") == "skip"
+                    and "disparo-em-andamento" in str(l.get("motivo"))
+                ]),
+                1,
+            )
+            self.assertEqual(
+                len(list(claims.glob(f"{oid}.json"))), 1
+            )
 
 
 if __name__ == "__main__":
