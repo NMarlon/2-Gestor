@@ -8,7 +8,25 @@ Meu objetivo é deixar a criação de projetos o mais autônoma que possível, a
 Eu estou contente com o resultado, vou continuar usando o Hermes Agent como sendo o gestor e o OpenCode como sendo o executor. Isso está funcionando de forma incrivelmente bem e está realmente exigindo menos do meu contato humano e funcionando mais de forma mais autônoma, sem a minha intervenção constante.
 
 
+2026-12-25 
+Tentando Implementar Sistema Autônomo de Desenvolvimento, ainda ajustando algumas arestas, coisas que não são muito claras, regras que a IA que está acima ainda não entendeu, até que fique super autônomo.
 
+O fluxo que agora chamo de Industries Flow está  sendo razoavelmente bem, mas com alguns furos e alguns buracos.
+
+Penso em simplificar o fluxo, nas seguintes bases:
+1. A Lista de tarefas/projetos à Executar
+	1. Uma tarefa atrás da outra, bem simples.
+	2. SE terminar a lista, o MegaMan deverá receber uma notificação para me avisar 
+2. PERGUNTAS dos agentes abaixo, OU são respondidas pelos agentes majores (ex.: Executores perguntam aos Gestores e os Gestores respondem), OU chega pra mim (as coisas de gosto e risco pra eu responder), mas isso não deve ser um impedimento para o fluxo. O fluxo DEVE continuar após cada pergunta que precisar do User (porque até o User responder, vai demorar, e ele tem continuar trabalhando)
+3. TUDO documentado de forma simples e clara e completa em seus respectivos projetos, assim, se algo acontece, qualquer outra IA pode continuar de onde parou só lendo os arquivos das docs. 
+
+O resto além disso, é ramo e aparação de aresta disso. Mas essa é a base.
+
+Regras: 
+1. A IA que passar minhas informações para os Gestores (Agora o Muse (MegaMan), penso em virar o próprio Hermes Agente), DEVE passar MINHAS palavras também, letra por letra para o fluxo
+2. Os Gestores TEM autoridade pra adicionar SUB-TAREFAS ao seu projeto/tarefa
+	1. Se os Gestores descobrirem que tem um bug, eles TÊM autonomia pra adicionar no Industries Flow a tarefa pra ser corrigida, porém 
+3. Isso implica que, em poucas linhas, deve ter nas regras dos Gestores O QUE eles devem fazer quando tiverem mais tarefas. (nesse caso, OU perguntar ao User, OU adicionar ao fluxo pra ser ajustado, se é que já não foi)
 
 # IMPORTANTE!! (OFICIAL)
 ---
