@@ -253,10 +253,7 @@ O que muda para o gestor, na prática:
   (regra do DEV, 19/12/2026).
 - **Documentação viva** — as DOCS dos cargos são mantidas por quem as usa; o mapa geral é
   gerado por script/fiscal a partir dos registros.
-- **Sessão por tarefa.** Gestor guarda contexto da tarefa que estava fazendo; tarefa
-  nova pede sessão nova (e leitura do repo antes de agir). Terminada a tarefa
-  inteira, o mesmo gestor pode seguir no projeto. A escolha entre continuar a sessão
-  ou abrir nova é avaliada por custo e continuidade — não é automática.
+- **Sessão.** Uma sessão viva por gestor/projeto (regra do NMarlon de 2026-12-24; ordem `IF-20261224-018`; canônico `11-REGRAS-NMARLON-2026-12-24.md`): sessão nova só se a viva quebrar, o contexto ficar enorme ou ela começar a alucinar — e registre qual sessão carrega qual ordem. Terminada a ordem inteira, o mesmo gestor segue no projeto na mesma sessão.
 
 *Atualização 2026-12-22 (IF-20261222-006): P-17 Plus-Plus 3D nasceu com perfil dedicado
 `plusplus-p17` (criado 22/12 04:33, clone de `painel-p05`; SOUL P-17 escrito pelo OpenCode na

@@ -9,6 +9,8 @@ Pergunta objetiva ou pedido de decisão do OpenCode ao gestor deve ser **respond
 com evidência** (caminho de arquivo, commit, teste/medição, saída de comando) **ou
 escalado** (MegaMan/DEV, com registro). **Nunca assumido em silêncio.**
 
+**Prazo e limite da escalação (regra do NMarlon de 2026-12-24, ordem `IF-20261224-018`):** o gestor responde **na hora**, dentro do escopo aprovado; escala ao MegaMan/NMarlon **só** para escopo, custo ou decisão irreversível. Pergunta sem resposta, ignorada ou chutada vira achado fiscal (`PERGUNTA-OPENCODE`, leve) — nunca suposição silenciosa. Regra completa: `11-REGRAS-NMARLON-2026-12-24.md`.
+
 ## O que conta como pergunta objetiva
 
 Pedido de decisão/validação/confirmação dirigido ao gestor, por exemplo:

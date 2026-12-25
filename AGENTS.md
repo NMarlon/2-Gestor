@@ -99,12 +99,7 @@ MegaDEV/MegaMan decide quem faz.
   no relatório. Em repo de projeto, com remoto, a IA responsável faz `push` do próprio
   commit assim que fica pronto; push que falha é relatado na hora; `push --force` proibido.
 
-**Sessão e compactação.** Uma tarefa, uma sessão. Ao fechar a tarefa, grave o
-estado em `DOCS/` e comece sessão nova — compactação é exceção, não rotina.
-Ordem de leitura para gastar menos contexto: `DOCS/00-INDICE.md` → a seção da
-tarefa → o arquivo citado. O canal `DOCS/08-GERENTE/PARA-GESTORES.md` foi
-aposentado junto com o cargo de Gerente (2026-12-23); escalação de exceção vai ao
-**MegaMan**. Não releia o que já está resumido em documento.
+**Sessão.** Uma sessão viva por gestor/projeto. Sessão nova só se a viva quebrar, o contexto ficar enorme ou ela começar a alucinar — e registre qual sessão carrega qual ordem (regra do NMarlon de 2026-12-24; `DOCS/11-REGRAS-NMARLON-2026-12-24.md`). Ao fechar a ordem, grave o estado em `DOCS/`; não abra sessão nova só porque a ordem terminou. Ordem de leitura para gastar menos contexto: `DOCS/00-INDICE.md` → a seção da tarefa → o arquivo citado. O canal `DOCS/08-GERENTE/PARA-GESTORES.md` foi aposentado junto com o cargo de Gerente (2026-12-23); escalação de exceção vai ao **MegaMan**. Não releia o que já está resumido em documento.
 
 ## Mapa
 
@@ -163,6 +158,7 @@ aposentado junto com o cargo de Gerente (2026-12-23); escalação de exceção v
    ordem antes do evento `brief` registrado. Brief registrado depois do primeiro
    commit é F3 leve; alterar o brief depois do registro é F7. A correção de quem faltou é
    enfileirada (sem pausa; reincidência escala).
+12. **Regras do NMarlon de 2026-12-24 (ordem IF-20261224-018).** (a) Uma sessão viva por gestor/projeto — sessão nova só se a viva quebrar, o contexto ficar enorme ou alucinar, registrando qual sessão carrega qual ordem. (b) Planejar antes sempre: plano por escrito, reavaliado/aprovado pelo gestor antes de executar; OpenCode planeja e o gestor aprova antes da execução; bug ou novidade fora do plano = replanejar antes de tocar. (c) Perguntas do OpenCode respondidas na hora, dentro do escopo aprovado; escalar ao MegaMan/NMarlon só escopo, custo ou irreversível; pergunta sem resposta, ignorada ou chutada vira achado fiscal, nunca suposição silenciosa. (d) `/goal` do OpenCode autorizado com coleira — condição de aceitação verificável, teto de tempo ou tokens e condição de parada (`DOCS/09-GOAL-OPENCODE.md`). (e) Antes de fechar, `python scripts/fiscal.py pre-averiguar --order <order_id>` (em `2.3 - Fiscal`) confere o plano registrado — brief/plano, order_id, sessão OpenCode, commit, relato e prova de uso; ordem sem plano registrado antes do primeiro commit é apontada (`PLANO-NAO-REGISTRADO`, leve). Canônico: `DOCS/11-REGRAS-NMARLON-2026-12-24.md`.
 
 ## Protocolo de medição (obrigatório)
 

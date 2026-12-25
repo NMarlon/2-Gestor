@@ -21,6 +21,7 @@
 | "Quando compactar a sessão e com que parâmetro?" | [`08-GERENTE/COMPACTACAO.md`](08-GERENTE/COMPACTACAO.md) |
 | "Posso usar o `/goal` do OpenCode e como se escreve?" | [`09-GOAL-OPENCODE.md`](09-GOAL-OPENCODE.md) (canônico) |
 | "O OpenCode fez uma pergunta objetiva ao gestor: como responder e registrar?" | [`10-PERGUNTAS-OPENCODE.md`](10-PERGUNTAS-OPENCODE.md) (canônico) |
+| "Sessão única, planejar antes, perguntas, /goal com coleira e pré-averiguação do plano (regras do NMarlon de 2026-12-24)?" | [`11-REGRAS-NMARLON-2026-12-24.md`](11-REGRAS-NMARLON-2026-12-24.md) (canônico) |
 | "Como está o andamento (mapa/estatística gerados por script/fiscal)?" | [`08-GERENTE/PAINEL-DE-GESTORES.md`](08-GERENTE/PAINEL-DE-GESTORES.md) é snapshot histórico (25/11); o mapa geral é gerado por script/fiscal a partir dos registros |
 | "O que o Marlon pediu e ainda não foi entregue?" | [`08-GERENTE/LISTA-DE-PEDIDOS.md`](08-GERENTE/LISTA-DE-PEDIDOS.md) |
 | "Quanto cada agente e cada projeto consumiu?" | `python scripts/consumo.py --dias 7` |
