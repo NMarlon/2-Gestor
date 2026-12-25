@@ -1,0 +1,1514 @@
+{
+  "meta": {
+    "ordem_auditoria_excluida": "IF-20261225-003",
+    "fontes": {
+      "fiscal_log": "C:\\MarlonScripts\\2.3 - Fiscal\\log\\industries-flow.jsonl",
+      "hermes_home": "C:\\Users\\Marlon\\AppData\\Local\\hermes",
+      "opencode_db": "C:\\Users\\Marlon\\.local\\share\\opencode\\opencode.db"
+    },
+    "parametros": {
+      "corte_local": "2026-12-24T09:34:00-03:00",
+      "periodo_inicio_local": "2026-12-21T00:00:00-03:00",
+      "periodo_fim_local": "2026-12-25T08:49:00-03:00"
+    }
+  },
+  "ordens": {
+    "linhas": [
+      {
+        "order_id": "IF-20261221-001",
+        "projeto": "IF",
+        "ordem_ts": "2026-12-21T15:07:57Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-21T15:29:17Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-24T02:06:43Z",
+        "primeiro_commit_sha": "9abbdea2a80137b867685dde9d99da5184450350",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-21-if-20261221-001-fiscal-industries-flow.md (seq 3); commit: C:\\MarlonScripts\\2-Gestor@9abbdea2a80137b867685dde9d99da5184450350",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261221-002",
+        "projeto": "IF",
+        "ordem_ts": "2026-12-21T16:19:18Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-21T16:30:58Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-21T16:31:17Z",
+        "primeiro_commit_sha": "c38d926269ed8d84e44137610b36a7e73d14ceee",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-21-if-20261221-002-regras-soul-agents-cobranca-cadencia.md (seq 9); commit: C:\\MarlonScripts\\2-Gestor@c38d926269ed8d84e44137610b36a7e73d14ceee",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261221-003",
+        "projeto": "IF",
+        "ordem_ts": "2026-12-21T21:37:31Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-21T21:42:14Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-21T21:42:24Z",
+        "primeiro_commit_sha": "eeee5cb49070c224bee6f41cd3f4731ab1de6841",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-21-if-20261221-003-plano-correcao-f2-p13.md (seq 16); commit: C:\\MarlonScripts\\2-Gestor@eeee5cb49070c224bee6f41cd3f4731ab1de6841",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261221-004",
+        "projeto": "IF",
+        "ordem_ts": "2026-12-21T22:15:46Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-21T22:18:48Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-21T22:18:58Z",
+        "primeiro_commit_sha": "fef43662965602f9fc5e460c61ead2907e3badc4",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-21-if-20261221-004-fase2-correcao-f2.md (seq 22); commit: C:\\MarlonScripts\\2-Gestor@fef43662965602f9fc5e460c61ead2907e3badc4",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261221-005",
+        "projeto": "IF",
+        "ordem_ts": "2026-12-21T22:45:07Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-21T22:49:57Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-21T22:50:05Z",
+        "primeiro_commit_sha": "ac16c925a3313918856983f6f7ce41ec619f10c5",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-21-if-20261221-005-p09-extensao-abrir-desligar-baixar-dia.md (seq 30); commit: C:\\MarlonScripts\\2.3 - Fiscal@ac16c925a3313918856983f6f7ce41ec619f10c5",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261221-006",
+        "projeto": "IF",
+        "ordem_ts": "2026-12-22T00:16:20Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-22T00:17:18Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-22T00:17:28Z",
+        "primeiro_commit_sha": "ea01d4c17d0f09a1175e5eb135db36a9f160b47e",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-21-if-20261221-006-espelho-muse.md (seq 36); commit: C:\\MarlonScripts\\2-Gestor@ea01d4c17d0f09a1175e5eb135db36a9f160b47e",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261221-007",
+        "projeto": "IF",
+        "ordem_ts": "2026-12-22T00:35:50Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-22T03:12:17Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-22T03:00:53Z",
+        "primeiro_commit_sha": "ebbff932bded5a1171ff5acd32ed400e2ac4d7d2",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-21-if-20261221-007-certificado-em-lote.md (seq 50); commit: C:\\MarlonScripts\\2-Gestor@ebbff932bded5a1171ff5acd32ed400e2ac4d7d2",
+        "plano_previo": "nao",
+        "motivo": "brief_depois_do_primeiro_commit"
+      },
+      {
+        "order_id": "IF-20261221-008",
+        "projeto": "IF",
+        "ordem_ts": "2026-12-22T01:46:32Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-22T01:48:28Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-22T01:48:38Z",
+        "primeiro_commit_sha": "d278cf0e95441766978053a1301a658c448a4336",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-21-if-20261221-008-curriculo-pdf-nmarlon.md (seq 44); commit: C:\\MarlonScripts\\2-Gestor@d278cf0e95441766978053a1301a658c448a4336",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261222-001",
+        "projeto": "IF",
+        "ordem_ts": "2026-12-22T04:13:39Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-22T04:14:35Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-22T04:14:54Z",
+        "primeiro_commit_sha": "1d21d65b96279baf624be1d650cd48654bfe13b9",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-22-if-20261222-001-otimizacao-industries-flow.md (seq 56); commit: C:\\MarlonScripts\\2-Gestor@1d21d65b96279baf624be1d650cd48654bfe13b9",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261222-002",
+        "projeto": "P-04",
+        "ordem_ts": "2026-12-22T04:49:20Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-22T04:54:04Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-22T04:54:12Z",
+        "primeiro_commit_sha": "6fd531416296b98ed8cc86d0d53d719dac5f138e",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-22-if-20261222-002-correcao-f3-p04.md (seq 59); commit: C:\\MarlonScripts\\2-Gestor@6fd531416296b98ed8cc86d0d53d719dac5f138e",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261222-003",
+        "projeto": "P-16",
+        "ordem_ts": "2026-12-22T05:36:19Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-22T05:41:18Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-22T05:41:26Z",
+        "primeiro_commit_sha": "086d2ff46422c324c842f55a299b7f6f5bbec6a5",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-22-p16-macrohard-todo.md (seq 65); commit: C:\\MarlonScripts\\2-Gestor@086d2ff46422c324c842f55a299b7f6f5bbec6a5",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261222-004",
+        "projeto": "P-16",
+        "ordem_ts": "2026-12-22T06:03:46Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-22T06:04:43Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-22T06:04:45Z",
+        "primeiro_commit_sha": "a8ed1d58431110c64dc61cc06bfb01050ae6c615",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-22-p16-correcao-porta-8789.md (seq 71); commit: C:\\MarlonScripts\\2-Gestor@a8ed1d58431110c64dc61cc06bfb01050ae6c615",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261222-005",
+        "projeto": "P-09",
+        "ordem_ts": "2026-12-22T06:41:32Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-22T06:42:31Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-22T06:43:30Z",
+        "primeiro_commit_sha": "8cad80dd7c16f750c1926d1068e5c9c237e266ba",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-22-if-20261222-005-trayprojects-icones-velocidade.md (seq 77); commit: C:\\MarlonScripts\\2-Gestor@8cad80dd7c16f750c1926d1068e5c9c237e266ba",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261222-006",
+        "projeto": "P-17",
+        "ordem_ts": "2026-12-22T07:33:21Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-22T07:35:12Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-22T07:35:20Z",
+        "primeiro_commit_sha": "7f494423bdd9404b8caa62a9523b232a322d6164",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-22-plusplus3d-p17-nascimento-gestor.md (seq 83); commit: C:\\MarlonScripts\\2-Gestor@7f494423bdd9404b8caa62a9523b232a322d6164",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261222-007",
+        "projeto": "IF-MODELOS",
+        "ordem_ts": "2026-12-22T12:31:49Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-22T12:33:42Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-22T12:33:51Z",
+        "primeiro_commit_sha": "0fe19334e1c724ddeb5d24d3977db7a0bfe3caa8",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-22-modelos-free-primeiro-fallback.md (seq 89); commit: C:\\MarlonScripts\\2-Gestor@0fe19334e1c724ddeb5d24d3977db7a0bfe3caa8",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261222-008",
+        "projeto": "P-16",
+        "ordem_ts": "2026-12-22T15:11:34Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-22T15:17:07Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-22T15:17:30Z",
+        "primeiro_commit_sha": "1cf4cc0929821e7ec4e6fd168a1b7959d4a30574",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-22-p16-webdav-hostgator.md (seq 97); commit: C:\\MarlonScripts\\2-Gestor@1cf4cc0929821e7ec4e6fd168a1b7959d4a30574",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261223-001",
+        "projeto": "IF",
+        "ordem_ts": "2026-12-23T04:06:05Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-23T04:06:45Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-23T04:06:57Z",
+        "primeiro_commit_sha": "92e3eaaf14cc62c78361c0c59b9c58b54d969708",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-23-escopo-por-ordem-fiscal.md (seq 110); commit: C:\\MarlonScripts\\2-Gestor@92e3eaaf14cc62c78361c0c59b9c58b54d969708",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261223-002",
+        "projeto": "IF",
+        "ordem_ts": "2026-12-23T04:48:35Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-23T05:07:47Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-23T05:08:03Z",
+        "primeiro_commit_sha": "51fb925f82f607630cb1f821595ab5af18da20e4",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-23-painel-industries-flow-ao-vivo.md (seq 120); commit: C:\\MarlonScripts\\2-Gestor@51fb925f82f607630cb1f821595ab5af18da20e4",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261223-003",
+        "projeto": "P-16",
+        "ordem_ts": "2026-12-23T05:01:14Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-23T05:02:17Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-23T05:31:13Z",
+        "primeiro_commit_sha": "c56242cee264453a1ebcd5b3c87c722f88a1eb64",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-23-p16-sync-webdav-e-tarefas.md (seq 118); commit: C:\\MarlonScripts\\MacroHard-Todo@c56242cee264453a1ebcd5b3c87c722f88a1eb64",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261223-004",
+        "projeto": "P-16",
+        "ordem_ts": "2026-12-23T06:11:23Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-23T06:31:02Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-23T06:31:15Z",
+        "primeiro_commit_sha": "207b2bad01cd39883050c25c00a1ddfd25f9be43",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-23-p16-parear-microsoft-macrohard-todo.md (seq 143); commit: C:\\MarlonScripts\\2-Gestor@207b2bad01cd39883050c25c00a1ddfd25f9be43",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261223-005",
+        "projeto": "P-16",
+        "ordem_ts": "2026-12-23T07:01:54Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-23T07:16:20Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-23T07:16:35Z",
+        "primeiro_commit_sha": "5135741bcffb59fb0b5c6cf5fe1e6fe2a6b0fd46",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-23-p16-pareamento-completo-fantasmas.md (seq 150); commit: C:\\MarlonScripts\\2-Gestor@5135741bcffb59fb0b5c6cf5fe1e6fe2a6b0fd46",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261223-006",
+        "projeto": "P-16",
+        "ordem_ts": "2026-12-23T12:12:05Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-23T12:40:08Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-23T12:40:21Z",
+        "primeiro_commit_sha": "d518ec27c29f5f23d4e56ce948440d5f5f367673",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-23-p16-agrupamentos-listas-e-696x376.md (seq 157); commit: C:\\MarlonScripts\\2-Gestor@d518ec27c29f5f23d4e56ce948440d5f5f367673",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261223-007",
+        "projeto": "IF",
+        "ordem_ts": "2026-12-23T15:32:30Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-23T15:36:24Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-23T15:36:53Z",
+        "primeiro_commit_sha": "dc9415cdd1c8dac696f9d951931511af80758378",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-23-if-20261223-007-aperfeicoamento-industries-flow.md (seq 167); commit: C:\\MarlonScripts\\2-Gestor@dc9415cdd1c8dac696f9d951931511af80758378",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261223-008",
+        "projeto": "IF",
+        "ordem_ts": "2026-12-23T17:01:45Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-23T19:35:25Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-23T19:52:37Z",
+        "primeiro_commit_sha": "a9ecc27c76e3fb86be5591124d3a3642d6fa981f",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-23-if-20261223-008-aposentar-gerentes.md (seq 174); commit: C:\\MarlonScripts\\2-Gestor@a9ecc27c76e3fb86be5591124d3a3642d6fa981f",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261223-009",
+        "projeto": "IF",
+        "ordem_ts": "2026-12-23T20:20:55Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-23T21:03:04Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": false,
+        "primeiro_commit_ts": "2026-12-23T21:03:58Z",
+        "primeiro_commit_sha": "863c3f1509dbcdabb15a1dc77ae60aac9f40376b",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-23-if-20261223-009-cron-disparo.md (seq 182); commit: C:\\MarlonScripts\\2-Gestor@863c3f1509dbcdabb15a1dc77ae60aac9f40376b",
+        "plano_previo": "nao",
+        "motivo": "brief_sem_order_id"
+      },
+      {
+        "order_id": "IF-20261223-010",
+        "projeto": "IF",
+        "ordem_ts": "2026-12-23T20:40:31Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-24T02:21:58Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-24T02:22:16Z",
+        "primeiro_commit_sha": "a933d3e022f22c56b61722de74ed69e065aeafc0",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-23-if-20261223-010-painel-envio-automatico-duplicata.md (seq 277); commit: C:\\MarlonScripts\\2-Gestor@a933d3e022f22c56b61722de74ed69e065aeafc0",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261223-011",
+        "projeto": "P-04",
+        "ordem_ts": "2026-12-23T21:04:07Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-23T21:04:41Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-23T21:05:39Z",
+        "primeiro_commit_sha": "4854608c10dc374b6f68998120b111e019739ed8",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-23-painel-if-envio-automatico.md (seq 186); commit: C:\\MarlonScripts\\2-Gestor@4854608c10dc374b6f68998120b111e019739ed8",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261223-012",
+        "projeto": "P-16",
+        "ordem_ts": "2026-12-23T21:47:24Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-23T21:48:08Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-23T21:48:27Z",
+        "primeiro_commit_sha": "a086dfc346627a868b9cc9685f63688ac886d599",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-23-p16-tempo-livre-ctm.md (seq 201); commit: C:\\MarlonScripts\\2-Gestor@a086dfc346627a868b9cc9685f63688ac886d599",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261223-013",
+        "projeto": "IF",
+        "ordem_ts": "2026-12-23T21:52:06Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-23T21:56:26Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-23T21:56:33Z",
+        "primeiro_commit_sha": "6dd97cb5d6145c15250245915c94bb5b94f84d84",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-23-if-20261223-013-espelhar-pacote-continuidade.md (seq 204); commit: C:\\MarlonScripts\\2-Gestor@6dd97cb5d6145c15250245915c94bb5b94f84d84",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261223-014",
+        "projeto": "IF",
+        "ordem_ts": "2026-12-23T22:52:31Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-23T22:54:04Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-23T22:54:18Z",
+        "primeiro_commit_sha": "b8bfa2008605fbacf6ffbe5986f6b3fa823e1176",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-23-if-20261223-014-medidor-eficiencia-fiscal.md (seq 223); commit: C:\\MarlonScripts\\2-Gestor@b8bfa2008605fbacf6ffbe5986f6b3fa823e1176",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261223-015",
+        "projeto": "IF",
+        "ordem_ts": "2026-12-23T23:47:17Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-23T23:49:16Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-23T23:49:22Z",
+        "primeiro_commit_sha": "b68f6ee3b1d2265bbb7b132a7ddc4d784885d58d",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-23-if-20261223-015-despacho-por-evento.md (seq 230); commit: C:\\MarlonScripts\\2-Gestor@b68f6ee3b1d2265bbb7b132a7ddc4d784885d58d",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261223-016",
+        "projeto": "IF",
+        "ordem_ts": "2026-12-24T00:27:02Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-24T00:28:12Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-24T00:28:30Z",
+        "primeiro_commit_sha": "1559029861c70501ccd89576521b41885e1cd71e",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-23-if-20261223-016-cron-disparo-madrugada.md (seq 238); commit: C:\\MarlonScripts\\2-Gestor@1559029861c70501ccd89576521b41885e1cd71e",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261223-017",
+        "projeto": "IF",
+        "ordem_ts": "2026-12-24T00:54:44Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-24T00:57:11Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-24T00:57:17Z",
+        "primeiro_commit_sha": "dd0e792f4b161c04039c861de05b095d64b57118",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-23-if-20261223-017-ponte-api-perfil.md (seq 246); commit: C:\\MarlonScripts\\2-Gestor@dd0e792f4b161c04039c861de05b095d64b57118",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261223-018",
+        "projeto": "P-16",
+        "ordem_ts": "2026-12-24T01:16:36Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-24T01:17:18Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-24T01:17:51Z",
+        "primeiro_commit_sha": "293bc782c7bafe433212c3285fbb9befa5440557",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-23-p16-techfinder-video-fundo.md (seq 249); commit: C:\\MarlonScripts\\2-Gestor@293bc782c7bafe433212c3285fbb9befa5440557",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261223-019",
+        "projeto": "IF",
+        "ordem_ts": "2026-12-24T01:19:59Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-24T01:21:01Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-24T01:21:07Z",
+        "primeiro_commit_sha": "2c9c28b352275c487bc526b9d500716e6a548861",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-23-if-20261223-019-cron-disparo-sem-teto.md (seq 260); commit: C:\\MarlonScripts\\2-Gestor@2c9c28b352275c487bc526b9d500716e6a548861",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261224-001",
+        "projeto": "IF",
+        "ordem_ts": "2026-12-24T03:02:58Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-24T03:06:26Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-24T03:06:40Z",
+        "primeiro_commit_sha": "ed5ad5adbe8306f9b4750d29037b3b06e6b4c26a",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-24-painel-fila-pendente-real.md (seq 293); commit: C:\\MarlonScripts\\2-Gestor@ed5ad5adbe8306f9b4750d29037b3b06e6b4c26a",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261224-002",
+        "projeto": "IF",
+        "ordem_ts": "2026-12-24T03:03:11Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-24T03:59:21Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-24T03:59:35Z",
+        "primeiro_commit_sha": "93b5381934133770437d0b9b504f7e7333e2bb0a",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-24-brief-minimo-relato-curto.md (seq 300); commit: C:\\MarlonScripts\\2-Gestor@93b5381934133770437d0b9b504f7e7333e2bb0a",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261224-003",
+        "projeto": "IF",
+        "ordem_ts": "2026-12-24T03:03:12Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-24T04:58:33Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-24T04:58:47Z",
+        "primeiro_commit_sha": "24f7386dd061f1691898383b0259d08f9c2e8a1d",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-24-if-20261224-003-auto-recuperacao-bloqueios.md (seq 307); commit: C:\\MarlonScripts\\2-Gestor@24f7386dd061f1691898383b0259d08f9c2e8a1d",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261224-004",
+        "projeto": "IF",
+        "ordem_ts": "2026-12-24T03:03:13Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-24T05:34:22Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-24T05:34:38Z",
+        "primeiro_commit_sha": "6f65974708e502bb1bd04efe6dafee2fb5be579f",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-24-if-20261224-004-fase-c-certificacao-eficiencia.md (seq 314); commit: C:\\MarlonScripts\\2-Gestor@6f65974708e502bb1bd04efe6dafee2fb5be579f",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261224-005",
+        "projeto": "P-16",
+        "ordem_ts": "2026-12-24T03:03:13Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-24T06:26:33Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-24T06:39:42Z",
+        "primeiro_commit_sha": "05eb65033c3545a939a16d7a2afcc97fdba24318",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-24-p16-hostgator-app-sync-autostart.md (seq 320); commit: C:\\MarlonScripts\\MacroHard-Todo@05eb65033c3545a939a16d7a2afcc97fdba24318",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261224-006",
+        "projeto": "P-16",
+        "ordem_ts": "2026-12-24T03:03:14Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-24T07:13:46Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-24T09:10:40Z",
+        "primeiro_commit_sha": "11bd1b0c706f3b1848aa28f984b9cd4273d7decf",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-24-p16-altgr-w-shortcuts-fix.md (seq 328); commit: C:\\MarlonScripts\\2-Gestor@11bd1b0c706f3b1848aa28f984b9cd4273d7decf",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261224-007",
+        "projeto": "IF",
+        "ordem_ts": "2026-12-24T03:03:15Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-24T09:45:53Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-24T09:46:09Z",
+        "primeiro_commit_sha": "fa481a9b685799bd86029d95fc3843a01550e5cc",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-24-if-20261224-007-p18-curriculos-info-gestor.md (seq 348); commit: C:\\MarlonScripts\\2-Gestor@fa481a9b685799bd86029d95fc3843a01550e5cc",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261224-008",
+        "projeto": "P-16",
+        "ordem_ts": "2026-12-24T03:03:15Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-24T10:41:57Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-24T15:12:45Z",
+        "primeiro_commit_sha": "620dcbc6ca2a45f7f1f65fdb3f4cda6b1e641c0c",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-24-p16-coisas-ctm.md (seq 353); commit: C:\\MarlonScripts\\2-Gestor@620dcbc6ca2a45f7f1f65fdb3f4cda6b1e641c0c",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261224-009",
+        "projeto": "P-04",
+        "ordem_ts": "2026-12-24T03:03:16Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-24T15:47:32Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-24T15:47:51Z",
+        "primeiro_commit_sha": "1cdb94b463e74b363f521fd36e0e69b1ea15b91d",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-24-p04-certificado-entrada-manual.md (seq 371); commit: C:\\MarlonScripts\\2-Gestor@1cdb94b463e74b363f521fd36e0e69b1ea15b91d",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261224-010",
+        "projeto": "IF",
+        "ordem_ts": "2026-12-24T09:04:54Z",
+        "fase": "antes",
+        "brief_ts": "2026-12-24T09:08:57Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-24T09:09:03Z",
+        "primeiro_commit_sha": "7a21bad5fe0b784c0586175ef97cf2a4539256c4",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-24-if-20261224-010-cron-claim-atomico.md (seq 338); commit: C:\\MarlonScripts\\2-Gestor@7a21bad5fe0b784c0586175ef97cf2a4539256c4",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261224-011",
+        "projeto": "IF",
+        "ordem_ts": "2026-12-24T15:06:57Z",
+        "fase": "depois",
+        "brief_ts": "2026-12-24T15:08:42Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-24T15:08:48Z",
+        "primeiro_commit_sha": "27ab3af8511679486919d0947257c0b5375743de",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-24-if-20261224-011-perguntas-opencode-gestor.md (seq 364); commit: C:\\MarlonScripts\\2-Gestor@27ab3af8511679486919d0947257c0b5375743de",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261224-012",
+        "projeto": "IF",
+        "ordem_ts": "2026-12-24T17:57:58Z",
+        "fase": "depois",
+        "brief_ts": "2026-12-24T17:59:41Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-24T17:59:47Z",
+        "primeiro_commit_sha": "20d21da7ae820111a22e0fe45d05c53fa3a8bafa",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-24-ensinar-goal-opencode-gestores.md (seq 379); commit: C:\\MarlonScripts\\2-Gestor@20d21da7ae820111a22e0fe45d05c53fa3a8bafa",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261224-013",
+        "projeto": "P-16",
+        "ordem_ts": "2026-12-24T18:07:08Z",
+        "fase": "depois",
+        "brief_ts": "2026-12-24T18:09:38Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-24T18:09:46Z",
+        "primeiro_commit_sha": "7bd7d34aa92d0884bef08d6e04cf1982eac52b9f",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-24-todo-investigar-bugs-basicos.md (seq 387); commit: C:\\MarlonScripts\\2-Gestor@7bd7d34aa92d0884bef08d6e04cf1982eac52b9f",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261224-014",
+        "projeto": "IF",
+        "ordem_ts": "2026-12-24T18:15:34Z",
+        "fase": "depois",
+        "brief_ts": "2026-12-24T18:18:33Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-24T18:18:38Z",
+        "primeiro_commit_sha": "02e3a837553a7c9a2adee0f2a68c3dc57947483c",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-24-painel-rodando-agora-transicao.md (seq 395); commit: C:\\MarlonScripts\\2-Gestor@02e3a837553a7c9a2adee0f2a68c3dc57947483c",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261224-015",
+        "projeto": "IF",
+        "ordem_ts": "2026-12-24T21:18:31Z",
+        "fase": "depois",
+        "brief_ts": "2026-12-24T21:20:09Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-24T21:20:15Z",
+        "primeiro_commit_sha": "b1b5a810c25f514cd6c8fe431a41c4fccdc5e373",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-24-if-20261224-015-pacote-regras-painel-goal-perguntas.md (seq 403); commit: C:\\MarlonScripts\\2-Gestor@b1b5a810c25f514cd6c8fe431a41c4fccdc5e373",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261224-016",
+        "projeto": "IF",
+        "ordem_ts": "2026-12-25T00:02:31Z",
+        "fase": "depois",
+        "brief_ts": "2026-12-25T00:04:13Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-25T00:04:20Z",
+        "primeiro_commit_sha": "f908fe60406c5495a9d5b83e63cb2641a593ff5a",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-24-if-20261224-016-certificar-perguntas-opencode.md (seq 411); commit: C:\\MarlonScripts\\2-Gestor@f908fe60406c5495a9d5b83e63cb2641a593ff5a",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261224-017",
+        "projeto": "IF",
+        "ordem_ts": "2026-12-25T00:46:44Z",
+        "fase": "depois",
+        "brief_ts": "2026-12-25T00:49:22Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-25T00:49:48Z",
+        "primeiro_commit_sha": "352833b10ef6d8a79c2de733db2d3842a10b6b6c",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-24-if-20261224-017-painel-todos-caminhos-despacho.md (seq 419); commit: C:\\MarlonScripts\\2-Gestor@352833b10ef6d8a79c2de733db2d3842a10b6b6c",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261224-018",
+        "projeto": "IF",
+        "ordem_ts": "2026-12-25T02:59:32Z",
+        "fase": "depois",
+        "brief_ts": "2026-12-25T03:06:02Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-25T03:06:17Z",
+        "primeiro_commit_sha": "8801b2430e1a276b02c50ac93cc1b8642b0aec28",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-24-if-20261224-018-regras-sessao-unica-planejar-antes.md (seq 427); commit: C:\\MarlonScripts\\2-Gestor@8801b2430e1a276b02c50ac93cc1b8642b0aec28",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261225-001",
+        "projeto": "IF",
+        "ordem_ts": "2026-12-25T05:56:29Z",
+        "fase": "depois",
+        "brief_ts": "2026-12-25T06:11:19Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-25T06:11:24Z",
+        "primeiro_commit_sha": "fc88ffe674942dc05ca41bd84f85c011d043ba4b",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-25-chave-unica-gestores.md (seq 435); commit: C:\\MarlonScripts\\2-Gestor@fc88ffe674942dc05ca41bd84f85c011d043ba4b",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      },
+      {
+        "order_id": "IF-20261225-002",
+        "projeto": "IF",
+        "ordem_ts": "2026-12-25T09:05:29Z",
+        "fase": "depois",
+        "brief_ts": "2026-12-25T09:07:14Z",
+        "brief_arquivo_existe": true,
+        "brief_com_order_id": true,
+        "primeiro_commit_ts": "2026-12-25T09:07:20Z",
+        "primeiro_commit_sha": "a8df2519448e9a55e0b74fecc22832949feb27ea",
+        "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-25-remotos-privados.md (seq 444); commit: C:\\MarlonScripts\\2-Gestor@a8df2519448e9a55e0b74fecc22832949feb27ea",
+        "plano_previo": "sim",
+        "motivo": "ok"
+      }
+    ],
+    "totais": {
+      "total": 55,
+      "plano_previo_sim": 53,
+      "plano_previo_nao": 2,
+      "por_fase": {
+        "antes": {
+          "total": 45,
+          "sim": 43,
+          "nao": 2
+        },
+        "depois": {
+          "total": 10,
+          "sim": 10,
+          "nao": 0
+        }
+      },
+      "por_classificacao": {
+        "ok": 53,
+        "brief_depois_do_primeiro_commit": 1,
+        "brief_sem_order_id": 1
+      }
+    },
+    "nao": [
+      {
+        "order_id": "IF-20261221-007",
+        "motivo": "brief_depois_do_primeiro_commit"
+      },
+      {
+        "order_id": "IF-20261223-009",
+        "motivo": "brief_sem_order_id"
+      }
+    ]
+  },
+  "sessoes_hermes": {
+    "periodo": {
+      "inicio_local": "2026-12-21T00:00:00-03:00",
+      "fim_local": "2026-12-25T08:49:00-03:00"
+    },
+    "corte_local": "2026-12-24T09:34:00-03:00",
+    "por_perfil": {
+      "default": {
+        "antes": {
+          "sessoes": 54,
+          "mensagens": 9044,
+          "input": 14780907,
+          "output": 3672617,
+          "cache_read": 538509522
+        },
+        "depois": {
+          "sessoes": 9,
+          "mensagens": 2239,
+          "input": 2147429,
+          "output": 868953,
+          "cache_read": 182454656
+        }
+      },
+      "curriculos-p18": {
+        "antes": {
+          "sessoes": 1,
+          "mensagens": 19,
+          "input": 62412,
+          "output": 5456,
+          "cache_read": 135680
+        },
+        "depois": {
+          "sessoes": 0,
+          "mensagens": 0,
+          "input": 0,
+          "output": 0,
+          "cache_read": 0
+        }
+      },
+      "macrohard-p16": {
+        "antes": {
+          "sessoes": 22,
+          "mensagens": 2883,
+          "input": 6335932,
+          "output": 1077478,
+          "cache_read": 153133876
+        },
+        "depois": {
+          "sessoes": 2,
+          "mensagens": 146,
+          "input": 308484,
+          "output": 40510,
+          "cache_read": 4023147
+        }
+      },
+      "manager-developer-hermes": {
+        "antes": {
+          "sessoes": 16,
+          "mensagens": 2505,
+          "input": 4065270,
+          "output": 1480939,
+          "cache_read": 192989699
+        },
+        "depois": {
+          "sessoes": 0,
+          "mensagens": 0,
+          "input": 0,
+          "output": 0,
+          "cache_read": 0
+        }
+      },
+      "matematico": {
+        "antes": {
+          "sessoes": 1,
+          "mensagens": 3,
+          "input": 12650,
+          "output": 92,
+          "cache_read": 0
+        },
+        "depois": {
+          "sessoes": 0,
+          "mensagens": 0,
+          "input": 0,
+          "output": 0,
+          "cache_read": 0
+        }
+      },
+      "plusplus-p17": {
+        "antes": {
+          "sessoes": 1,
+          "mensagens": 19,
+          "input": 60168,
+          "output": 4842,
+          "cache_read": 118016
+        },
+        "depois": {
+          "sessoes": 0,
+          "mensagens": 0,
+          "input": 0,
+          "output": 0,
+          "cache_read": 0
+        }
+      },
+      "researcher": {
+        "antes": {
+          "sessoes": 4,
+          "mensagens": 227,
+          "input": 668869,
+          "output": 140092,
+          "cache_read": 13550437
+        },
+        "depois": {
+          "sessoes": 0,
+          "mensagens": 0,
+          "input": 0,
+          "output": 0,
+          "cache_read": 0
+        }
+      },
+      "techfinder-p04": {
+        "antes": {
+          "sessoes": 2,
+          "mensagens": 177,
+          "input": 329257,
+          "output": 97453,
+          "cache_read": 7678208
+        },
+        "depois": {
+          "sessoes": 1,
+          "mensagens": 217,
+          "input": 239557,
+          "output": 69282,
+          "cache_read": 15818752
+        }
+      }
+    },
+    "totais": {
+      "antes": {
+        "sessoes": 101,
+        "mensagens": 14877,
+        "input": 26315465,
+        "output": 6478969,
+        "cache_read": 906115438
+      },
+      "depois": {
+        "sessoes": 12,
+        "mensagens": 2602,
+        "input": 2695470,
+        "output": 978745,
+        "cache_read": 202296555
+      }
+    },
+    "pos_corte": [
+      {
+        "perfil": "macrohard-p16",
+        "id": "local-554db98259117e993447b1a4b4ab53c40a6e03c4a858625a372a83169f98ca73",
+        "inicio_local": "2026-12-24T10:30:53-03:00",
+        "source": "oneshot",
+        "titulo": null,
+        "order_id": "IF-20261224-008",
+        "mensagens": 98,
+        "input": 221232,
+        "output": 24482,
+        "cache_read": 3161707,
+        "total_tokens": 3407421
+      },
+      {
+        "perfil": "macrohard-p16",
+        "id": "local-ca1769bc302e8d4e764d8e605fc4dbf7f55b8c00e92a6d155ea5fb599d75d500",
+        "inicio_local": "2026-12-24T11:45:52-03:00",
+        "source": "oneshot",
+        "titulo": null,
+        "order_id": "IF-20261224-008",
+        "mensagens": 48,
+        "input": 87252,
+        "output": 16028,
+        "cache_read": 861440,
+        "total_tokens": 964720
+      },
+      {
+        "perfil": "default",
+        "id": "api_1798123902_9f6d20ed",
+        "inicio_local": "2026-12-24T11:51:42-03:00",
+        "source": "api_server",
+        "titulo": "MegaMan — Industries Flow: rede de seguranca 2026-12-24 11:49 retomada pos-teto e despacho 20.921",
+        "order_id": "IF-20261224-007",
+        "mensagens": 194,
+        "input": 338648,
+        "output": 95442,
+        "cache_read": 11848704,
+        "total_tokens": 12282794
+      },
+      {
+        "perfil": "techfinder-p04",
+        "id": "local-a2279ccfa392b02c38d2160c63858affa803dad7a2a47d17a00c123ff1c2d6f9",
+        "inicio_local": "2026-12-24T12:30:52-03:00",
+        "source": "oneshot",
+        "titulo": null,
+        "order_id": "IF-20261224-009",
+        "mensagens": 217,
+        "input": 239557,
+        "output": 69282,
+        "cache_read": 15818752,
+        "total_tokens": 16127591
+      },
+      {
+        "perfil": "default",
+        "id": "api_1798134780_bdf826c6",
+        "inicio_local": "2026-12-24T14:53:00-03:00",
+        "source": "api_server",
+        "titulo": "MegaMan — Industries Flow: rede de seguranca 2026-12-24 14:51 despacho 20.9215",
+        "order_id": "IF-20261224-011",
+        "mensagens": 242,
+        "input": 204391,
+        "output": 73819,
+        "cache_read": 14248704,
+        "total_tokens": 14526914
+      },
+      {
+        "perfil": "default",
+        "id": "local-196d9b563e69eeaca82f5a06082afe7cc65a9f93bfccd2f5951835d88ab50f2b",
+        "inicio_local": "2026-12-24T15:16:47-03:00",
+        "source": "oneshot",
+        "titulo": null,
+        "order_id": "IF-20261224-014",
+        "mensagens": 98,
+        "input": 153688,
+        "output": 27886,
+        "cache_read": 3877632,
+        "total_tokens": 4059206
+      },
+      {
+        "perfil": "default",
+        "id": "api_1798145497_355bc6d6",
+        "inicio_local": "2026-12-24T17:51:37-03:00",
+        "source": "api_server",
+        "titulo": "MegaMan — Industries Flow: rede de seguranca 2026-12-24 17:52 despacho 20.9205",
+        "order_id": "IF-20261224-014",
+        "mensagens": 404,
+        "input": 238313,
+        "output": 123804,
+        "cache_read": 39805568,
+        "total_tokens": 40167685
+      },
+      {
+        "perfil": "default",
+        "id": "api_1798156305_f3c4f308",
+        "inicio_local": "2026-12-24T20:51:45-03:00",
+        "source": "api_server",
+        "titulo": "MegaMan — Industries Flow: rede de seguranca 2026-12-24 20:50 despacho 20.9206",
+        "order_id": "IF-20261224-015",
+        "mensagens": 200,
+        "input": 175049,
+        "output": 111294,
+        "cache_read": 12732160,
+        "total_tokens": 13018503
+      },
+      {
+        "perfil": "default",
+        "id": "api_1798158519_13704310",
+        "inicio_local": "2026-12-24T21:28:39-03:00",
+        "source": "api_server",
+        "titulo": "MegaMan — Industries Flow: resumo 2026-12-24 21:30 despacho 20.9207",
+        "order_id": "IF-20261224-016",
+        "mensagens": 322,
+        "input": 260386,
+        "output": 100918,
+        "cache_read": 28235776,
+        "total_tokens": 28597080
+      },
+      {
+        "perfil": "default",
+        "id": "api_1798167077_4d5b4ec2",
+        "inicio_local": "2026-12-24T23:51:17-03:00",
+        "source": "api_server",
+        "titulo": "MegaMan — Industries Flow: rede de seguranca 2026-12-24 23:49 despacho 20.923",
+        "order_id": "IF-20261224-017",
+        "mensagens": 270,
+        "input": 314260,
+        "output": 125495,
+        "cache_read": 29278464,
+        "total_tokens": 29718219
+      },
+      {
+        "perfil": "default",
+        "id": "api_1798177970_3690215c",
+        "inicio_local": "2026-12-25T02:52:50-03:00",
+        "source": "api_server",
+        "titulo": "MegaMan — Industries Flow: rede de seguranca 2026-12-25 02:50 despacho 20.9235 chave-unica",
+        "order_id": "IF-20261224-018",
+        "mensagens": 269,
+        "input": 256856,
+        "output": 106317,
+        "cache_read": 24438016,
+        "total_tokens": 24801189
+      },
+      {
+        "perfil": "default",
+        "id": "api_1798188667_5741d4a8",
+        "inicio_local": "2026-12-25T05:51:07-03:00",
+        "source": "api_server",
+        "titulo": "MegaMan — Industries Flow: rede de seguranca 2026-12-25 05:49 despacho 20.924 remotos-privados",
+        "order_id": "IF-20261225-001",
+        "mensagens": 240,
+        "input": 205838,
+        "output": 103978,
+        "cache_read": 17989632,
+        "total_tokens": 18299448
+      }
+    ],
+    "resumo_pos_corte": {
+      "por_source": {
+        "api_server": 8,
+        "oneshot": 4
+      },
+      "oneshot_total": 4,
+      "oneshot_por_perfil": {
+        "default": 1,
+        "macrohard-p16": 2,
+        "techfinder-p04": 1
+      },
+      "oneshot_ordens_distintas": 3,
+      "oneshot_por_order_id": {
+        "IF-20261224-008": 2,
+        "IF-20261224-009": 1,
+        "IF-20261224-014": 1
+      }
+    }
+  },
+  "sessoes_opencode": {
+    "periodo": {
+      "inicio_local": "2026-12-21T00:00:00-03:00",
+      "fim_local": "2026-12-25T08:49:00-03:00"
+    },
+    "corte_local": "2026-12-24T09:34:00-03:00",
+    "por_bucket": {
+      "2-Gestor": {
+        "antes": {
+          "sessoes": 26,
+          "input": 2332357,
+          "output": 383087,
+          "reasoning": 384653,
+          "cache_read": 39779845
+        },
+        "depois": {
+          "sessoes": 17,
+          "input": 1005689,
+          "output": 140467,
+          "reasoning": 149026,
+          "cache_read": 18638336
+        }
+      },
+      "2.3-Fiscal": {
+        "antes": {
+          "sessoes": 13,
+          "input": 1239463,
+          "output": 179397,
+          "reasoning": 182045,
+          "cache_read": 22879207
+        },
+        "depois": {
+          "sessoes": 0,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cache_read": 0
+        }
+      },
+      "2.1-IndustriesFlow": {
+        "antes": {
+          "sessoes": 1,
+          "input": 26700,
+          "output": 6505,
+          "reasoning": 1740,
+          "cache_read": 102912
+        },
+        "depois": {
+          "sessoes": 0,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cache_read": 0
+        }
+      },
+      "MacroHard-Todo(P-16)": {
+        "antes": {
+          "sessoes": 17,
+          "input": 1135512,
+          "output": 226459,
+          "reasoning": 249217,
+          "cache_read": 30671117
+        },
+        "depois": {
+          "sessoes": 0,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cache_read": 0
+        }
+      },
+      "Site-TechFinder(P-04)": {
+        "antes": {
+          "sessoes": 3,
+          "input": 582142,
+          "output": 107232,
+          "reasoning": 141353,
+          "cache_read": 25331456
+        },
+        "depois": {
+          "sessoes": 8,
+          "input": 526410,
+          "output": 86910,
+          "reasoning": 73700,
+          "cache_read": 14400640
+        }
+      },
+      "Plus-Plus-3D(P-17)": {
+        "antes": {
+          "sessoes": 1,
+          "input": 48528,
+          "output": 15395,
+          "reasoning": 8570,
+          "cache_read": 651264
+        },
+        "depois": {
+          "sessoes": 0,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cache_read": 0
+        }
+      },
+      "Curriculos(P-18)": {
+        "antes": {
+          "sessoes": 2,
+          "input": 397828,
+          "output": 83491,
+          "reasoning": 69984,
+          "cache_read": 14094336
+        },
+        "depois": {
+          "sessoes": 0,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cache_read": 0
+        }
+      },
+      "scratch/temp": {
+        "antes": {
+          "sessoes": 6,
+          "input": 468155,
+          "output": 46447,
+          "reasoning": 59264,
+          "cache_read": 6452992
+        },
+        "depois": {
+          "sessoes": 1,
+          "input": 10093,
+          "output": 595,
+          "reasoning": 170,
+          "cache_read": 34816
+        }
+      },
+      "outros": {
+        "antes": {
+          "sessoes": 10,
+          "input": 1374665,
+          "output": 320180,
+          "reasoning": 274042,
+          "cache_read": 67972489
+        },
+        "depois": {
+          "sessoes": 0,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cache_read": 0
+        }
+      }
+    },
+    "totais": {
+      "antes": {
+        "sessoes": 79,
+        "input": 7605350,
+        "output": 1368193,
+        "reasoning": 1370868,
+        "cache_read": 207935618
+      },
+      "depois": {
+        "sessoes": 26,
+        "input": 1542192,
+        "output": 227972,
+        "reasoning": 222896,
+        "cache_read": 33073792
+      }
+    }
+  },
+  "duplicadas_006": {
+    "perfil": "macrohard-p16",
+    "order_id": "IF-20261224-006",
+    "intervalo_local": {
+      "inicio": "2026-12-24T03:55:00-03:00",
+      "fim": "2026-12-24T06:15:00-03:00"
+    },
+    "sessoes": [
+      {
+        "id": "local-6edff68348db7125807fe1a49b4d877122493815a04493d1b6d0cbcd3db576ba",
+        "inicio_local": "2026-12-24T04:00:52-03:00",
+        "fim_local": "2026-12-24T05:10:46-03:00",
+        "msgs": 208,
+        "input": 186381,
+        "output": 66610,
+        "cache_read": 10410240,
+        "total_tokens": 10663231,
+        "end_reason": "ws_orphan_reap",
+        "tipo": "trabalho_real"
+      },
+      {
+        "id": "local-fa83e3d987bf37843f2585a89c32e78524cbc074005224cc900860fe50625632",
+        "inicio_local": "2026-12-24T04:15:57-03:00",
+        "fim_local": "2026-12-24T05:09:28-03:00",
+        "msgs": 160,
+        "input": 462315,
+        "output": 46555,
+        "cache_read": 6850432,
+        "total_tokens": 7359302,
+        "end_reason": "ws_orphan_reap",
+        "tipo": "duplicada"
+      },
+      {
+        "id": "local-24f5c22575e1cfd5c904e665223b734a5ba2670cff0827b703ee3e8fe97b0c2e",
+        "inicio_local": "2026-12-24T04:30:58-03:00",
+        "fim_local": "2026-12-24T05:10:13-03:00",
+        "msgs": 120,
+        "input": 121693,
+        "output": 28862,
+        "cache_read": 3234304,
+        "total_tokens": 3384859,
+        "end_reason": "ws_orphan_reap",
+        "tipo": "duplicada"
+      },
+      {
+        "id": "local-e86b801f2235e3f93035bc03fa28fa31288816b23fcd3b7b45a3a3a0527efc26",
+        "inicio_local": "2026-12-24T04:46:03-03:00",
+        "fim_local": "2026-12-24T05:20:37-03:00",
+        "msgs": 182,
+        "input": 172842,
+        "output": 61175,
+        "cache_read": 9673472,
+        "total_tokens": 9907489,
+        "end_reason": "ws_orphan_reap",
+        "tipo": "duplicada"
+      },
+      {
+        "id": "local-bba4c11bce4e1976c1fe9070af9a5c32064f4f42b14eac049a1b0269d8a16bfa",
+        "inicio_local": "2026-12-24T05:00:59-03:00",
+        "fim_local": "2026-12-24T05:18:08-03:00",
+        "msgs": 55,
+        "input": 153250,
+        "output": 16959,
+        "cache_read": 834816,
+        "total_tokens": 1005025,
+        "end_reason": "ws_orphan_reap",
+        "tipo": "duplicada"
+      },
+      {
+        "id": "local-29ec0d37ec513f5cf87af5058779487b04ac9ec516de8ef4721c5f6bfb576928",
+        "inicio_local": "2026-12-24T05:15:53-03:00",
+        "fim_local": "2026-12-24T05:27:36-03:00",
+        "msgs": 64,
+        "input": 68515,
+        "output": 17410,
+        "cache_read": 1179392,
+        "total_tokens": 1265317,
+        "end_reason": "ws_orphan_reap",
+        "tipo": "duplicada"
+      },
+      {
+        "id": "local-05db62e21796227690ab9839570d0ad9e930622b21a3e3525d87bee1c8a60169",
+        "inicio_local": "2026-12-24T05:30:52-03:00",
+        "fim_local": "2026-12-24T05:43:49-03:00",
+        "msgs": 58,
+        "input": 121750,
+        "output": 21586,
+        "cache_read": 1466880,
+        "total_tokens": 1610216,
+        "end_reason": "ws_orphan_reap",
+        "tipo": "duplicada"
+      },
+      {
+        "id": "local-5604bc7a2cde54ebe2d48defe950491273a551230b4ad7d0e25ffe5b88400fa6",
+        "inicio_local": "2026-12-24T05:45:51-03:00",
+        "fim_local": "2026-12-24T06:02:38-03:00",
+        "msgs": 91,
+        "input": 141095,
+        "output": 37306,
+        "cache_read": 3486976,
+        "total_tokens": 3665377,
+        "end_reason": "ws_orphan_reap",
+        "tipo": "duplicada"
+      },
+      {
+        "id": "local-2548277d49e44dd9f2edd717b89e19876f2a60a92331c3fa6846819dc7fed759",
+        "inicio_local": "2026-12-24T06:00:48-03:00",
+        "fim_local": "2026-12-24T06:09:26-03:00",
+        "msgs": 41,
+        "input": 52563,
+        "output": 7878,
+        "cache_read": 368640,
+        "total_tokens": 429081,
+        "end_reason": "ws_orphan_reap",
+        "tipo": "duplicada"
+      }
+    ],
+    "totais_duplicadas": {
+      "sessoes": 8,
+      "msgs": 771,
+      "input": 1294023,
+      "output": 237731,
+      "cache_read": 27094912,
+      "total_tokens": 28626666
+    },
+    "subtotal_tardias": {
+      "criterio": "inicio >= 2026-12-24T08:00:00Z",
+      "sessoes": 5,
+      "msgs": 309,
+      "input": 537173,
+      "output": 101139,
+      "cache_read": 7336704,
+      "total_tokens": 7975016
+    },
+    "opencode_mesmo_intervalo": {
+      "diretorio_bucket": "MacroHard-Todo(P-16)",
+      "sessoes": 4,
+      "sessoes_com_tokens": 2,
+      "sessoes_token_zero": 2,
+      "totais": {
+        "input": 76807,
+        "output": 15079,
+        "reasoning": 8730,
+        "cache_read": 1022464,
+        "total_tokens": 1114350
+      },
+      "linhas": [
+        {
+          "id": "ses_d59198505fferOKpGck4z8uOj3",
+          "inicio_local": "2026-12-24T04:14:13-03:00",
+          "titulo": null,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cache_read": 0,
+          "total_tokens": 0
+        },
+        {
+          "id": "ses_d59197ac2ffemfuGLHwUFXe5F1",
+          "inicio_local": "2026-12-24T04:14:14-03:00",
+          "titulo": "Merge v0.4.3-beta.2 e teste AltGr+W",
+          "input": 54666,
+          "output": 8503,
+          "reasoning": 4496,
+          "cache_read": 777728,
+          "total_tokens": 840897
+        },
+        {
+          "id": "ses_d58f00644ffexE2OK2lGKdMD5y",
+          "inicio_local": "2026-12-24T04:59:33-03:00",
+          "titulo": null,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cache_read": 0,
+          "total_tokens": 0
+        },
+        {
+          "id": "ses_d58eff770ffeKPEs0ryuHG7ID3",
+          "inicio_local": "2026-12-24T04:59:36-03:00",
+          "titulo": "Retomada da IF-20261224-006 após timeout",
+          "input": 22141,
+          "output": 6576,
+          "reasoning": 4234,
+          "cache_read": 244736,
+          "total_tokens": 273453
+        }
+      ]
+    }
+  },
+  "nao_medido": [
+    "Separar tokens de verificacao vs escrita de artefato dentro da mesma sessao: a fonte registra tokens por sessao, nao por tipo de acao.",
+    "Atribuir os commits GESTOR-P16 de 2026-12-24 07:59-08:10Z a uma das sessoes sobrepostas: a identidade e compartilhada e nao ha vinculo commit->sessao na fonte.",
+    "Custo em US$: 0 de 113 sessoes Hermes do periodo tem estimated_cost_usd > 0; actual_cost_usd preenchido em 0; cost_status={'None': 2, 'unknown': 111}; sem preco confiavel na fonte."
+  ]
+}

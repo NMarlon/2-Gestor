@@ -1,0 +1,30 @@
+[0/4] Snapshot de isolamento antes do teste
+  fiscal_log sha256=570ff371885aa6b3b219098025de612d271a00e25a8fdd8337e3a19e3f9a148b | estado-disparo real sha256=759973355bc93bd19409b4a9332508aa2b4b710c6bf65263d3150e856a711bcc | claims real itens=4
+[1/4] Fixture IF-20261224-901
+  registrar-ordem IF-20261224-901: exit 0 stdout='IF-20261224-901'
+[2/4] CASO A: 8 processos concorrentes para IF-20261224-901
+  proc 1: exit=2 stdout='disparo: IF-20261224-901 projeto=IF perfil=default pid=26864'
+  proc 2: exit=0 stdout='skip: disparo-em-andamento IF-20261224-901 pid=None'
+  proc 3: exit=0 stdout='skip: disparo-em-andamento IF-20261224-901 pid=None'
+  proc 4: exit=0 stdout='skip: disparo-em-andamento IF-20261224-901 pid=None'
+  proc 5: exit=0 stdout='skip: disparo-em-andamento IF-20261224-901 pid=None'
+  proc 6: exit=0 stdout='skip: disparo-em-andamento IF-20261224-901 pid=None'
+  proc 7: exit=0 stdout='skip: disparo-em-andamento IF-20261224-901 pid=26864'
+  proc 8: exit=0 stdout='skip: disparo-em-andamento IF-20261224-901 pid=26864'
+  observacao: 5 de 7 skips leram o claim antes do os.replace do pid e imprimiram pid=None; claim final tem pid=26864; 1 disparo apenas (trava atomica preservada)
+  CASO A: OK (1 disparo exit 2 pid=26864; 7 recusados exit 0 disparo-em-andamento; 1 claim; JSONL 1 disparo + 7 skip; sequencial skip)
+[3/4] CASO B: segunda fixture IF-20261224-902 no mesmo claims-dir
+  registrar-ordem IF-20261224-902: exit 0 stdout='IF-20261224-902'
+  proc B: exit=2 stdout='disparo: IF-20261224-902 projeto=IF perfil=default pid=22432'
+  CASO B: OK (IF-20261224-902 aceito exit 2 pid=22432; claim IF-20261224-902.json criado; claim 901 intacto)
+[4/4] ISOLAMENTO: conferindo fontes reais antes = depois
+  fiscal_log sha256=570ff371885aa6b3b219098025de612d271a00e25a8fdd8337e3a19e3f9a148b (inalterado; linhas=457)
+  estado-disparo real sha256=759973355bc93bd19409b4a9332508aa2b4b710c6bf65263d3150e856a711bcc (inalterado; linhas=147)
+  claims real: 4 itens (inalterado: ['IF-20261224-007.json', 'IF-20261224-008.json', 'IF-20261224-009.json', 'IF-20261224-014.json'])
+  arvores reais 2-Gestor / 2.3 - Fiscal / hermes/cron/output: 0 arquivos novos, 0 removidos, 0 alterados
+  ISOLAMENTO: OK
+
+RESUMO
+CASO A: OK (1 disparo exit 2 pid=26864; 7 recusados exit 0 com disparo-em-andamento; 1 claim; 1 disparo no JSONL; sequencial skip)
+CASO B: OK (IF-20261224-902 aceito exit 2 pid=22432; claim IF-20261224-902.json criado; claim 901 intacto)
+ISOLAMENTO: OK (fiscal sha256=570ff371885aa6b3b219098025de612d271a00e25a8fdd8337e3a19e3f9a148b; estado-disparo real sha256=759973355bc93bd19409b4a9332508aa2b4b710c6bf65263d3150e856a711bcc; claims real=4 itens; 0 arquivos novos fora do tmp)
