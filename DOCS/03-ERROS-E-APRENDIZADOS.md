@@ -1504,3 +1504,11 @@ O credencial do GitHub do NMarlon ja esta no Windows Credential Manager (`git:ht
 **Por que dói:** o clone parecer copiar o `.env` faz esquecer o passo; o perfil novo fica 401 até alguém rodar o script, e o erro é silencioso até a primeira chamada autenticada.
 
 **Regra:** após criar perfil de gestor novo, rodar sempre `python scripts\chave_mestra_gestores.py aplicar --perfil <nome>` e conferir `verificar --perfil <nome>` = `status=ok`; nunca colar chave à mão, nunca imprimir o valor. Documentado em `2.1 - Industries Flow\DOCS\PONTE-API-PERFIL.md` e `2-Gestor\DOCS\07-GESTORES.md`.
+
+## E-079 — Relato v1 registrado com 8010 caracteres (10 acima do teto) porque a validação imprimiu a lista e saiu 0 (2026-12-25)
+
+**O que aconteceu:** na IF-20261225-001 o gestor validou o relato com `python -c "... print(len(t), f.problemas_formato_relato(t, '<oid>'))"`; a saída foi `8010 ['8010 caracteres > 8000']`, mas o `python -c` não retornou erro e o `&&` seguiu: o relato foi commitado e registrado (seq 436, sha `52729978e750`) com 8010 caracteres. O Fiscal apontaria F5 leve, que no projeto IF vira grave/pausa por reincidência; o relato registrado não pode ser editado (F5 compara sha). A ordem registrou `excecao --regra F5 --escopo IF-20261225-001` com o motivo medido (base: "quebra apontada não pausa", instrução da própria ordem), o veredito saiu com a exceção aplicada e o adendo registrou o achado.
+
+**Por que dói:** 10 caracteres viram F5; em IF a reincidência escala para grave+pausa, e corrigir o arquivo depois quebra o sha registrado (F5 de novo).
+
+**Regra:** antes de commitar/registrar relato, rodar o validador exigindo exit diferente de zero quando a lista não estiver vazia — ex.: `python -c "import sys; sys.path.insert(0, r'C:\MarlonScripts\2.3 - Fiscal\scripts'); import fiscal as f; t=open(r'<relato>', encoding='utf-8').read(); p=f.problemas_formato_relato(t, '<order_id>'); print(len(t), p); raise SystemExit(1 if p else 0)"` — e mirar <= 7.800 caracteres para folga.
