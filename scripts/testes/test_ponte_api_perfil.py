@@ -44,6 +44,7 @@ class Estado:
         self.sessoes = {}
         self.contador = 0
         self.requests = []
+        self.falha_get_sessions = None
 
     def add_perfil(self, nome, chave, auto_status="running"):
         self.perfis[nome] = {"key": chave, "auto_status": auto_status}
@@ -169,6 +170,28 @@ class Stub:
                 if resto == "/v1/models":
                     self._responder(200, {"data": [{"id": "stub-model"}]})
                     return
+                if resto == "/api/sessions":
+                    if st.falha_get_sessions:
+                        self._responder(
+                            int(st.falha_get_sessions),
+                            {"error": {"message": "falha simulada em sessions"}},
+                        )
+                        return
+                    qs = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+                    titulo = (qs.get("title") or [None])[0]
+                    try:
+                        limite = int((qs.get("limit") or ["100"])[0])
+                    except ValueError:
+                        limite = 100
+                    with st.lock:
+                        itens = [
+                            {"object": "hermes.session", "id": sid, "title": s.get("title")}
+                            for sid, s in st.sessoes.items()
+                            if s.get("perfil") == perfil
+                            and (titulo is None or s.get("title") == titulo)
+                        ]
+                    self._responder(200, {"object": "list", "data": itens[:limite]})
+                    return
                 if resto.startswith("/v1/runs/"):
                     rid = resto[len("/v1/runs/"):]
                     with st.lock:
@@ -236,8 +259,17 @@ class Stub:
                     corpo = corpo if isinstance(corpo, dict) else {}
                     with st.lock:
                         sid = st.novo_id("api_sess")
-                        st.sessoes[sid] = {"title": corpo.get("title")}
-                    self._responder(200, {"session": {"id": sid, "title": corpo.get("title")}})
+                        st.sessoes[sid] = {
+                            "title": corpo.get("title"),
+                            "perfil": perfil,
+                        }
+                    self._responder(
+                        201,
+                        {
+                            "object": "hermes.session",
+                            "session": {"id": sid, "title": corpo.get("title")},
+                        },
+                    )
                     return
                 self._responder(404, {"error": {"message": "not found"}})
 
@@ -518,11 +550,19 @@ class TestPonteApiPerfil(unittest.TestCase):
         self.assertEqual(stops[0]["path"], "/p/perfil-alfa/v1/runs/%s/stop" % rid_antigo)
         self.assertEqual(self.estado.runs[rid_antigo]["status"], "cancelled")
 
-        # sessao nova criada
-        sessoes = self.estado.reqs("POST", "/api/sessions")
+        # sessao nova criada (a sessao Gestor persistente do despacho e outra)
+        sessoes = [
+            s
+            for s in self.estado.reqs("POST", "/api/sessions")
+            if str((s["body"] or {}).get("title") or "").startswith("Contingencia")
+        ]
         self.assertEqual(len(sessoes), 1)
         self.assertEqual(sessoes[0]["body"]["title"], "Contingencia IF-TEST-A")
-        sids_criados = [sid for sid in self.estado.sessoes.keys()]
+        sids_criados = [
+            sid
+            for sid, s in self.estado.sessoes.items()
+            if str(s.get("title") or "").startswith("Contingencia")
+        ]
         self.assertEqual(len(sids_criados), 1)
         sid_novo = sids_criados[0]
 
@@ -666,6 +706,105 @@ class TestPonteApiPerfil(unittest.TestCase):
         stx = self.cli("status", "--order", "IF-NAO-EXISTE")
         self.assertEqual(stx.returncode, 0, stx.stdout + stx.stderr)
         self.assertEqual(self.ler_bytes_registro(), antes)
+
+
+    # 11 -----------------------------------------------------------------------
+    def test_sessao_persistente_reusa_mesmo_session_id_no_mesmo_perfil(self):
+        self.estado.perfis["perfil-alfa"]["auto_status"] = "completed"
+        r1 = self.despachar("IF-TEST-A", "perfil-alfa", "P-AA", "primeira ordem")
+        self.assertEqual(r1.returncode, 0, r1.stdout + r1.stderr)
+        r2 = self.despachar("IF-TEST-B", "perfil-alfa", "P-AA", "segunda ordem")
+        self.assertEqual(r2.returncode, 0, r2.stdout + r2.stderr)
+
+        evs = self.ler_eventos()
+        desp_a = next(e for e in evs if e["order_id"] == "IF-TEST-A" and e["evento"] == "despacho")
+        desp_b = next(e for e in evs if e["order_id"] == "IF-TEST-B" and e["evento"] == "despacho")
+        self.assertTrue(desp_a["session_id"])
+        self.assertEqual(desp_a["session_id"], desp_b["session_id"])
+
+        runs = self.estado.posts("/v1/runs")
+        self.assertEqual(len(runs), 2)
+        self.assertEqual(runs[0]["body"].get("session_id"), desp_a["session_id"])
+        self.assertEqual(runs[1]["body"].get("session_id"), desp_a["session_id"])
+
+        criadas = [
+            s
+            for s in self.estado.reqs("POST", "/api/sessions")
+            if s["path"] == "/p/perfil-alfa/api/sessions" and s["body"].get("title") == "Gestor"
+        ]
+        self.assertEqual(len(criadas), 1)
+        gestor = [
+            sid
+            for sid, s in self.estado.sessoes.items()
+            if s.get("perfil") == "perfil-alfa" and s.get("title") == "Gestor"
+        ]
+        self.assertEqual(len(gestor), 1)
+        self.assertEqual(gestor[0], desp_a["session_id"])
+        gets = self.estado.reqs("GET", "/api/sessions")
+        self.assertEqual(len(gets), 2)
+        qs = urllib.parse.parse_qs(gets[0]["query"])
+        self.assertEqual(qs.get("title"), ["Gestor"])
+
+    # 12 -----------------------------------------------------------------------
+    def test_dois_perfis_sessoes_gestor_distintas(self):
+        self.estado.perfis["perfil-alfa"]["auto_status"] = "completed"
+        self.estado.perfis["perfil-beta"]["auto_status"] = "completed"
+        r1 = self.despachar("IF-TEST-A", "perfil-alfa", "P-AA", "ordem alfa")
+        self.assertEqual(r1.returncode, 0, r1.stdout + r1.stderr)
+        r2 = self.despachar("IF-TEST-B", "perfil-beta", "P-BB", "ordem beta")
+        self.assertEqual(r2.returncode, 0, r2.stdout + r2.stderr)
+
+        evs = self.ler_eventos()
+        desp_a = next(e for e in evs if e["order_id"] == "IF-TEST-A" and e["evento"] == "despacho")
+        desp_b = next(e for e in evs if e["order_id"] == "IF-TEST-B" and e["evento"] == "despacho")
+        self.assertNotEqual(desp_a["session_id"], desp_b["session_id"])
+        gestor_alfa = [
+            sid
+            for sid, s in self.estado.sessoes.items()
+            if s.get("perfil") == "perfil-alfa" and s.get("title") == "Gestor"
+        ]
+        gestor_beta = [
+            sid
+            for sid, s in self.estado.sessoes.items()
+            if s.get("perfil") == "perfil-beta" and s.get("title") == "Gestor"
+        ]
+        self.assertEqual(gestor_alfa, [desp_a["session_id"]])
+        self.assertEqual(gestor_beta, [desp_b["session_id"]])
+        criadas = [
+            s
+            for s in self.estado.reqs("POST", "/api/sessions")
+            if (s["body"] or {}).get("title") == "Gestor"
+        ]
+        self.assertEqual(len(criadas), 2)
+
+    # 13 -----------------------------------------------------------------------
+    def test_post_v1_runs_corpo_contem_session_id(self):
+        self.estado.perfis["perfil-alfa"]["auto_status"] = "completed"
+        r = self.despachar("IF-TEST-A", "perfil-alfa", "P-AA", "texto com sessao")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        runs = self.estado.posts("/v1/runs")
+        self.assertEqual(len(runs), 1)
+        corpo = runs[0]["body"]
+        self.assertIn("session_id", corpo)
+        self.assertTrue(str(corpo["session_id"]).strip())
+        self.assertEqual(corpo["input"], "texto com sessao")
+        self.assertEqual(runs[0]["headers"].get("idempotency-key"), "IF-TEST-A")
+
+    # 14 -----------------------------------------------------------------------
+    def test_falha_get_api_sessions_fail_closed_sem_post_nem_evento(self):
+        self.estado.falha_get_sessions = 500
+        r = self.despachar("IF-TEST-FALHA", "perfil-alfa", "P-AA", "nao deve sair")
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("GET /api/sessions", r.stdout)
+        self.assertEqual(self.estado.posts("/v1/runs"), [])
+        self.assertEqual(self.estado.posts("/api/sessions"), [])
+        self.assertFalse(
+            any(
+                e.get("order_id") == "IF-TEST-FALHA" and e.get("evento") == "despacho"
+                for e in self.ler_eventos()
+            )
+        )
+        self.assertFalse(os.path.exists(self.registro))
 
 
 if __name__ == "__main__":

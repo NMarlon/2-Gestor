@@ -3,6 +3,11 @@
 
 Fala com o gateway do Hermes em /p/<perfil>/... usando a API_SERVER_KEY do proprio
 perfil (arquivo <hermes-home>/profiles/<perfil>/.env). Nunca imprime chave.
+Desde IF-20261225-001 os perfis de gestor compartilham a chave unica (a chave-mestra
+do perfil default; ver chave_mestra_gestores.py).
+O despacho usa uma sessao persistente por perfil titulada "Gestor" (GET/POST
+/p/<perfil>/api/sessions; o session_id vai no POST /v1/runs) — uma sessao viva por
+gestor; contingencia continua criando sessao nova propria.
 
 Subcomandos:
   despachar    --order <id> --perfil <perfil> --projeto <P> (--mensagem <txt> | --arquivo <path>)
@@ -31,12 +36,14 @@ import os
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from typing import Any
 
 TERMINAIS = {"completed", "failed", "cancelled", "interrupted"}
 TIMEOUT_PADRAO = 30.0
 LIMITE_MIN_PADRAO = 20.0
+TITULO_SESSAO = "Gestor"
 
 _SEGREDOS: list[str] = []
 
@@ -275,6 +282,66 @@ def get_run(base_url: str, perfil: str, chave: str, run_id: str, timeout: float)
     return r.dados
 
 
+def _listar_sessoes(dados: Any) -> list[Any]:
+    if isinstance(dados, list):
+        return dados
+    if isinstance(dados, dict):
+        for campo in ("data", "sessions"):
+            lista = dados.get(campo)
+            if isinstance(lista, list):
+                return lista
+    return []
+
+
+def _extrair_id_sessao_criada(dados: Any) -> str:
+    if isinstance(dados, dict):
+        sess = dados.get("session")
+        if isinstance(sess, dict):
+            sid = sess.get("id") or sess.get("session_id")
+            if sid:
+                return str(sid)
+        sid = dados.get("session_id") or dados.get("id")
+        if sid:
+            return str(sid)
+    return ""
+
+
+def resolver_sessao_persistente(base_url: str, perfil: str, chave: str, timeout: float) -> str:
+    """Resolve (ou cria) a sessao persistente titulada TITULO_SESSAO do perfil."""
+    query = urllib.parse.urlencode({"title": TITULO_SESSAO, "limit": 10})
+    url_get = url_base(base_url, perfil, "api/sessions") + "?" + query
+    try:
+        resp = http_json("GET", url_get, chave=chave, timeout=timeout)
+    except Erro as exc:
+        raise Erro(f"perfil {perfil} GET /api/sessions: {exc}") from None
+    if resp.status != 200:
+        raise Erro(f"perfil {perfil} GET /api/sessions HTTP {resp.status}")
+    for item in _listar_sessoes(resp.dados):
+        if not isinstance(item, dict):
+            continue
+        if str(item.get("title") or "") != TITULO_SESSAO:
+            continue
+        sid = item.get("id") or item.get("session_id")
+        if sid:
+            return str(sid)
+    try:
+        resp_post = http_json(
+            "POST",
+            url_base(base_url, perfil, "api/sessions"),
+            chave=chave,
+            corpo={"title": TITULO_SESSAO},
+            timeout=timeout,
+        )
+    except Erro as exc:
+        raise Erro(f"perfil {perfil} POST /api/sessions: {exc}") from None
+    if resp_post.status not in (200, 201):
+        raise Erro(f"perfil {perfil} POST /api/sessions HTTP {resp_post.status}")
+    sid = _extrair_id_sessao_criada(resp_post.dados)
+    if not sid:
+        raise Erro(f"perfil {perfil} sem session.id ao criar sessao {TITULO_SESSAO}")
+    return sid
+
+
 # ---------------------------------------------------------------------------
 # registro JSONL
 # ---------------------------------------------------------------------------
@@ -489,6 +556,9 @@ def cmd_despachar(args: argparse.Namespace) -> int:
         print(f"simular: despacharia order={order_id} perfil={perfil}")
         return 0
 
+    # 4b) sessao persistente por perfil (titulo Gestor): uma sessao viva por gestor
+    sessao_id = resolver_sessao_persistente(args.base_url, perfil, chave, args.timeout)
+
     # 5) POST /p/<perfil>/v1/runs
     sha = sha256_texto(texto)
     inicio_dt = agora()
@@ -498,7 +568,7 @@ def cmd_despachar(args: argparse.Namespace) -> int:
             "POST",
             url_base(args.base_url, perfil, "v1/runs"),
             chave=chave,
-            corpo={"input": texto},
+            corpo={"input": texto, "session_id": sessao_id},
             cabecalhos={"Idempotency-Key": order_id},
             timeout=args.timeout,
         )
@@ -512,7 +582,7 @@ def cmd_despachar(args: argparse.Namespace) -> int:
         raise Erro(f"perfil {perfil} sem run_id na resposta do POST /v1/runs")
     run_id = str(run_id)
     status = str(dados.get("status") or "")
-    session_id = str(dados.get("session_id") or "")
+    session_id = str(dados.get("session_id") or sessao_id)
 
     # 6) GET do run para session_id/status
     try:
