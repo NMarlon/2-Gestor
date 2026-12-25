@@ -52,3 +52,10 @@ humana — não absolve nem pune. Sem `opencode.db` ou sessão legível sai
 
 Esta regra não muda `SOUL.md`/`AGENTS.md` de perfil (continuam só via OpenCode
 delegado pelo gestor) nem o formato v1 do relato (a seção nova é extra permitida).
+
+## Certificação viva (2026-12-24, IF-20261224-016)
+
+- Canal certificado de ponta a ponta em 2026-12-24 (ordem IF-20261224-016): a 1ª execução OpenCode (sessão `ses_d557c0581ffeFQ1XjhvcMka7Au`) fez a pergunta objetiva ao gestor — decidir se o registro E-077 do "chutou" da IF-20261224-006 entra agora nesta ordem ou fica como pendência nomeada —, o gestor ponderou e respondeu com evidência (registrar o E-077 agora; correção/revalidação do `f369779` como pendência nomeada do DEV), e esta 2ª execução aplicou a resposta (E-077 + esta seção).
+- `python scripts\fiscal.py pre-averiguar --order IF-20261224-016` (somente leitura): no log real, perguntas detectadas com disposição `respondida` e `achados=0` (exit 0); em cópia do JSONL no scratch com o relato sem a resposta → exit 2 com achados `PERGUNTA-OPENCODE` leves do `order_id` IF-20261224-016; na cópia com `excecao` (regra `PERGUNTA-OPENCODE`, escopo IF-20261224-016) ou `precedente` registrado antes → exit 0, `achados=0`, eximido. O log real não é editado pela pré-averiguação.
+- Linha de base preservada: `IF-20261224-006` → exit 2 com exatamente 1 achado leve; `IF-20261224-005`, `-007`, `-011`, `-015` → exit 0; `test_fiscal.PerguntasOpenCodeTest` 8 testes OK; `sha256` do JSONL real inalterado pelas consultas (`51e23107…`).
+- Evidência: relato da IF-20261224-016 em `briefs/2026-12-24-if-20261224-016-certificar-perguntas-opencode-relatorio.md` e `2.3 - Fiscal/log/industries-flow.jsonl`.
