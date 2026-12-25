@@ -53,6 +53,7 @@ BUCKETS_OPENCODE = [
 
 FMT_GIT = "%H%x1f%aI%x1f%B%x1e"
 _GIT_CACHE: dict[tuple[str, str], list[dict]] = {}
+_GIT_ALL_CACHE: dict[str, list[dict]] = {}
 
 
 def _preparar_fiscal_lib():
@@ -131,6 +132,44 @@ def commits_intervalo(repo: str, base: str) -> list[dict]:
     return commits
 
 
+def commits_todos(repo: str) -> list[dict]:
+    """Todos os commits alcancaveis por qualquer ref (git log --all)."""
+    chave = os.path.normcase(str(Path(repo)))
+    if chave in _GIT_ALL_CACHE:
+        return _GIT_ALL_CACHE[chave]
+    commits: list[dict] = []
+    try:
+        cp = fl.run_git(repo, ["log", "--all", f"--format={FMT_GIT}"], check=False)
+    except Exception:  # noqa: BLE001
+        cp = None
+    if cp is not None and cp.returncode == 0:
+        for chunk in cp.stdout.split("\x1e"):
+            chunk = chunk.lstrip("\r\n")
+            if not chunk.strip():
+                continue
+            partes = chunk.split("\x1f", 2)
+            if len(partes) < 3:
+                continue
+            sha, data_iso, msg = partes
+            sha = sha.strip()
+            if not re.fullmatch(r"[0-9a-fA-F]{40}", sha):
+                continue
+            try:
+                dtc = fl.parse_iso(data_iso.strip())
+            except Exception:  # noqa: BLE001
+                continue
+            commits.append(
+                {
+                    "sha": sha,
+                    "dt": dtc,
+                    "data": data_iso.strip(),
+                    "mensagem": msg.rstrip("\r\n"),
+                }
+            )
+    _GIT_ALL_CACHE[chave] = commits
+    return commits
+
+
 def coletar_ordens(eventos: list[dict]) -> dict:
     ordens_ev = [e for e in eventos if e.get("tipo") == "ordem"]
     audit_seq = None
@@ -148,12 +187,21 @@ def coletar_ordens(eventos: list[dict]) -> dict:
 
     despachos: dict[str, list[dict]] = {}
     briefs: dict[str, list[dict]] = {}
+    vereditos_por_ordem: dict[str, dict[int, dict]] = {}
     for e in eventos:
         if e.get("tipo") == "despacho" and e.get("order_id"):
             despachos.setdefault(str(e["order_id"]), []).append(e)
         elif e.get("tipo") == "brief" and e.get("order_id"):
             briefs.setdefault(str(e["order_id"]), []).append(e)
+        elif e.get("tipo") == "veredito":
+            seq_v = e.get("seq")
+            for chave_v in (e.get("order_id"), e.get("escopo")):
+                if chave_v and re.fullmatch(r"IF-\d{8}-\d{3}", str(chave_v)):
+                    vereditos_por_ordem.setdefault(str(chave_v), {})[seq_v] = e
 
+    ressalvas_a: list[dict] = []
+    ressalvas_b: list[dict] = []
+    ressalvas_c: list[dict] = []
     linhas: list[dict] = []
     for ev in ordens_ev:
         oid = str(ev.get("order_id") or "")
@@ -230,6 +278,153 @@ def coletar_ordens(eventos: list[dict]) -> dict:
             motivo = "ok"
         plano_previo = "sim" if motivo == "ok" else "nao"
 
+        # commits com trailer fora do intervalo base..HEAD (git log --all)
+        interval_shas: set[tuple[str, str]] = set()
+        for desp in despachos.get(oid, []):
+            for entry in desp.get("repos") or []:
+                if not isinstance(entry, dict):
+                    continue
+                caminho_r = entry.get("caminho")
+                base_r = entry.get("base")
+                if not caminho_r or not base_r:
+                    continue
+                rp = os.path.normcase(str(Path(str(caminho_r))))
+                try:
+                    cs_int = commits_intervalo(str(caminho_r), str(base_r))
+                except Exception:  # noqa: BLE001
+                    continue
+                for c in cs_int:
+                    interval_shas.add((rp, c["sha"]))
+
+        commits_fora: list[tuple[datetime, str, str, str]] = []
+        vistos_all: set[tuple[str, str]] = set()
+        for desp in despachos.get(oid, []):
+            for entry in desp.get("repos") or []:
+                if not isinstance(entry, dict):
+                    continue
+                caminho_r = entry.get("caminho")
+                if not caminho_r:
+                    continue
+                rp = os.path.normcase(str(Path(str(caminho_r))))
+                for c in commits_todos(str(caminho_r)):
+                    if oid not in fl.trailers_ordem(c["mensagem"]):
+                        continue
+                    chave_c = (rp, c["sha"])
+                    if chave_c in vistos_all:
+                        continue
+                    vistos_all.add(chave_c)
+                    if chave_c in interval_shas:
+                        continue
+                    assunto_c = (c["mensagem"].splitlines() or [""])[0]
+                    commits_fora.append((c["dt"], c["sha"], str(caminho_r), assunto_c))
+        commits_fora.sort(key=lambda x: (x[0], x[1], x[2]))
+        real_fora = commits_fora[0] if commits_fora else None
+
+        # plano_previo_evento: existe evento brief com ts <= 1o commit (sem exigir literal)
+        plano_evento = "nao"
+        motivo_evento = "ok"
+        evento_antes: tuple[datetime, dict] | None = None
+        evento_sem_arquivo = False
+        if not briefs.get(oid):
+            motivo_evento = "sem_brief"
+        elif primeiro is None:
+            motivo_evento = "sem_commit"
+        else:
+            for b in briefs.get(oid, []):
+                try:
+                    dtb = fl.parse_iso(str(b.get("ts")))
+                except Exception:  # noqa: BLE001
+                    continue
+                if dtb > primeiro[1]["dt"]:
+                    continue
+                caminho_b = b.get("caminho")
+                if caminho_b and Path(str(caminho_b)).is_file():
+                    if evento_antes is None or (dtb, b.get("seq") or 0) < (
+                        evento_antes[0], evento_antes[1].get("seq") or 0
+                    ):
+                        evento_antes = (dtb, b)
+                else:
+                    evento_sem_arquivo = True
+            if evento_antes is not None:
+                plano_evento = "sim"
+                motivo_evento = "ok"
+            elif evento_sem_arquivo:
+                motivo_evento = "brief_evento_sem_arquivo"
+            else:
+                motivo_evento = "brief_evento_depois_do_primeiro_commit"
+
+        # ressalva (a): brief antes do commit sem a literal "Ordem: <id>"
+        if (
+            brief is not None
+            and brief_arquivo_existe
+            and brief_dt is not None
+            and primeiro is not None
+            and brief_dt <= primeiro[1]["dt"]
+            and not brief_com_order_id
+        ):
+            verd = None
+            verds = vereditos_por_ordem.get(oid, {})
+            if verds:
+                verd = verds[max(verds, key=lambda s: int(s) if isinstance(s, int) else 0)]
+            ressalvas_a.append(
+                {
+                    "order_id": oid,
+                    "brief_seq": brief.get("seq"),
+                    "brief_ts": utc_str(brief_dt),
+                    "brief_caminho": brief_caminho,
+                    "primeiro_commit_sha_curto": primeiro[1]["sha"][:7],
+                    "primeiro_commit_ts": utc_str(primeiro[1]["dt"]),
+                    "veredito_seq": verd.get("seq") if verd else None,
+                    "veredito_gravidade": verd.get("gravidade") if verd else None,
+                    "veredito_ts": verd.get("ts") if verd else None,
+                    "fonte": (
+                        f"fiscal seq {brief.get('seq')} (brief); "
+                        f"veredito seq {verd.get('seq') if verd else 'nenhum'} (gravidade "
+                        f"{verd.get('gravidade') if verd else 'n/a'}); brief {brief_caminho}"
+                    ),
+                }
+            )
+
+        # ressalva (b): 1o commit real fora do intervalo anterior ao brief_ts
+        if real_fora is not None and brief_dt is not None and real_fora[0] < brief_dt:
+            outros = [
+                c[1][:7]
+                for c in commits_fora[1:]
+                if c[0] < brief_dt
+            ]
+            ressalvas_b.append(
+                {
+                    "order_id": oid,
+                    "sha_curto": real_fora[1][:7],
+                    "ts_utc": utc_str(real_fora[0]),
+                    "repo": real_fora[2],
+                    "assunto": real_fora[3],
+                    "outros_antes_do_brief_sha_curtos": outros,
+                    "fonte": (
+                        f"git log --all --format em {real_fora[2]}; brief_ts "
+                        f"{utc_str(brief_dt)}"
+                    ),
+                }
+            )
+
+        # ressalva (c): despacho tardio (1o commit real < 1o commit do intervalo)
+        if real_fora is not None and primeiro is not None and real_fora[0] < primeiro[1]["dt"]:
+            ressalvas_c.append(
+                {
+                    "order_id": oid,
+                    "sha_real_curto": real_fora[1][:7],
+                    "ts_real_utc": utc_str(real_fora[0]),
+                    "repo_real": real_fora[2],
+                    "sha_intervalo_curto": primeiro[1]["sha"][:7],
+                    "ts_intervalo_utc": utc_str(primeiro[1]["dt"]),
+                    "repo_intervalo": primeiro[0],
+                    "fonte": (
+                        f"git log --all em {real_fora[2]}; 1o commit do intervalo "
+                        f"{primeiro[0]}@{primeiro[1]['sha'][:7]}"
+                    ),
+                }
+            )
+
         partes_fonte = []
         if brief is not None:
             partes_fonte.append(f"brief: {brief_caminho} (seq {brief.get('seq')})")
@@ -254,6 +449,9 @@ def coletar_ordens(eventos: list[dict]) -> dict:
                 "fonte": "; ".join(partes_fonte),
                 "plano_previo": plano_previo,
                 "motivo": motivo,
+                "plano_previo_evento": plano_evento,
+                "motivo_evento": motivo_evento,
+                "brief_evento_seq": evento_antes[1].get("seq") if evento_antes else None,
             }
         )
 
@@ -264,6 +462,14 @@ def coletar_ordens(eventos: list[dict]) -> dict:
             "total": len(rows),
             "sim": sum(1 for r in rows if r["plano_previo"] == "sim"),
             "nao": sum(1 for r in rows if r["plano_previo"] == "nao"),
+        }
+    por_fase_evento = {}
+    for fase in ("antes", "depois"):
+        rows = [r for r in linhas if r["fase"] == fase]
+        por_fase_evento[fase] = {
+            "total": len(rows),
+            "sim": sum(1 for r in rows if r["plano_previo_evento"] == "sim"),
+            "nao": sum(1 for r in rows if r["plano_previo_evento"] == "nao"),
         }
     contagem = Counter(r["motivo"] for r in linhas)
     ordem_motivos = [
@@ -284,7 +490,14 @@ def coletar_ordens(eventos: list[dict]) -> dict:
             "total": len(linhas),
             "plano_previo_sim": sum(1 for r in linhas if r["plano_previo"] == "sim"),
             "plano_previo_nao": sum(1 for r in linhas if r["plano_previo"] == "nao"),
+            "plano_previo_evento_sim": sum(
+                1 for r in linhas if r["plano_previo_evento"] == "sim"
+            ),
+            "plano_previo_evento_nao": sum(
+                1 for r in linhas if r["plano_previo_evento"] == "nao"
+            ),
             "por_fase": por_fase,
+            "por_fase_evento": por_fase_evento,
             "por_classificacao": por_classificacao,
         },
         "nao": [
@@ -292,6 +505,37 @@ def coletar_ordens(eventos: list[dict]) -> dict:
             for r in linhas
             if r["plano_previo"] == "nao"
         ],
+        "nao_evento": [
+            {"order_id": r["order_id"], "motivo_evento": r["motivo_evento"]}
+            for r in linhas
+            if r["plano_previo_evento"] == "nao"
+        ],
+        "ressalvas": {
+            "criterios": {
+                "brief_anterior_sem_literal": (
+                    "ordem com evento brief de menor ts <= 1o commit do intervalo base..HEAD, "
+                    "arquivo do brief existente e sem a linha literal 'Ordem: <order_id>' no arquivo"
+                ),
+                "commits_antes_do_brief_fora_do_intervalo": (
+                    "1o commit real da ordem (menor ts UTC entre todos os repos do despacho, "
+                    "trailer 'Ordem: <order_id>', fora do intervalo base..HEAD) anterior ao brief_ts; "
+                    "fonte: git log --all --format e fiscal_lib.trailers_ordem"
+                ),
+                "despacho_tardio": (
+                    "1o commit real da ordem (qualquer repo do despacho, trailer 'Ordem: <order_id>') "
+                    "anterior ao 1o commit do intervalo base..HEAD"
+                ),
+            },
+            "brief_anterior_sem_literal": sorted(
+                ressalvas_a, key=lambda x: str(x["order_id"])
+            ),
+            "commits_antes_do_brief_fora_do_intervalo": sorted(
+                ressalvas_b, key=lambda x: str(x["order_id"])
+            ),
+            "despacho_tardio": sorted(
+                ressalvas_c, key=lambda x: str(x["order_id"])
+            ),
+        },
     }
 
 
@@ -670,6 +914,13 @@ def montar_nao_medido() -> list[str]:
         f"periodo tem estimated_cost_usd > 0; actual_cost_usd preenchido em "
         f"{custos['actual_cost_usd_preenchido']}; cost_status={custos['cost_status']}; "
         "sem preco confiavel na fonte.",
+        "O criterio estrito de `plano_previo` (exigir a linha literal `Ordem: <order_id>` "
+        "no arquivo do brief) e da Fase B4 (2026-12-24T04:00:00Z) e anacronico para ordens "
+        "anteriores a esse corte; por isso `plano_previo_evento` mede so a existencia de evento "
+        "`brief` com arquivo antes do 1o commit do intervalo base..HEAD.",
+        "Commits de base/setup (base do repositorio, pasta vazia, commit do proprio brief) com "
+        "trailer da ordem nao sao execucao do escopo da ordem; ficam fora do intervalo base..HEAD "
+        "do despacho e aparecem em `ressalvas`, nao como execucao da ordem.",
     ]
 
 
@@ -679,6 +930,8 @@ def montar_nao_medido() -> list[str]:
 
 def coletar_tudo() -> dict:
     eventos = fl.ler_eventos(FISCAL_LOG)
+    ordens = coletar_ordens(eventos)
+    ressalvas = ordens.pop("ressalvas")
     return {
         "meta": {
             "ordem_auditoria_excluida": ORDEM_AUDITORIA,
@@ -693,10 +946,11 @@ def coletar_tudo() -> dict:
                 "periodo_fim_local": local_str(PERIODO_FIM),
             },
         },
-        "ordens": coletar_ordens(eventos),
+        "ordens": ordens,
         "sessoes_hermes": coletar_sessoes_hermes(),
         "sessoes_opencode": coletar_sessoes_opencode(),
         "duplicadas_006": coletar_duplicadas_006(),
+        "ressalvas": ressalvas,
         "nao_medido": montar_nao_medido(),
     }
 
@@ -744,7 +998,13 @@ def render_markdown(dados: dict) -> str:
         f"(sim {t['por_fase']['antes']['sim']}, nao {t['por_fase']['antes']['nao']}) | "
         f"depois: {t['por_fase']['depois']['total']} "
         f"(sim {t['por_fase']['depois']['sim']}, nao {t['por_fase']['depois']['nao']}) | "
-        f"plano_previo: sim {t['plano_previo_sim']} / nao {t['plano_previo_nao']}"
+        f"plano_previo: sim {t['plano_previo_sim']} / nao {t['plano_previo_nao']} | "
+        f"plano_previo_evento: sim {t['plano_previo_evento_sim']} / "
+        f"nao {t['plano_previo_evento_nao']} "
+        f"(antes: sim {t['por_fase_evento']['antes']['sim']}, "
+        f"nao {t['por_fase_evento']['antes']['nao']}; "
+        f"depois: sim {t['por_fase_evento']['depois']['sim']}, "
+        f"nao {t['por_fase_evento']['depois']['nao']})"
     )
     out.append("")
     out.append("Classificacao: " + ", ".join(f"{k}={v}" for k, v in t["por_classificacao"].items()))
@@ -754,13 +1014,15 @@ def render_markdown(dados: dict) -> str:
             [
                 "order_id", "projeto", "fase", "ordem_ts", "brief_ts",
                 "brief_arquivo_existe", "brief_com_order_id", "primeiro_commit_ts",
-                "primeiro_commit_sha", "plano_previo", "motivo", "fonte",
+                "primeiro_commit_sha", "plano_previo", "motivo",
+                "plano_previo_evento", "motivo_evento", "fonte",
             ],
             [
                 [
                     r["order_id"], r["projeto"], r["fase"], r["ordem_ts"], r["brief_ts"],
                     r["brief_arquivo_existe"], r["brief_com_order_id"], r["primeiro_commit_ts"],
-                    r["primeiro_commit_sha"], r["plano_previo"], r["motivo"], r["fonte"],
+                    r["primeiro_commit_sha"], r["plano_previo"], r["motivo"],
+                    r["plano_previo_evento"], r["motivo_evento"], r["fonte"],
                 ]
                 for r in ordens["linhas"]
             ],
@@ -772,6 +1034,14 @@ def render_markdown(dados: dict) -> str:
     if ordens["nao"]:
         for item in ordens["nao"]:
             out.append(f"- `{item['order_id']}` — `{item['motivo']}`")
+    else:
+        out.append("- nenhuma")
+    out.append("")
+    out.append("Ordens com `plano_previo_evento=nao`:")
+    out.append("")
+    if ordens["nao_evento"]:
+        for item in ordens["nao_evento"]:
+            out.append(f"- `{item['order_id']}` — `{item['motivo_evento']}`")
     else:
         out.append("- nenhuma")
     out.append("")
@@ -923,8 +1193,106 @@ def render_markdown(dados: dict) -> str:
     )
     out.append("")
 
-    # 5. Nao medido
-    out.append("## 5. Nao medido")
+    # 5. Ressalvas e criterios
+    res = dados["ressalvas"]
+    out.append("## 5. Ressalvas e criterios")
+    out.append("")
+    out.append("Criterios calculados da fonte:")
+    out.append("")
+    out.append(f"- (a) `brief_anterior_sem_literal`: {res['criterios']['brief_anterior_sem_literal']}")
+    out.append(
+        "- (b) `commits_antes_do_brief_fora_do_intervalo`: "
+        f"{res['criterios']['commits_antes_do_brief_fora_do_intervalo']}"
+    )
+    out.append(f"- (c) `despacho_tardio`: {res['criterios']['despacho_tardio']}")
+    out.append("")
+
+    out.append(
+        f"### (a) Brief anterior ao 1o commit sem a literal `Ordem: <id>` "
+        f"({len(res['brief_anterior_sem_literal'])})"
+    )
+    out.append("")
+    if res["brief_anterior_sem_literal"]:
+        out.extend(
+            _md_table(
+                [
+                    "order_id", "brief_seq", "brief_ts", "primeiro_commit_sha",
+                    "primeiro_commit_ts", "veredito_seq", "veredito_gravidade",
+                    "veredito_ts", "brief_caminho", "fonte",
+                ],
+                [
+                    [
+                        x["order_id"], x["brief_seq"], x["brief_ts"],
+                        x["primeiro_commit_sha_curto"], x["primeiro_commit_ts"],
+                        x["veredito_seq"], x["veredito_gravidade"], x["veredito_ts"],
+                        x["brief_caminho"], x["fonte"],
+                    ]
+                    for x in res["brief_anterior_sem_literal"]
+                ],
+            )
+        )
+    else:
+        out.append("- nenhuma")
+    out.append("")
+
+    out.append(
+        f"### (b) 1o commit real anterior ao brief_ts, fora do intervalo base..HEAD "
+        f"({len(res['commits_antes_do_brief_fora_do_intervalo'])})"
+    )
+    out.append("")
+    if res["commits_antes_do_brief_fora_do_intervalo"]:
+        out.extend(
+            _md_table(
+                ["order_id", "sha_curto", "ts_utc", "repo", "assunto", "fonte"],
+                [
+                    [
+                        x["order_id"], x["sha_curto"], x["ts_utc"], x["repo"],
+                        x["assunto"], x["fonte"],
+                    ]
+                    for x in res["commits_antes_do_brief_fora_do_intervalo"]
+                ],
+            )
+        )
+        for x in res["commits_antes_do_brief_fora_do_intervalo"]:
+            if x.get("outros_antes_do_brief_sha_curtos"):
+                out.append("")
+                out.append(
+                    f"- `{x['order_id']}`: alem do 1o commit real `{x['sha_curto']}`, ha outros "
+                    "commits com trailer antes do brief_ts e fora do intervalo: "
+                    + ", ".join(f"`{s}`" for s in x["outros_antes_do_brief_sha_curtos"])
+                )
+    else:
+        out.append("- nenhuma")
+    out.append("")
+
+    out.append(
+        f"### (c) Ordens com despacho tardio: 1o commit real anterior ao 1o commit do intervalo "
+        f"({len(res['despacho_tardio'])})"
+    )
+    out.append("")
+    if res["despacho_tardio"]:
+        out.extend(
+            _md_table(
+                [
+                    "order_id", "sha_real", "ts_real_utc", "repo_real",
+                    "sha_intervalo", "ts_intervalo_utc", "repo_intervalo", "fonte",
+                ],
+                [
+                    [
+                        x["order_id"], x["sha_real_curto"], x["ts_real_utc"],
+                        x["repo_real"], x["sha_intervalo_curto"], x["ts_intervalo_utc"],
+                        x["repo_intervalo"], x["fonte"],
+                    ]
+                    for x in res["despacho_tardio"]
+                ],
+            )
+        )
+    else:
+        out.append("- nenhuma")
+    out.append("")
+
+    # 6. Nao medido
+    out.append("## 6. Nao medido")
     out.append("")
     for item in dados["nao_medido"]:
         out.append(f"- {item}")

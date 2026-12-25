@@ -26,7 +26,10 @@
         "primeiro_commit_sha": "9abbdea2a80137b867685dde9d99da5184450350",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-21-if-20261221-001-fiscal-industries-flow.md (seq 3); commit: C:\\MarlonScripts\\2-Gestor@9abbdea2a80137b867685dde9d99da5184450350",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 3
       },
       {
         "order_id": "IF-20261221-002",
@@ -40,7 +43,10 @@
         "primeiro_commit_sha": "c38d926269ed8d84e44137610b36a7e73d14ceee",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-21-if-20261221-002-regras-soul-agents-cobranca-cadencia.md (seq 9); commit: C:\\MarlonScripts\\2-Gestor@c38d926269ed8d84e44137610b36a7e73d14ceee",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 9
       },
       {
         "order_id": "IF-20261221-003",
@@ -54,7 +60,10 @@
         "primeiro_commit_sha": "eeee5cb49070c224bee6f41cd3f4731ab1de6841",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-21-if-20261221-003-plano-correcao-f2-p13.md (seq 16); commit: C:\\MarlonScripts\\2-Gestor@eeee5cb49070c224bee6f41cd3f4731ab1de6841",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 16
       },
       {
         "order_id": "IF-20261221-004",
@@ -68,7 +77,10 @@
         "primeiro_commit_sha": "fef43662965602f9fc5e460c61ead2907e3badc4",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-21-if-20261221-004-fase2-correcao-f2.md (seq 22); commit: C:\\MarlonScripts\\2-Gestor@fef43662965602f9fc5e460c61ead2907e3badc4",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 22
       },
       {
         "order_id": "IF-20261221-005",
@@ -82,7 +94,10 @@
         "primeiro_commit_sha": "ac16c925a3313918856983f6f7ce41ec619f10c5",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-21-if-20261221-005-p09-extensao-abrir-desligar-baixar-dia.md (seq 30); commit: C:\\MarlonScripts\\2.3 - Fiscal@ac16c925a3313918856983f6f7ce41ec619f10c5",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 30
       },
       {
         "order_id": "IF-20261221-006",
@@ -96,7 +111,10 @@
         "primeiro_commit_sha": "ea01d4c17d0f09a1175e5eb135db36a9f160b47e",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-21-if-20261221-006-espelho-muse.md (seq 36); commit: C:\\MarlonScripts\\2-Gestor@ea01d4c17d0f09a1175e5eb135db36a9f160b47e",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 36
       },
       {
         "order_id": "IF-20261221-007",
@@ -110,7 +128,10 @@
         "primeiro_commit_sha": "ebbff932bded5a1171ff5acd32ed400e2ac4d7d2",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-21-if-20261221-007-certificado-em-lote.md (seq 50); commit: C:\\MarlonScripts\\2-Gestor@ebbff932bded5a1171ff5acd32ed400e2ac4d7d2",
         "plano_previo": "nao",
-        "motivo": "brief_depois_do_primeiro_commit"
+        "motivo": "brief_depois_do_primeiro_commit",
+        "plano_previo_evento": "nao",
+        "motivo_evento": "brief_evento_depois_do_primeiro_commit",
+        "brief_evento_seq": null
       },
       {
         "order_id": "IF-20261221-008",
@@ -124,7 +145,10 @@
         "primeiro_commit_sha": "d278cf0e95441766978053a1301a658c448a4336",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-21-if-20261221-008-curriculo-pdf-nmarlon.md (seq 44); commit: C:\\MarlonScripts\\2-Gestor@d278cf0e95441766978053a1301a658c448a4336",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 44
       },
       {
         "order_id": "IF-20261222-001",
@@ -138,7 +162,10 @@
         "primeiro_commit_sha": "1d21d65b96279baf624be1d650cd48654bfe13b9",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-22-if-20261222-001-otimizacao-industries-flow.md (seq 56); commit: C:\\MarlonScripts\\2-Gestor@1d21d65b96279baf624be1d650cd48654bfe13b9",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 56
       },
       {
         "order_id": "IF-20261222-002",
@@ -152,7 +179,10 @@
         "primeiro_commit_sha": "6fd531416296b98ed8cc86d0d53d719dac5f138e",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-22-if-20261222-002-correcao-f3-p04.md (seq 59); commit: C:\\MarlonScripts\\2-Gestor@6fd531416296b98ed8cc86d0d53d719dac5f138e",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 59
       },
       {
         "order_id": "IF-20261222-003",
@@ -166,7 +196,10 @@
         "primeiro_commit_sha": "086d2ff46422c324c842f55a299b7f6f5bbec6a5",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-22-p16-macrohard-todo.md (seq 65); commit: C:\\MarlonScripts\\2-Gestor@086d2ff46422c324c842f55a299b7f6f5bbec6a5",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 65
       },
       {
         "order_id": "IF-20261222-004",
@@ -180,7 +213,10 @@
         "primeiro_commit_sha": "a8ed1d58431110c64dc61cc06bfb01050ae6c615",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-22-p16-correcao-porta-8789.md (seq 71); commit: C:\\MarlonScripts\\2-Gestor@a8ed1d58431110c64dc61cc06bfb01050ae6c615",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 71
       },
       {
         "order_id": "IF-20261222-005",
@@ -194,7 +230,10 @@
         "primeiro_commit_sha": "8cad80dd7c16f750c1926d1068e5c9c237e266ba",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-22-if-20261222-005-trayprojects-icones-velocidade.md (seq 77); commit: C:\\MarlonScripts\\2-Gestor@8cad80dd7c16f750c1926d1068e5c9c237e266ba",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 77
       },
       {
         "order_id": "IF-20261222-006",
@@ -208,7 +247,10 @@
         "primeiro_commit_sha": "7f494423bdd9404b8caa62a9523b232a322d6164",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-22-plusplus3d-p17-nascimento-gestor.md (seq 83); commit: C:\\MarlonScripts\\2-Gestor@7f494423bdd9404b8caa62a9523b232a322d6164",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 83
       },
       {
         "order_id": "IF-20261222-007",
@@ -222,7 +264,10 @@
         "primeiro_commit_sha": "0fe19334e1c724ddeb5d24d3977db7a0bfe3caa8",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-22-modelos-free-primeiro-fallback.md (seq 89); commit: C:\\MarlonScripts\\2-Gestor@0fe19334e1c724ddeb5d24d3977db7a0bfe3caa8",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 89
       },
       {
         "order_id": "IF-20261222-008",
@@ -236,7 +281,10 @@
         "primeiro_commit_sha": "1cf4cc0929821e7ec4e6fd168a1b7959d4a30574",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-22-p16-webdav-hostgator.md (seq 97); commit: C:\\MarlonScripts\\2-Gestor@1cf4cc0929821e7ec4e6fd168a1b7959d4a30574",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 97
       },
       {
         "order_id": "IF-20261223-001",
@@ -250,7 +298,10 @@
         "primeiro_commit_sha": "92e3eaaf14cc62c78361c0c59b9c58b54d969708",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-23-escopo-por-ordem-fiscal.md (seq 110); commit: C:\\MarlonScripts\\2-Gestor@92e3eaaf14cc62c78361c0c59b9c58b54d969708",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 110
       },
       {
         "order_id": "IF-20261223-002",
@@ -264,7 +315,10 @@
         "primeiro_commit_sha": "51fb925f82f607630cb1f821595ab5af18da20e4",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-23-painel-industries-flow-ao-vivo.md (seq 120); commit: C:\\MarlonScripts\\2-Gestor@51fb925f82f607630cb1f821595ab5af18da20e4",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 120
       },
       {
         "order_id": "IF-20261223-003",
@@ -278,7 +332,10 @@
         "primeiro_commit_sha": "c56242cee264453a1ebcd5b3c87c722f88a1eb64",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-23-p16-sync-webdav-e-tarefas.md (seq 118); commit: C:\\MarlonScripts\\MacroHard-Todo@c56242cee264453a1ebcd5b3c87c722f88a1eb64",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 118
       },
       {
         "order_id": "IF-20261223-004",
@@ -292,7 +349,10 @@
         "primeiro_commit_sha": "207b2bad01cd39883050c25c00a1ddfd25f9be43",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-23-p16-parear-microsoft-macrohard-todo.md (seq 143); commit: C:\\MarlonScripts\\2-Gestor@207b2bad01cd39883050c25c00a1ddfd25f9be43",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 143
       },
       {
         "order_id": "IF-20261223-005",
@@ -306,7 +366,10 @@
         "primeiro_commit_sha": "5135741bcffb59fb0b5c6cf5fe1e6fe2a6b0fd46",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-23-p16-pareamento-completo-fantasmas.md (seq 150); commit: C:\\MarlonScripts\\2-Gestor@5135741bcffb59fb0b5c6cf5fe1e6fe2a6b0fd46",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 150
       },
       {
         "order_id": "IF-20261223-006",
@@ -320,7 +383,10 @@
         "primeiro_commit_sha": "d518ec27c29f5f23d4e56ce948440d5f5f367673",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-23-p16-agrupamentos-listas-e-696x376.md (seq 157); commit: C:\\MarlonScripts\\2-Gestor@d518ec27c29f5f23d4e56ce948440d5f5f367673",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 157
       },
       {
         "order_id": "IF-20261223-007",
@@ -334,7 +400,10 @@
         "primeiro_commit_sha": "dc9415cdd1c8dac696f9d951931511af80758378",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-23-if-20261223-007-aperfeicoamento-industries-flow.md (seq 167); commit: C:\\MarlonScripts\\2-Gestor@dc9415cdd1c8dac696f9d951931511af80758378",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 167
       },
       {
         "order_id": "IF-20261223-008",
@@ -348,7 +417,10 @@
         "primeiro_commit_sha": "a9ecc27c76e3fb86be5591124d3a3642d6fa981f",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-23-if-20261223-008-aposentar-gerentes.md (seq 174); commit: C:\\MarlonScripts\\2-Gestor@a9ecc27c76e3fb86be5591124d3a3642d6fa981f",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 174
       },
       {
         "order_id": "IF-20261223-009",
@@ -362,7 +434,10 @@
         "primeiro_commit_sha": "863c3f1509dbcdabb15a1dc77ae60aac9f40376b",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-23-if-20261223-009-cron-disparo.md (seq 182); commit: C:\\MarlonScripts\\2-Gestor@863c3f1509dbcdabb15a1dc77ae60aac9f40376b",
         "plano_previo": "nao",
-        "motivo": "brief_sem_order_id"
+        "motivo": "brief_sem_order_id",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 182
       },
       {
         "order_id": "IF-20261223-010",
@@ -376,7 +451,10 @@
         "primeiro_commit_sha": "a933d3e022f22c56b61722de74ed69e065aeafc0",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-23-if-20261223-010-painel-envio-automatico-duplicata.md (seq 277); commit: C:\\MarlonScripts\\2-Gestor@a933d3e022f22c56b61722de74ed69e065aeafc0",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 277
       },
       {
         "order_id": "IF-20261223-011",
@@ -390,7 +468,10 @@
         "primeiro_commit_sha": "4854608c10dc374b6f68998120b111e019739ed8",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-23-painel-if-envio-automatico.md (seq 186); commit: C:\\MarlonScripts\\2-Gestor@4854608c10dc374b6f68998120b111e019739ed8",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 186
       },
       {
         "order_id": "IF-20261223-012",
@@ -404,7 +485,10 @@
         "primeiro_commit_sha": "a086dfc346627a868b9cc9685f63688ac886d599",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-23-p16-tempo-livre-ctm.md (seq 201); commit: C:\\MarlonScripts\\2-Gestor@a086dfc346627a868b9cc9685f63688ac886d599",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 201
       },
       {
         "order_id": "IF-20261223-013",
@@ -418,7 +502,10 @@
         "primeiro_commit_sha": "6dd97cb5d6145c15250245915c94bb5b94f84d84",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-23-if-20261223-013-espelhar-pacote-continuidade.md (seq 204); commit: C:\\MarlonScripts\\2-Gestor@6dd97cb5d6145c15250245915c94bb5b94f84d84",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 204
       },
       {
         "order_id": "IF-20261223-014",
@@ -432,7 +519,10 @@
         "primeiro_commit_sha": "b8bfa2008605fbacf6ffbe5986f6b3fa823e1176",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-23-if-20261223-014-medidor-eficiencia-fiscal.md (seq 223); commit: C:\\MarlonScripts\\2-Gestor@b8bfa2008605fbacf6ffbe5986f6b3fa823e1176",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 223
       },
       {
         "order_id": "IF-20261223-015",
@@ -446,7 +536,10 @@
         "primeiro_commit_sha": "b68f6ee3b1d2265bbb7b132a7ddc4d784885d58d",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-23-if-20261223-015-despacho-por-evento.md (seq 230); commit: C:\\MarlonScripts\\2-Gestor@b68f6ee3b1d2265bbb7b132a7ddc4d784885d58d",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 230
       },
       {
         "order_id": "IF-20261223-016",
@@ -460,7 +553,10 @@
         "primeiro_commit_sha": "1559029861c70501ccd89576521b41885e1cd71e",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-23-if-20261223-016-cron-disparo-madrugada.md (seq 238); commit: C:\\MarlonScripts\\2-Gestor@1559029861c70501ccd89576521b41885e1cd71e",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 238
       },
       {
         "order_id": "IF-20261223-017",
@@ -474,7 +570,10 @@
         "primeiro_commit_sha": "dd0e792f4b161c04039c861de05b095d64b57118",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-23-if-20261223-017-ponte-api-perfil.md (seq 246); commit: C:\\MarlonScripts\\2-Gestor@dd0e792f4b161c04039c861de05b095d64b57118",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 246
       },
       {
         "order_id": "IF-20261223-018",
@@ -488,7 +587,10 @@
         "primeiro_commit_sha": "293bc782c7bafe433212c3285fbb9befa5440557",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-23-p16-techfinder-video-fundo.md (seq 249); commit: C:\\MarlonScripts\\2-Gestor@293bc782c7bafe433212c3285fbb9befa5440557",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 249
       },
       {
         "order_id": "IF-20261223-019",
@@ -502,7 +604,10 @@
         "primeiro_commit_sha": "2c9c28b352275c487bc526b9d500716e6a548861",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-23-if-20261223-019-cron-disparo-sem-teto.md (seq 260); commit: C:\\MarlonScripts\\2-Gestor@2c9c28b352275c487bc526b9d500716e6a548861",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 260
       },
       {
         "order_id": "IF-20261224-001",
@@ -516,7 +621,10 @@
         "primeiro_commit_sha": "ed5ad5adbe8306f9b4750d29037b3b06e6b4c26a",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-24-painel-fila-pendente-real.md (seq 293); commit: C:\\MarlonScripts\\2-Gestor@ed5ad5adbe8306f9b4750d29037b3b06e6b4c26a",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 293
       },
       {
         "order_id": "IF-20261224-002",
@@ -530,7 +638,10 @@
         "primeiro_commit_sha": "93b5381934133770437d0b9b504f7e7333e2bb0a",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-24-brief-minimo-relato-curto.md (seq 300); commit: C:\\MarlonScripts\\2-Gestor@93b5381934133770437d0b9b504f7e7333e2bb0a",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 300
       },
       {
         "order_id": "IF-20261224-003",
@@ -544,7 +655,10 @@
         "primeiro_commit_sha": "24f7386dd061f1691898383b0259d08f9c2e8a1d",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-24-if-20261224-003-auto-recuperacao-bloqueios.md (seq 307); commit: C:\\MarlonScripts\\2-Gestor@24f7386dd061f1691898383b0259d08f9c2e8a1d",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 307
       },
       {
         "order_id": "IF-20261224-004",
@@ -558,7 +672,10 @@
         "primeiro_commit_sha": "6f65974708e502bb1bd04efe6dafee2fb5be579f",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-24-if-20261224-004-fase-c-certificacao-eficiencia.md (seq 314); commit: C:\\MarlonScripts\\2-Gestor@6f65974708e502bb1bd04efe6dafee2fb5be579f",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 314
       },
       {
         "order_id": "IF-20261224-005",
@@ -572,7 +689,10 @@
         "primeiro_commit_sha": "05eb65033c3545a939a16d7a2afcc97fdba24318",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-24-p16-hostgator-app-sync-autostart.md (seq 320); commit: C:\\MarlonScripts\\MacroHard-Todo@05eb65033c3545a939a16d7a2afcc97fdba24318",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 320
       },
       {
         "order_id": "IF-20261224-006",
@@ -586,7 +706,10 @@
         "primeiro_commit_sha": "11bd1b0c706f3b1848aa28f984b9cd4273d7decf",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-24-p16-altgr-w-shortcuts-fix.md (seq 328); commit: C:\\MarlonScripts\\2-Gestor@11bd1b0c706f3b1848aa28f984b9cd4273d7decf",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 328
       },
       {
         "order_id": "IF-20261224-007",
@@ -600,7 +723,10 @@
         "primeiro_commit_sha": "fa481a9b685799bd86029d95fc3843a01550e5cc",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-24-if-20261224-007-p18-curriculos-info-gestor.md (seq 348); commit: C:\\MarlonScripts\\2-Gestor@fa481a9b685799bd86029d95fc3843a01550e5cc",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 348
       },
       {
         "order_id": "IF-20261224-008",
@@ -614,7 +740,10 @@
         "primeiro_commit_sha": "620dcbc6ca2a45f7f1f65fdb3f4cda6b1e641c0c",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-24-p16-coisas-ctm.md (seq 353); commit: C:\\MarlonScripts\\2-Gestor@620dcbc6ca2a45f7f1f65fdb3f4cda6b1e641c0c",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 353
       },
       {
         "order_id": "IF-20261224-009",
@@ -628,7 +757,10 @@
         "primeiro_commit_sha": "1cdb94b463e74b363f521fd36e0e69b1ea15b91d",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-24-p04-certificado-entrada-manual.md (seq 371); commit: C:\\MarlonScripts\\2-Gestor@1cdb94b463e74b363f521fd36e0e69b1ea15b91d",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 371
       },
       {
         "order_id": "IF-20261224-010",
@@ -642,7 +774,10 @@
         "primeiro_commit_sha": "7a21bad5fe0b784c0586175ef97cf2a4539256c4",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-24-if-20261224-010-cron-claim-atomico.md (seq 338); commit: C:\\MarlonScripts\\2-Gestor@7a21bad5fe0b784c0586175ef97cf2a4539256c4",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 338
       },
       {
         "order_id": "IF-20261224-011",
@@ -656,7 +791,10 @@
         "primeiro_commit_sha": "27ab3af8511679486919d0947257c0b5375743de",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-24-if-20261224-011-perguntas-opencode-gestor.md (seq 364); commit: C:\\MarlonScripts\\2-Gestor@27ab3af8511679486919d0947257c0b5375743de",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 364
       },
       {
         "order_id": "IF-20261224-012",
@@ -670,7 +808,10 @@
         "primeiro_commit_sha": "20d21da7ae820111a22e0fe45d05c53fa3a8bafa",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-24-ensinar-goal-opencode-gestores.md (seq 379); commit: C:\\MarlonScripts\\2-Gestor@20d21da7ae820111a22e0fe45d05c53fa3a8bafa",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 379
       },
       {
         "order_id": "IF-20261224-013",
@@ -684,7 +825,10 @@
         "primeiro_commit_sha": "7bd7d34aa92d0884bef08d6e04cf1982eac52b9f",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-24-todo-investigar-bugs-basicos.md (seq 387); commit: C:\\MarlonScripts\\2-Gestor@7bd7d34aa92d0884bef08d6e04cf1982eac52b9f",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 387
       },
       {
         "order_id": "IF-20261224-014",
@@ -698,7 +842,10 @@
         "primeiro_commit_sha": "02e3a837553a7c9a2adee0f2a68c3dc57947483c",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-24-painel-rodando-agora-transicao.md (seq 395); commit: C:\\MarlonScripts\\2-Gestor@02e3a837553a7c9a2adee0f2a68c3dc57947483c",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 395
       },
       {
         "order_id": "IF-20261224-015",
@@ -712,7 +859,10 @@
         "primeiro_commit_sha": "b1b5a810c25f514cd6c8fe431a41c4fccdc5e373",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-24-if-20261224-015-pacote-regras-painel-goal-perguntas.md (seq 403); commit: C:\\MarlonScripts\\2-Gestor@b1b5a810c25f514cd6c8fe431a41c4fccdc5e373",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 403
       },
       {
         "order_id": "IF-20261224-016",
@@ -726,7 +876,10 @@
         "primeiro_commit_sha": "f908fe60406c5495a9d5b83e63cb2641a593ff5a",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-24-if-20261224-016-certificar-perguntas-opencode.md (seq 411); commit: C:\\MarlonScripts\\2-Gestor@f908fe60406c5495a9d5b83e63cb2641a593ff5a",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 411
       },
       {
         "order_id": "IF-20261224-017",
@@ -740,7 +893,10 @@
         "primeiro_commit_sha": "352833b10ef6d8a79c2de733db2d3842a10b6b6c",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-24-if-20261224-017-painel-todos-caminhos-despacho.md (seq 419); commit: C:\\MarlonScripts\\2-Gestor@352833b10ef6d8a79c2de733db2d3842a10b6b6c",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 419
       },
       {
         "order_id": "IF-20261224-018",
@@ -754,7 +910,10 @@
         "primeiro_commit_sha": "8801b2430e1a276b02c50ac93cc1b8642b0aec28",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-24-if-20261224-018-regras-sessao-unica-planejar-antes.md (seq 427); commit: C:\\MarlonScripts\\2-Gestor@8801b2430e1a276b02c50ac93cc1b8642b0aec28",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 427
       },
       {
         "order_id": "IF-20261225-001",
@@ -768,7 +927,10 @@
         "primeiro_commit_sha": "fc88ffe674942dc05ca41bd84f85c011d043ba4b",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-25-chave-unica-gestores.md (seq 435); commit: C:\\MarlonScripts\\2-Gestor@fc88ffe674942dc05ca41bd84f85c011d043ba4b",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 435
       },
       {
         "order_id": "IF-20261225-002",
@@ -782,18 +944,35 @@
         "primeiro_commit_sha": "a8df2519448e9a55e0b74fecc22832949feb27ea",
         "fonte": "brief: C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-25-remotos-privados.md (seq 444); commit: C:\\MarlonScripts\\2-Gestor@a8df2519448e9a55e0b74fecc22832949feb27ea",
         "plano_previo": "sim",
-        "motivo": "ok"
+        "motivo": "ok",
+        "plano_previo_evento": "sim",
+        "motivo_evento": "ok",
+        "brief_evento_seq": 444
       }
     ],
     "totais": {
       "total": 55,
       "plano_previo_sim": 53,
       "plano_previo_nao": 2,
+      "plano_previo_evento_sim": 54,
+      "plano_previo_evento_nao": 1,
       "por_fase": {
         "antes": {
           "total": 45,
           "sim": 43,
           "nao": 2
+        },
+        "depois": {
+          "total": 10,
+          "sim": 10,
+          "nao": 0
+        }
+      },
+      "por_fase_evento": {
+        "antes": {
+          "total": 45,
+          "sim": 44,
+          "nao": 1
         },
         "depois": {
           "total": 10,
@@ -815,6 +994,12 @@
       {
         "order_id": "IF-20261223-009",
         "motivo": "brief_sem_order_id"
+      }
+    ],
+    "nao_evento": [
+      {
+        "order_id": "IF-20261221-007",
+        "motivo_evento": "brief_evento_depois_do_primeiro_commit"
       }
     ]
   },
@@ -1506,9 +1691,118 @@
       ]
     }
   },
+  "ressalvas": {
+    "criterios": {
+      "brief_anterior_sem_literal": "ordem com evento brief de menor ts <= 1o commit do intervalo base..HEAD, arquivo do brief existente e sem a linha literal 'Ordem: <order_id>' no arquivo",
+      "commits_antes_do_brief_fora_do_intervalo": "1o commit real da ordem (menor ts UTC entre todos os repos do despacho, trailer 'Ordem: <order_id>', fora do intervalo base..HEAD) anterior ao brief_ts; fonte: git log --all --format e fiscal_lib.trailers_ordem",
+      "despacho_tardio": "1o commit real da ordem (qualquer repo do despacho, trailer 'Ordem: <order_id>') anterior ao 1o commit do intervalo base..HEAD"
+    },
+    "brief_anterior_sem_literal": [
+      {
+        "order_id": "IF-20261223-009",
+        "brief_seq": 182,
+        "brief_ts": "2026-12-23T21:03:04Z",
+        "brief_caminho": "C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-23-if-20261223-009-cron-disparo.md",
+        "primeiro_commit_sha_curto": "863c3f1",
+        "primeiro_commit_ts": "2026-12-23T21:03:58Z",
+        "veredito_seq": 198,
+        "veredito_gravidade": "sem_achado",
+        "veredito_ts": "2026-12-23T21:46:34Z",
+        "fonte": "fiscal seq 182 (brief); veredito seq 198 (gravidade sem_achado); brief C:\\MarlonScripts\\2-Gestor\\briefs\\2026-12-23-if-20261223-009-cron-disparo.md"
+      }
+    ],
+    "commits_antes_do_brief_fora_do_intervalo": [
+      {
+        "order_id": "IF-20261221-001",
+        "sha_curto": "818de50",
+        "ts_utc": "2026-12-21T14:53:24Z",
+        "repo": "C:\\MarlonScripts\\2-Gestor",
+        "assunto": "GERENTE: brief do fiscal do Industries Flow (Fase 0) — ordem IF-20261221-001",
+        "outros_antes_do_brief_sha_curtos": [
+          "db526ff",
+          "75040ab",
+          "b39c9f3",
+          "d243076"
+        ],
+        "fonte": "git log --all --format em C:\\MarlonScripts\\2-Gestor; brief_ts 2026-12-21T15:29:17Z"
+      },
+      {
+        "order_id": "IF-20261222-006",
+        "sha_curto": "dfb1a9a",
+        "ts_utc": "2026-12-22T07:34:12Z",
+        "repo": "C:\\MarlonScripts\\Plus-Plus-3D",
+        "assunto": "GERENTE: P-17 Plus-Plus 3D — base do repositorio (pasta e .gitignore)",
+        "outros_antes_do_brief_sha_curtos": [],
+        "fonte": "git log --all --format em C:\\MarlonScripts\\Plus-Plus-3D; brief_ts 2026-12-22T07:35:12Z"
+      },
+      {
+        "order_id": "IF-20261225-002",
+        "sha_curto": "7fcd356",
+        "ts_utc": "2026-12-25T09:05:31Z",
+        "repo": "C:\\MarlonScripts\\AutoTech",
+        "assunto": "GERENTE: base do repositorio AutoTech (vazio)",
+        "outros_antes_do_brief_sha_curtos": [],
+        "fonte": "git log --all --format em C:\\MarlonScripts\\AutoTech; brief_ts 2026-12-25T09:07:14Z"
+      }
+    ],
+    "despacho_tardio": [
+      {
+        "order_id": "IF-20261221-001",
+        "sha_real_curto": "818de50",
+        "ts_real_utc": "2026-12-21T14:53:24Z",
+        "repo_real": "C:\\MarlonScripts\\2-Gestor",
+        "sha_intervalo_curto": "9abbdea",
+        "ts_intervalo_utc": "2026-12-24T02:06:43Z",
+        "repo_intervalo": "C:\\MarlonScripts\\2-Gestor",
+        "fonte": "git log --all em C:\\MarlonScripts\\2-Gestor; 1o commit do intervalo C:\\MarlonScripts\\2-Gestor@9abbdea"
+      },
+      {
+        "order_id": "IF-20261222-006",
+        "sha_real_curto": "dfb1a9a",
+        "ts_real_utc": "2026-12-22T07:34:12Z",
+        "repo_real": "C:\\MarlonScripts\\Plus-Plus-3D",
+        "sha_intervalo_curto": "7f49442",
+        "ts_intervalo_utc": "2026-12-22T07:35:20Z",
+        "repo_intervalo": "C:\\MarlonScripts\\2-Gestor",
+        "fonte": "git log --all em C:\\MarlonScripts\\Plus-Plus-3D; 1o commit do intervalo C:\\MarlonScripts\\2-Gestor@7f49442"
+      },
+      {
+        "order_id": "IF-20261224-006",
+        "sha_real_curto": "7d25f1f",
+        "ts_real_utc": "2026-12-24T07:14:39Z",
+        "repo_real": "C:\\MarlonScripts\\MacroHard-Todo",
+        "sha_intervalo_curto": "11bd1b0",
+        "ts_intervalo_utc": "2026-12-24T09:10:40Z",
+        "repo_intervalo": "C:\\MarlonScripts\\2-Gestor",
+        "fonte": "git log --all em C:\\MarlonScripts\\MacroHard-Todo; 1o commit do intervalo C:\\MarlonScripts\\2-Gestor@11bd1b0"
+      },
+      {
+        "order_id": "IF-20261224-008",
+        "sha_real_curto": "e26ce52",
+        "ts_real_utc": "2026-12-24T10:50:15Z",
+        "repo_real": "C:\\MarlonScripts\\MacroHard-Todo",
+        "sha_intervalo_curto": "620dcbc",
+        "ts_intervalo_utc": "2026-12-24T15:12:45Z",
+        "repo_intervalo": "C:\\MarlonScripts\\2-Gestor",
+        "fonte": "git log --all em C:\\MarlonScripts\\MacroHard-Todo; 1o commit do intervalo C:\\MarlonScripts\\2-Gestor@620dcbc"
+      },
+      {
+        "order_id": "IF-20261225-002",
+        "sha_real_curto": "7fcd356",
+        "ts_real_utc": "2026-12-25T09:05:31Z",
+        "repo_real": "C:\\MarlonScripts\\AutoTech",
+        "sha_intervalo_curto": "a8df251",
+        "ts_intervalo_utc": "2026-12-25T09:07:20Z",
+        "repo_intervalo": "C:\\MarlonScripts\\2-Gestor",
+        "fonte": "git log --all em C:\\MarlonScripts\\AutoTech; 1o commit do intervalo C:\\MarlonScripts\\2-Gestor@a8df251"
+      }
+    ]
+  },
   "nao_medido": [
     "Separar tokens de verificacao vs escrita de artefato dentro da mesma sessao: a fonte registra tokens por sessao, nao por tipo de acao.",
     "Atribuir os commits GESTOR-P16 de 2026-12-24 07:59-08:10Z a uma das sessoes sobrepostas: a identidade e compartilhada e nao ha vinculo commit->sessao na fonte.",
-    "Custo em US$: 0 de 113 sessoes Hermes do periodo tem estimated_cost_usd > 0; actual_cost_usd preenchido em 0; cost_status={'None': 2, 'unknown': 111}; sem preco confiavel na fonte."
+    "Custo em US$: 0 de 113 sessoes Hermes do periodo tem estimated_cost_usd > 0; actual_cost_usd preenchido em 0; cost_status={'None': 2, 'unknown': 111}; sem preco confiavel na fonte.",
+    "O criterio estrito de `plano_previo` (exigir a linha literal `Ordem: <order_id>` no arquivo do brief) e da Fase B4 (2026-12-24T04:00:00Z) e anacronico para ordens anteriores a esse corte; por isso `plano_previo_evento` mede so a existencia de evento `brief` com arquivo antes do 1o commit do intervalo base..HEAD.",
+    "Commits de base/setup (base do repositorio, pasta vazia, commit do proprio brief) com trailer da ordem nao sao execucao do escopo da ordem; ficam fora do intervalo base..HEAD do despacho e aparecem em `ressalvas`, nao como execucao da ordem."
   ]
 }
