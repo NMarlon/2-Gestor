@@ -1,0 +1,18 @@
+# IF-20261225-001 — adendo do veredito fiscal (chave única para todos os gestores Hermes)
+
+- **order_id:** IF-20261225-001
+- **Veredito:** seq **440**, gravidade **sem_achado**, `pausa=false`, `excecoes_aplicadas: 1` (F5, excecao seq 437); `fila_livre` seq 441 emitido.
+- **Relatório do Fiscal:** `C:\MarlonScripts\2.3 - Fiscal\relatorios\2026-12-25T063420Z-IF-20261225-001.md`
+- **Fechamento:** seq 438 (2026-12-25T06:34:19Z); relato seq 436 (sha `52729978e750`).
+- **Nota de transparência (exceção F5):** o relato v1 registrado nesta ordem tem **8010 caracteres** (10 acima do teto de 8000); a validação rodou mas o `python -c` imprimiu a lista de problemas e saiu 0, então o registro seguiu (E-079 em `DOCS/03-ERROS-E-APRENDIZADOS.md`). Como relato registrado não se edita (F5/sha), a ordem registrou `excecao --regra F5 --escopo IF-20261225-001` (seq 437, base: instrução literal da ordem "quebra de regra apontada não pausa") com o motivo medido; o veredito saiu `sem_achado` com a exceção aplicada e **sem pausa**. A correção é o processo: validar com exit != 0 quando a lista não for vazia e mirar <= 7.800 chars (E-079).
+
+## Entrega (medida na fonte)
+
+- **Chave-mestra:** a credencial `API_SERVER_KEY` já existente do perfil `default` (a mesma que o MegaMan guarda), sem criar credencial nova; os 11 perfis de gestor (`jessica-p03`, `techfinder-p04`, `painel-p05`, `ctm-p06`, `pdf-tts`, `matematico`, `filefuse`, `researcher`, `macrohard-p16`, `plusplus-p17`, `curriculos-p18`) receberam o mesmo valor no `.env` via `2-Gestor\scripts\chave_mestra_gestores.py aplicar` (sha256-12 `33f883b0efe6`, len 64; nunca impresso). `default`, `fiscal`, `manager-developer-hermes` e `p05-painel` intocados. Sem restart do gateway (hot reload por bytes do `.env`).
+- **Aceite:** (1) `GET /p/<perfil>/v1/models` com a chave-mestra → `200` nos 11 perfis; (2) sem chave → `401` e chave errada → `401` nos 11; (3) perfil descartável `chave-unica-teste-20261225` criado por `hermes profile create ... --clone-from painel-p05` deu `401` sem chave; após o passo determinístico `chave_mestra_gestores.py aplicar --perfil` deu `200/401/401`; removido depois (`404`); (4) sessão viva: `ponte_api_perfil.py despachar` cria/reusa a sessão persistente `Gestor` e manda `session_id` no `POST /v1/runs` — duas ordens de teste reusaram a mesma sessão (`api_1798179811_e21b8532`, message_count 3→5; 1 sessão `Gestor`); (5) cron (ticks 03:00:38/03:15:39/03:30:38 com `skip: ordem-em-andamento IF-20261225-001`), painel (`sincronizar_fila_estado.py --dry-run` com `em_execucao=[IF-20261225-001]`) e Fiscal (`status`/`pre-averiguar`) seguem.
+- **Achado de fato (novidade):** o clone de perfil Hermes **não** herda `API_SERVER_KEY` (`api_server` é canal e é removido pelo clone; medido: perfil recém-clonado 401). O aceite usou a alternativa prevista na ordem (passo script determinístico documentado); doc corrigido no ajuste 01 (mesma ordem, brief original intocado) e E-078 registrado; `07-GESTORES.md` e `PONTE-API-PERFIL.md` atualizados.
+- **Commits:** `2-Gestor` `fc88ffe` (brief), `e6f7969` (script/dispatcher/testes), `3c2d4b7` (docs/E-078), `9923058` (relato), `62ea24c` (E-079), adendo (este); push `origin/master` = HEAD (`62ea24c` + adendo; 0/0). `2.1 - Industries Flow` `fe338e3`, `494679b` (sem remoto). `2.3 - Fiscal` log/relatório do veredito (sem remoto).
+- **Uso/custo no fechamento:** `percentual_atual=20.0`, `consumo_dia_pp=0.0`, `projecao_fim=20.0`, `gatilho=false`, exceção `TETO` seq 356 (IF, até 2027-01-01T02:59:59Z); nenhum bloqueio de teto.
+- **Pendências:** nenhuma de entrega; usar a chave do `default` no cofre para `/p/<perfil>/...`; ao criar gestor novo rodar `python scripts\chave_mestra_gestores.py aplicar --perfil <nome>`.
+
+Ordem: IF-20261225-001
