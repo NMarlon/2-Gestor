@@ -4,12 +4,13 @@ Ordem: IF-20261226-017 · Script: `C:\MarlonScripts\2-Gestor\scripts\hermes_back
 
 ## O que entra
 Origem: `C:\Users\Marlon\AppData\Local\hermes`.
-- Arquivos do topo: `config.yaml`, `.env`, `auth.json`, `SOUL.md`, `state.db` (copiado via `sqlite3` API `backup()` para temp antes de zipar; nunca `-wal`/`-shm` soltos), `kanban.db`, `projects.db`, `response_store.db`, `runs_idempotency.db`, `shared-state.db`, `verification_evidence.db`.
-- Diretórios: `cron/`, `memories/`, `memory/`, `skills/`, `desktop/` (se existir) e `profiles/` (cada perfil: configs, `*.db` via `sqlite3 backup()`, `SOUL.md`/`AGENTS.md`, memórias, skills, cron).
-- Qualquer outro `*.db` encontrado nesses diretórios é copiado pela API `backup()`.
+- Arquivos do topo: `config.yaml`, `.env`, `auth.json`, `SOUL.md`, `state.db`, `kanban.db`, `projects.db`, `response_store.db`, `runs_idempotency.db`, `shared-state.db`, `verification_evidence.db`.
+- `state.db` (e cada `*.db` encontrado): copiado com os arquivos `.db`/`.db-wal`/`.db-shm` para pasta temp e aberto com `sqlite3` para aplicar/checkpointar o WAL (`PRAGMA wal_checkpoint(TRUNCATE)`), deixando um `.db` único e consistente no zip — nunca `-wal`/`-shm` soltos. A API `sqlite3` `backup()` foi testada e estourou o orçamento (>110 s por `state.db` neste disco); a cópia bruta + checkpoint leva ~6 s.
+- Diretórios: `cron/`, `memories/`, `memory/`, `skills/`, `desktop/` (se existir) e `profiles/` (cada perfil: configs, `*.db`, `SOUL.md`/`AGENTS.md`, memórias, skills, cron).
+- Zip com `compresslevel=1` (zip do Hermes completo fica grande; ver tamanho no relato).
 
 ## O que sai (excluído em qualquer nível, constante `DIRS_EXCLUIDOS`)
-`cache`, `installs`, `tools`, `node_modules`, `__pycache__`, `.venv`, `uv`, `logs`, `chrome-debug`, `backups`, `.curator_backups`, `attachments`, `audio_cache`, `assets`, `images`, `image_cache`, `bootstrap-cache`, `pastes`, `composer-pastes`, `terminal-sessions`, `locks`, `pending`, `pending_messages`, `plugin-data`, `telemetry`, `runtime`, `sessions`, `source-checks`, `.deleted` (perfis apagados), `.archive`, `.hub`, `.locks`.
+`cache`, `installs`, `tools`, `node_modules`, `__pycache__`, `.venv`, `uv`, `logs`, `chrome-debug`, `backups`, `.curator_backups`, `attachments`, `audio_cache`, `assets`, `images`, `image_cache`, `bootstrap-cache`, `pastes`, `composer-pastes`, `terminal-sessions`, `locks`, `pending`, `pending_messages`, `plugin-data`, `telemetry`, `runtime`, `sessions`, `source-checks`, `.deleted` (perfis apagados), `.archive`, `.hub`, `.locks`; dirs `eprof-cdp*` (lixo de diagnóstico de skill em perfil, ~16 mil arquivos) e `.curator_*`.
 Arquivos ignorados: `*.lock`, `*-wal`, `*-shm`, `*-journal`, `.env.bak-*`, `config.yaml.bak-*` (cópias antigas; o `.env` e o `config.yaml` atuais entram).
 
 ## Destino, nome, rotação, log
