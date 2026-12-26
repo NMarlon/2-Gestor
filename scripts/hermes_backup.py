@@ -68,31 +68,19 @@ def eh_sqlite(caminho):
 def copiar_sqlite(origem, destino):
     """Copia DB consistente com o Hermes rodando.
 
-    Copia os arquivos .db/.db-wal/.db-shm para a pasta temp e abre a copia com
-    sqlite para o SQLite aplicar/checkpointar o WAL, deixando um .db unico e
-    consistente no zip (nunca -wal/-shm soltos). A API backup() foi testada e
-    estourou o orcamento (>110 s por state.db neste disco); a copia bruta leva
-    ~6 s e o checkpoint consolida o WAL.
+    Usa a API de backup do sqlite3 (src.backup(dst)), consistente com o banco
+    em uso, deixando um .db unico no zip (nunca -wal/-shm soltos).
     """
     os.makedirs(os.path.dirname(destino), exist_ok=True)
-    tmp_local = destino + ".walcopy"
-    os.makedirs(tmp_local, exist_ok=True)
-    base = os.path.join(tmp_local, "db.sqlite")
-    shutil.copyfile(origem, base)
-    for suf in ("-wal", "-shm"):
-        extra = origem + suf
-        if os.path.isfile(extra):
-            try:
-                shutil.copyfile(extra, base + suf)
-            except OSError:
-                pass
-    con = sqlite3.connect(base, timeout=30)
+    src = sqlite3.connect(origem, timeout=30)
     try:
-        con.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+        dst = sqlite3.connect(destino)
+        try:
+            src.backup(dst)
+        finally:
+            dst.close()
     finally:
-        con.close()
-    os.replace(base, destino)
-    shutil.rmtree(tmp_local, ignore_errors=True)
+        src.close()
 
 
 def coletar(hermes_home):
