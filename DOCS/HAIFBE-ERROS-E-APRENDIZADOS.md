@@ -62,3 +62,25 @@ Atualizar na mesma hora em que o erro aparecer; corrigir junto a doc relacionada
   relatório: é o que decide o desenho.
 - Regra: se medi, o desenho tem que obedecer à medição; se a medição contradiz a
   proposta, a proposta cai.
+
+## 6. Ativação do motor deixou CMD visível e o motor morto (2026-12-25/26)
+
+- O que aconteceu: no cutover (IF-20261225-015) o `instalar_tarefas.ps1` engoliu
+  `Acesso negado` de `New-ScheduledTaskTrigger -AtLogOn` sem `-User` e só registrou
+  `IF-Motor-Watchdog`, imprimindo "Tarefas criadas"; o watchdog rodava
+  `powershell.exe -WindowStyle Hidden` a cada 1 min em sessão interativa e abria
+  console visível na tela do NMarlon (o "CMD"); o `Start-Process -ArgumentList @(...)`
+  não citava o caminho com espaço; e o motor era chamado por caminho
+  (`pythonw ...\motor\despachante.py`) em vez de módulo (`-m motor.despachante`),
+  então o `from . import` quebrava e o watchdog repetia `motor iniciado`/`exit=1`
+  a cada minuto. O NMarlon pausou, fechou o Hermes à força, reiniciou o PC e
+  desativou as tarefas; o CMD voltou quando reabilitou.
+- Por que doeu: automação que deveria ser invisível virou janela na cara do DEV e
+  mentiu "criado" sem estar; o motor nunca subiu e o watchdog virou máquina de
+  piscar console.
+- Regra: nenhum console/janela visível na área de trabalho do NMarlon; tarefa
+  PowerShell só via `wscript.exe //B //Nologo motor\rodar_oculto.vbs <script.ps1>`;
+  Python via `pythonw -m motor.despachante` com cwd na raiz do 2.1; instalador com
+  `-AtLogOn -User`, erro não engolido e verificação das 3 tarefas; caminho com
+  espaço citado no `Start-Process`. Canônico:
+  `DOCS/12-REGRAS-OCULTAS-2026-12-26.md`; ordem `IF-20261226-001`.

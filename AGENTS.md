@@ -99,6 +99,13 @@ MegaDEV/MegaMan decide quem faz.
   no relatório. Em repo de projeto, com remoto, a IA responsável faz `push` do próprio
   commit assim que fica pronto; push que falha é relatado na hora; `push --force` proibido.
 
+**Janela oculta (regra do DEV, 2026-12-26).** Nenhum prompt/console visível na área de
+trabalho do NMarlon (CMD, PowerShell, console Python) — exceção única: o Tray Icon do
+motor, se ele ordenar. Tarefa agendada de PowerShell roda via lançador sem console
+(`wscript.exe //B //Nologo "<motor>\rodar_oculto.vbs" "<script.ps1>"`); Python agendado
+via `pythonw.exe`. Instalador de tarefa confere as 3 tarefas e não engole erro.
+Canônico: `DOCS/12-REGRAS-OCULTAS-2026-12-26.md`.
+
 **Sessão.** Uma sessão viva por gestor/projeto. Sessão nova só se a viva quebrar, o contexto ficar enorme ou ela começar a alucinar — e registre qual sessão carrega qual ordem (regra do NMarlon de 2026-12-24; `DOCS/11-REGRAS-NMARLON-2026-12-24.md`). Ao fechar a ordem, grave o estado em `DOCS/`; não abra sessão nova só porque a ordem terminou. Ordem de leitura para gastar menos contexto: `DOCS/00-INDICE.md` → a seção da tarefa → o arquivo citado. O canal `DOCS/08-GERENTE/PARA-GESTORES.md` foi aposentado junto com o cargo de Gerente (2026-12-23); escalação de exceção vai ao **MegaMan**. Não releia o que já está resumido em documento.
 
 ## Mapa
