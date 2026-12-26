@@ -376,6 +376,80 @@ class VigiaTest(unittest.TestCase):
             ):
                 self.assertIn(chave, estado)
 
+    # 9 -------------------------------------------------------------------
+    def test_fila_sem_candidato_aparece_no_log_e_no_estado(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            paths = self.paths(Path(tmp))
+            escrever_fila(paths["fila"], [
+                item_fila("com-gate", gate="GATE — nao despachar"),
+                {
+                    "posicao": 20.99,
+                    "id": "sem-campos",
+                    "titulo": "Titulo sem campos",
+                    "order_id": "",
+                    "gate": "",
+                },
+            ])
+            cp = self.rodar(paths)
+            self.assertEqual(cp.returncode, 0, cp.stdout + cp.stderr)
+            ticks = [l for l in ler_jsonl(paths["log_vigia"])
+                     if l.get("evento") == "tick"]
+            self.assertTrue(ticks)
+            ultimo = ticks[-1]
+            self.assertEqual(ultimo["fila_itens"], 2)
+            self.assertEqual(ultimo["fila_sem_ordem"], 2)
+            self.assertEqual(ultimo["fila_com_gate"], 1)
+            self.assertEqual(ultimo["fila_sem_campos"], 1)
+            self.assertEqual(ultimo["fila_promoviveis"], 0)
+            self.assertIs(ultimo["sem_candidato"], True)
+            self.assertIsNone(ultimo["promovido"])
+            estado = json.loads(paths["estado"].read_text(encoding="utf-8"))
+            self.assertEqual(estado["fila_itens"], 2)
+            self.assertEqual(estado["fila_sem_ordem"], 2)
+            self.assertEqual(estado["fila_com_gate"], 1)
+            self.assertEqual(estado["fila_sem_campos"], 1)
+            self.assertEqual(estado["fila_promoviveis"], 0)
+            self.assertIs(estado["sem_candidato"], True)
+            self.assertEqual(self.eventos_ordem(paths["log"]), [])
+
+    # 10 ------------------------------------------------------------------
+    def test_fila_com_promovivel_nao_marca_sem_candidato(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            paths = self.paths(Path(tmp))
+            escrever_fila(paths["fila"], [item_fila("json-item")])
+            antes_fila = paths["fila"].read_bytes()
+            cp = self.rodar(paths)
+            self.assertEqual(cp.returncode, 0, cp.stdout + cp.stderr)
+            self.assertEqual(paths["fila"].read_bytes(), antes_fila)
+            ticks = [l for l in ler_jsonl(paths["log_vigia"])
+                     if l.get("evento") == "tick"]
+            self.assertTrue(ticks)
+            ultimo = ticks[-1]
+            self.assertIs(ultimo["sem_candidato"], False)
+            self.assertEqual(ultimo["fila_promoviveis"], 1)
+            estado = json.loads(paths["estado"].read_text(encoding="utf-8"))
+            self.assertIs(estado["sem_candidato"], False)
+            self.assertEqual(estado["fila_promoviveis"], 1)
+
+    # 11 ------------------------------------------------------------------
+    def test_fila_com_todos_registrados(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            paths = self.paths(Path(tmp))
+            escrever_fila(paths["fila"], [
+                item_fila("registrado", order_id="IF-20261226-900"),
+            ])
+            cp = self.rodar(paths)
+            self.assertEqual(cp.returncode, 0, cp.stdout + cp.stderr)
+            ticks = [l for l in ler_jsonl(paths["log_vigia"])
+                     if l.get("evento") == "tick"]
+            self.assertTrue(ticks)
+            ultimo = ticks[-1]
+            self.assertEqual(ultimo["fila_sem_ordem"], 0)
+            self.assertIs(ultimo["sem_candidato"], False)
+            estado = json.loads(paths["estado"].read_text(encoding="utf-8"))
+            self.assertEqual(estado["fila_sem_ordem"], 0)
+            self.assertIs(estado["sem_candidato"], False)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -291,6 +291,34 @@ def item_promovivel(item: dict) -> bool:
     return True
 
 
+def contar_fila(itens: list[dict]) -> dict:
+    total = 0
+    com_ordem = 0
+    sem_ordem = 0
+    com_gate = 0
+    sem_campos = 0
+    promoviveis = 0
+    for item in itens:
+        total += 1
+        if str(item.get("order_id") or "").strip():
+            com_ordem += 1
+            continue
+        sem_ordem += 1
+        if str(item.get("gate") or "").strip():
+            com_gate += 1
+        elif item_promovivel(item):
+            promoviveis += 1
+        else:
+            sem_campos += 1
+    return {
+        "fila_itens": total,
+        "fila_sem_ordem": sem_ordem,
+        "fila_com_gate": com_gate,
+        "fila_sem_campos": sem_campos,
+        "fila_promoviveis": promoviveis,
+    }
+
+
 def texto_marcador(item: dict) -> str:
     return str(item.get("descricao") or item.get("titulo") or "").strip()
 
@@ -519,7 +547,35 @@ def _executar_com_lock(args, agora: dt.datetime, domingo: bool) -> int:
 
     erro = promover(args, agora, resultado) or erro
     erro = chamar_cron(args, resultado) or erro
+    contadores = {
+        "fila_itens": 0,
+        "fila_sem_ordem": 0,
+        "fila_com_gate": 0,
+        "fila_sem_campos": 0,
+        "fila_promoviveis": 0,
+    }
+    try:
+        contadores = contar_fila(ler_fila(Path(args.fila)))
+    except Erro as exc:
+        if not args.dry_run:
+            registrar_log_vigia(
+                Path(args.log_vigia),
+                {
+                    "ts": resultado["ts"],
+                    "evento": "aviso",
+                    "fila": str(args.fila),
+                    "mensagem": str(exc)[:SAIDA_MAX],
+                },
+            )
+    resultado.update(contadores)
+    resultado["sem_candidato"] = bool(
+        contadores["fila_sem_ordem"] > 0
+        and contadores["fila_promoviveis"] == 0
+        and resultado["promovido"] is None
+    )
     estado = gerar_estado_ociosidade(args, agora, domingo=False)
+    estado.update(contadores)
+    estado["sem_candidato"] = resultado["sem_candidato"]
     if not args.dry_run:
         gravar_estado(Path(args.estado), estado)
         resultado["alerta"] = estado["alerta"]
@@ -533,7 +589,13 @@ def _executar_com_lock(args, agora: dt.datetime, domingo: bool) -> int:
         print(
             f"dry-run: ociosidade alerta={str(estado['alerta']).lower()} "
             f"minutos_ocioso={estado['minutos_ocioso']} "
-            f"pendentes={len(estado['pendentes'])}"
+            f"pendentes={len(estado['pendentes'])} "
+            f"fila_itens={contadores['fila_itens']} "
+            f"fila_sem_ordem={contadores['fila_sem_ordem']} "
+            f"fila_com_gate={contadores['fila_com_gate']} "
+            f"fila_sem_campos={contadores['fila_sem_campos']} "
+            f"fila_promoviveis={contadores['fila_promoviveis']} "
+            f"sem_candidato={str(resultado['sem_candidato']).lower()}"
         )
     finalizar(args, resultado)
     return 1 if erro else 0
@@ -553,7 +615,12 @@ def finalizar(args, resultado: dict) -> int:
             f"despacho_exit={resultado['despacho_exit']} "
             f"alerta={str(resultado['alerta']).lower()} "
             f"minutos_ocioso={resultado['minutos_ocioso']} "
-            f"pendentes={resultado['pendentes']}"
+            f"pendentes={resultado['pendentes']} "
+            f"fila_sem_ordem={resultado.get('fila_sem_ordem', 0)} "
+            f"fila_com_gate={resultado.get('fila_com_gate', 0)} "
+            f"fila_sem_campos={resultado.get('fila_sem_campos', 0)} "
+            f"fila_promoviveis={resultado.get('fila_promoviveis', 0)} "
+            f"sem_candidato={str(bool(resultado.get('sem_candidato'))).lower()}"
         )
     return 0
 
