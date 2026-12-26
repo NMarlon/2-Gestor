@@ -41,6 +41,10 @@ python scripts/hermes_backup.py --enviar                      # exit 3
 ```
 Verificação do zip: abrir com `zipfile`, extrair `state.db` e rodar `PRAGMA integrity_check` (esperado `ok`).
 
+## Validação (2026-12-26) e tamanho
+- Zip completo: 6.180 itens, 1,51 GB não comprimidos → **~607–608 MB** comprimidos (nível 1), ~4–5 min neste disco. Por passar de ~400 MB, a execução real no destino padrão `C:\ARCA\Backup\Hermes\` NÃO foi feita nesta rodada (só `--dry-run`); a tarefa diária vai gerá-lo às 04:00.
+- `PRAGMA integrity_check` no `state.db` extraído do zip retorna o MESMO resultado da origem: `malformed inverted index for FTS5 table main.messages_fts_trigram` — corrupção pré-existente do índice FTS5 no Hermes (o banco vivo também retorna isso); a cópia reproduz fielmente a origem. DBs de perfil (`profiles/fiscal/state.db`) e `cron/executions.db` extraídos do zip dão `ok`.
+
 ## Bloqueio Terabox + ponto de extensão
 Não há app, credencial nem sessão Terabox na máquina (checado em 2026-12-26: `Program Files`/`Local`, variáveis `TERABOX_*`; nada). `--enviar` imprime `Terabox bloqueado: sem credencial/sessao do NMarlon — ver Decidir` e sai com exit 3, sem tentar rede/login. Ponto de extensão: implementar o upload no ramo `if args.enviar:` de `main()` (após a checagem de credencial), mantendo o backup local antes.
 
