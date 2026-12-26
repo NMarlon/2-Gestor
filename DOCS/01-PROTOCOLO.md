@@ -104,3 +104,7 @@ irreversível, (c) a mudança é visível ao cliente. Registrar a pergunta em
 
 Não se pergunta de novo o que já foi aprovado: plano/ordem aprovados pelo DEV
 executam sem nova aprovação, dentro das janelas e tetos (`Dos GERENTES.md`, seção 8).
+
+## 9. Revisão adversarial (2026-12-26)
+
+Revisão crítica das definições oficiais e dos docs de regra com postura de adversário: procura e nomeia contradição, ambiguidade, lacuna e brecha, com evidência (documento + linha + trecho) e correção; o que não se comprova não é achado. Quando: ao criar ou alterar doc oficial (revisão do diff antes de fechar a ordem que o alterou), por ordem do DEV (corpus completo) ou por determinação do MegaMan. Quem: quem não escreveu o trecho — numa ordem do fluxo, o gestor faz a leitura final antes do relato (ou outro agente designado pelo MegaMan); o autor (OpenCode) não valida o próprio texto. Registro em [`15-REVISAO-ADVERSARIAL-2026-12-26.md`](15-REVISAO-ADVERSARIAL-2026-12-26.md); regra em `Dos GERENTES.md` §15.

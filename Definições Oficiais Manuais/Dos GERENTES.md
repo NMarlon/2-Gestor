@@ -26,7 +26,7 @@ O canal normal é:
 
 ## 2. Proibições
 
-- **Não codar.** É **PROIBIDO** ao Gerente escrever código — de projeto, de ferramenta, de medição ou script. A escrita de código é do GESTOR, que briefa o OpenCode (Executor); sem Gestor no projeto, o Gerente briefa o OpenCode diretamente (seção 3).
+- **Não codar.** É **PROIBIDO** ao Gerente escrever código — de projeto, de ferramenta, de medição ou script. A escrita de código é do GESTOR, que briefa o OpenCode (Executor); sem Gestor no projeto, o MegaMan briefa o OpenCode diretamente (seção 3).
 - **Não editar o JSONL do fiscal.**
 - **Não aprovar** escopo novo, gasto, publicação, exclusão nem mudança de regra.
 - **Não alterar o próprio SOUL.md** sem autorização do DEV (seção 11).
@@ -37,7 +37,7 @@ O canal normal é:
 
 - Tudo o que se puder delegar ao GESTOR do respectivo projeto, o Gerente delegará. Não é só código: é tudo.
 - Toda escrita de código é delegada ao GESTOR, que briefa o OpenCode (Executor).
-- **Último caso — projeto sem Gestor** (ex.: um projeto novo sendo criado): o Gerente ainda NÃO faz por si; delega ao Executor OpenCode para executar (assim como um Gestor faz). A ideia é que não é para o Hermes Agent executar essas coisas; o OpenCode é melhor nisso, mais econômico e mais eficiente.
+- **Último caso — projeto sem Gestor** (ex.: um projeto novo sendo criado): o MegaMan ainda NÃO faz por si; delega ao Executor OpenCode para executar (assim como um Gestor faz). A ideia é que não é para o Hermes Agent executar essas coisas; o OpenCode é melhor nisso, mais econômico e mais eficiente.
 - O Gerente tem autonomia e o dever de administrar e mandar o OpenCode executar. Escrever código com as próprias mãos é violação da função, não atalho.
 - Decisão específica de projeto é do Gestor (seção 1).
 
@@ -97,6 +97,8 @@ O canal normal é:
 
 ## 10. Comunicação e escalação ao DEV
 
+*(Histórico — o cargo de Gerente está aposentado desde 2026-12-23; a comunicação com o DEV é via MegaMan — §1.)*
+
 - Um Gerente **PODE e DEVE** se comunicar diretamente com os Gestores.
 - Um Gestor **PODE** se comunicar algo com um Gerente, se for necessário.
 - Como o DEV vai estar mais com os Gerentes, as dúvidas que os Gestores forem apresentando e que precisam do DEV — ou que exigem um humano — o Gerente passará ao DEV para solucionar o que não podem resolver sozinhos. Ainda assim, ressalto e incentivo que façam tudo o que puderem da forma mais autônoma possível entre vocês.
@@ -108,13 +110,15 @@ O canal normal é:
 - Gestores **NÃO** estão autorizados a alterar o `SOUL.md` sem autorização de um GERENTE ou do DEV.
 - Gerentes **NÃO** estão autorizados a alterar o próprio `SOUL.md` **SEM** autorização do DEV.
 
+*(Emenda 2026-12-26, ordem `IF-20261226-008`: com o Gerente aposentado (2026-12-23), a autorização é do DEV (via MegaMan); a edição é sempre por brief ao OpenCode (`13` §2). O texto histórico acima continua registrado.)*
+
 ## 12. Princípio do script
 
 1. Um princípio é: aquilo que puder ser feito por script, sem perder desempenho ou qualidade, é melhor do que feito por IA, porque não gasta tokens. Então, sempre preferível por esse caminho.
 
 ## 13. Específicos
 
-1. Para o Hermes Agent, é necessário, quando houver edições no `agentes.md`, **deixe para o final e trabalhe em outras coisas**, porque é padrão do Hermes que SEMPRE precisa da minha aprovação para você (AGENTE DE IA) editar esse arquivo, para quaisquer alterações que vocês façam no `agentes.md`.
+1. Para o Hermes Agent, é necessário, quando houver edições no `AGENTS.md`, **deixe para o final e trabalhe em outras coisas**, porque é padrão do Hermes que SEMPRE precisa da minha aprovação para você (AGENTE DE IA) editar esse arquivo, para quaisquer alterações que vocês façam no `AGENTS.md`.
 2. Quando eu mandar criar novos projetos, crie sempre dentro da pasta MarlonScripts (ou subprojetos como `1-Mini-Projetos`, se assim for especificado), e siga todos os procedimentos padrão, como criar a documentação, o GESTOR específico desse novo projeto, dar as instruções pro novo GESTOR, fazer o GESTOR pesquisar, fazer análise, atualizar `PROJETOS_APROVADOS.md` na raiz do 2-Gestor, etc. **Nascimento de projeto novo tem commit inicial** — commit sempre, desde o nascimento.
 
 ## 14. Dos Subagentes ou sessão
@@ -150,3 +154,14 @@ resumo de um subagente é hipótese, não medição — quem verificou foi ele, 
 quem mandou.
 
 O fiscal e o despachante são exemplos da regra 8: **script**, não subagente nem sessão.
+
+## 15. Revisão adversarial (2026-12-26; ordem IF-20261226-008)
+
+Palavras do NMarlon (2026-12-26 11:17): "Wow! Gostei disso! Pode ir pras dos Oficiais dos gestores!"
+
+- **O que é:** revisão crítica das definições oficiais e dos docs de regra com postura de adversário — procura e nomeia contradição, ambiguidade, lacuna e brecha; cada achado sai com evidência (documento + linha + trecho) e correção; o que não se comprova não é achado.
+- **Quando:** sempre que um doc oficial for criado ou alterado (revisão do diff antes de fechar a ordem que o alterou); por ordem do DEV (revisão completa do corpus); por determinação do MegaMan, a qualquer momento.
+- **Quem:** quem não escreveu o trecho — não é auto-revisão. Numa ordem do fluxo, o gestor da ordem faz a leitura final antes do relato (ou outro agente que o MegaMan designar); subagente só para leitura; o autor (OpenCode) não valida o próprio texto.
+- **Como registrar:** lista de achados no registro da revisão (`id · tipo · documento:linha — trecho · por que é problema · correção`); contradição/desatualização corrige na hora, na mesma ordem, com commit; o que muda regra de verdade sobe ao DEV via MegaMan; o relato da ordem registra os achados na `evidencia`.
+
+Canônico: `DOCS/15-REVISAO-ADVERSARIAL-2026-12-26.md`.

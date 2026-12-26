@@ -25,6 +25,7 @@
 | "Pode abrir janela/console visível na área de trabalho do Marlon? Como agendar PowerShell oculto?" | [`12-REGRAS-OCULTAS-2026-12-26.md`](12-REGRAS-OCULTAS-2026-12-26.md) (canônico) |
 | "Toda espera tem prazo e escalada? Como funcionam sessão presa, unknown_execution, backoff e liveness?" | [`13-ESPERAS-PRAZO-ESCALADA-2026-12-26.md`](13-ESPERAS-PRAZO-ESCALADA-2026-12-26.md) (canônico) |
 | "Pedido direto do DEV ao MegaMan: quem faz? Quando vai ao Hermes?" | [`14-REGRA-MEGAMAN-FAZ-DIRETO-2026-12-26.md`](14-REGRA-MEGAMAN-FAZ-DIRETO-2026-12-26.md) (canônico) |
+| "Revisão adversarial: o que é, quando fazer, quem faz, como registrar?" | [`15-REVISAO-ADVERSARIAL-2026-12-26.md`](15-REVISAO-ADVERSARIAL-2026-12-26.md) (canônico) |
 | "Como está o andamento (mapa/estatística gerados por script/fiscal)?" | [`08-GERENTE/PAINEL-DE-GESTORES.md`](08-GERENTE/PAINEL-DE-GESTORES.md) é snapshot histórico (25/11); o mapa geral é gerado por script/fiscal a partir dos registros |
 | "O que o Marlon pediu e ainda não foi entregue?" | [`08-GERENTE/LISTA-DE-PEDIDOS.md`](08-GERENTE/LISTA-DE-PEDIDOS.md) |
 | "Quanto cada agente e cada projeto consumiu?" | `python scripts/consumo.py --dias 7` |

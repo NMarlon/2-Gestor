@@ -24,7 +24,7 @@ O resto além disso, é ramo e aparação de aresta disso. Mas essa é a base.
 
 Regras: 
 1. A IA que passar minhas informações para os Gestores (Agora o Muse (MegaMan), penso em virar o próprio Hermes Agente), DEVE passar MINHAS palavras também, letra por letra para o fluxo
-2. Os Gestores TEM autoridade pra adicionar SUB-TAREFAS ao seu projeto/tarefa
+2. Os Gestores TEM autoridade pra adicionar SUB-TAREFAS ao seu projeto/tarefa *(Nota 2026-12-26, ordem `IF-20261226-008`: sub-tarefa/bug do gestor: via `2.1 - Industries Flow/motor/propor.py` (`07-GESTORES.md`, "Tarefa nova do gestor"); não vira ordem na fila sem aprovação do DEV.)*
 	1. Se os Gestores descobrirem que tem um bug, eles TÊM autonomia pra adicionar no Industries Flow a tarefa pra ser corrigida, porém 
 3. Isso implica que, em poucas linhas, deve ter nas regras dos Gestores O QUE eles devem fazer quando tiverem mais tarefas. (nesse caso, OU perguntar ao User, OU adicionar ao fluxo pra ser ajustado, se é que já não foi)
 

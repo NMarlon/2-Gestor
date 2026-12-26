@@ -121,6 +121,15 @@ vai ao Hermes quando o pedido vem pelo Industries Flow (ordem registrada, `order
 despacho) — o canal do fluxo não muda. Limpeza de tarefas/pedidos anteriores contra
 esta regra é do MegaMan. Canônico: `DOCS/14-REGRA-MEGAMAN-FAZ-DIRETO-2026-12-26.md`.
 
+**Revisão adversarial (regra do DEV, 2026-12-26).** Revisão crítica de doc oficial/de
+regra: procura contradição, ambiguidade, lacuna e brecha, com evidência (documento +
+linha + trecho) e correção; o que não se comprova não é achado. Quem não escreveu o
+trecho revisa — na ordem do fluxo, o gestor faz a leitura final antes do relato; o autor
+(OpenCode) não valida o próprio texto — e contradição/desatualização corrige na mesma
+ordem; o que muda regra de verdade sobe ao DEV via MegaMan. Ao alterar doc oficial,
+revisar o diff antes de fechar a ordem; por ordem do DEV ou do MegaMan. Canônico:
+`DOCS/15-REVISAO-ADVERSARIAL-2026-12-26.md`.
+
 **Sessão.** Uma sessão viva por gestor/projeto. Sessão nova só se a viva quebrar, o contexto ficar enorme ou ela começar a alucinar — e registre qual sessão carrega qual ordem (regra do NMarlon de 2026-12-24; `DOCS/11-REGRAS-NMARLON-2026-12-24.md`). Ao fechar a ordem, grave o estado em `DOCS/`; não abra sessão nova só porque a ordem terminou. Ordem de leitura para gastar menos contexto: `DOCS/00-INDICE.md` → a seção da tarefa → o arquivo citado. O canal `DOCS/08-GERENTE/PARA-GESTORES.md` foi aposentado junto com o cargo de Gerente (2026-12-23); escalação de exceção vai ao **MegaMan**. Não releia o que já está resumido em documento.
 
 ## Mapa
