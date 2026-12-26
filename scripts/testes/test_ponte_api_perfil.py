@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import datetime as dt
 import hashlib
+import importlib.util
 import json
 import os
 import secrets
@@ -805,6 +806,38 @@ class TestPonteApiPerfil(unittest.TestCase):
             )
         )
         self.assertFalse(os.path.exists(self.registro))
+
+    # 15 -----------------------------------------------------------------------
+    def _carregar_modulo(self):
+        spec = importlib.util.spec_from_file_location("ponte_api_perfil_teste", SCRIPT)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+
+    def _gravar_env_raiz(self, chave):
+        with open(os.path.join(self.hermes_home, ".env"), "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(f"API_SERVER_KEY={chave}\n")
+
+    def test_ler_chave_perfil_default_le_env_da_raiz(self):
+        chave = "chave-default-falsa-0123456789abcdef"
+        self._gravar_env_raiz(chave)
+        mod = self._carregar_modulo()
+        self.assertEqual(mod.ler_chave_perfil(self.hermes_home, "default"), chave)
+
+    def test_ler_chave_perfil_alfa_le_profiles_e_nao_raiz(self):
+        chave_raiz = "chave-raiz-falsa-0123456789abcdef"
+        chave_alfa = "chave-alfa-falsa-0123456789abcdef"
+        self._gravar_env_raiz(chave_raiz)
+        self._gravar_env("alfa", chave_alfa)
+        mod = self._carregar_modulo()
+        self.assertEqual(mod.ler_chave_perfil(self.hermes_home, "alfa"), chave_alfa)
+
+    def test_ler_chave_perfil_default_sem_env_raiz_erro_cita_caminho(self):
+        mod = self._carregar_modulo()
+        caminho = os.path.join(self.hermes_home, ".env")
+        with self.assertRaises(mod.Erro) as ctx:
+            mod.ler_chave_perfil(self.hermes_home, "default")
+        self.assertIn(caminho, str(ctx.exception))
 
 
 if __name__ == "__main__":

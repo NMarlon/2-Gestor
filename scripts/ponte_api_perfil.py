@@ -2,7 +2,7 @@
 """Ponte API por perfil do Hermes (Fase B3) — despacho, status, sincronizacao, contingencia.
 
 Fala com o gateway do Hermes em /p/<perfil>/... usando a API_SERVER_KEY do proprio
-perfil (arquivo <hermes-home>/profiles/<perfil>/.env). Nunca imprime chave.
+perfil (arquivo <hermes-home>/profiles/<perfil>/.env; o perfil default usa <hermes-home>/.env). Nunca imprime chave.
 Desde IF-20261225-001 os perfis de gestor compartilham a chave unica (a chave-mestra
 do perfil default; ver chave_mestra_gestores.py).
 O despacho usa uma sessao persistente por perfil titulada "Gestor" (GET/POST
@@ -139,7 +139,10 @@ def caminho_padrao_hermes_home() -> str:
 def ler_chave_perfil(hermes_home: str, perfil: str) -> str:
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}", perfil or ""):
         raise Erro(f"perfil invalido: {sanitizar(perfil, 80)!r}")
-    env_path = os.path.join(hermes_home, "profiles", perfil, ".env")
+    if perfil == "default":
+        env_path = os.path.join(hermes_home, ".env")
+    else:
+        env_path = os.path.join(hermes_home, "profiles", perfil, ".env")
     if not os.path.isfile(env_path):
         raise Erro(f"perfil {perfil}: API_SERVER_KEY ausente (.env nao encontrado em {env_path})")
     try:
