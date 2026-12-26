@@ -23,6 +23,7 @@
 | "O OpenCode fez uma pergunta objetiva ao gestor: como responder e registrar?" | [`10-PERGUNTAS-OPENCODE.md`](10-PERGUNTAS-OPENCODE.md) (canônico) |
 | "Sessão única, planejar antes, perguntas, /goal com coleira e pré-averiguação do plano (regras do NMarlon de 2026-12-24)?" | [`11-REGRAS-NMARLON-2026-12-24.md`](11-REGRAS-NMARLON-2026-12-24.md) (canônico) |
 | "Pode abrir janela/console visível na área de trabalho do Marlon? Como agendar PowerShell oculto?" | [`12-REGRAS-OCULTAS-2026-12-26.md`](12-REGRAS-OCULTAS-2026-12-26.md) (canônico) |
+| "Toda espera tem prazo e escalada? Como funcionam sessão presa, unknown_execution, backoff e liveness?" | [`13-ESPERAS-PRAZO-ESCALADA-2026-12-26.md`](13-ESPERAS-PRAZO-ESCALADA-2026-12-26.md) (canônico) |
 | "Como está o andamento (mapa/estatística gerados por script/fiscal)?" | [`08-GERENTE/PAINEL-DE-GESTORES.md`](08-GERENTE/PAINEL-DE-GESTORES.md) é snapshot histórico (25/11); o mapa geral é gerado por script/fiscal a partir dos registros |
 | "O que o Marlon pediu e ainda não foi entregue?" | [`08-GERENTE/LISTA-DE-PEDIDOS.md`](08-GERENTE/LISTA-DE-PEDIDOS.md) |
 | "Quanto cada agente e cada projeto consumiu?" | `python scripts/consumo.py --dias 7` |

@@ -27,8 +27,10 @@ import argparse
 import datetime as _dt
 import json
 import os
+import re
 import shlex
 import shutil
+import sqlite3
 import subprocess
 import sys
 import urllib.error
@@ -61,7 +63,9 @@ PADRAO_ESTADO = r"C:\MarlonScripts\2-Gestor\logs\auto-recuperacao-estado.json"
 
 TETO_RETOMADAS_PADRAO = 2
 COOLDOWN_MIN_PADRAO = 15.0
+COOLDOWN_SESSAO_MIN = 60.0
 LIMITE_MIN_PADRAO = 20.0
+LIMITE_PRESO_MIN_PADRAO = 10.0
 TIMEOUT_PADRAO = 5.0
 
 
@@ -129,6 +133,124 @@ def split_comando(valor: str) -> list[str]:
             p = p[1:-1]
         saida.append(p)
     return saida
+
+
+def e_domingo_local(d: _dt.datetime) -> bool:
+    try:
+        from zoneinfo import ZoneInfo
+
+        tz = ZoneInfo("America/Sao_Paulo")
+    except Exception:  # noqa: BLE001 - Windows sem tzdata
+        tz = _dt.timezone(_dt.timedelta(hours=-3))
+    return d.astimezone(tz).weekday() == 6
+
+
+def processo_vivo(pid: int | None) -> bool:
+    if not pid or int(pid) <= 0:
+        return False
+    pid = int(pid)
+    if os.name == "nt":
+        try:
+            import ctypes
+
+            k32 = ctypes.windll.kernel32
+            k32.OpenProcess.restype = ctypes.c_void_p
+            k32.OpenProcess.argtypes = [ctypes.c_uint32, ctypes.c_int, ctypes.c_uint32]
+            k32.GetExitCodeProcess.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_uint32)]
+            k32.CloseHandle.argtypes = [ctypes.c_void_p]
+            handle = k32.OpenProcess(0x1000, 0, pid)  # PROCESS_QUERY_LIMITED_INFORMATION
+            if not handle:
+                return False
+            try:
+                code = ctypes.c_uint32(0)
+                if not k32.GetExitCodeProcess(handle, ctypes.byref(code)):
+                    return False
+                return int(code.value) == 259  # STILL_ACTIVE
+            finally:
+                k32.CloseHandle(handle)
+        except Exception:  # noqa: BLE001
+            return False
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    except OSError:
+        return False
+    return True
+
+
+def _pid_do_holder(holder: Any) -> int | None:
+    m = re.search(r"pid=(\d+)", str(holder or ""))
+    if not m:
+        return None
+    try:
+        return int(m.group(1))
+    except ValueError:
+        return None
+
+
+def ler_estado_hermes(hermes_home: str, now_dt: _dt.datetime) -> dict[str, Any]:
+    """Leitura somente-leitura do state.db do Hermes (leases/sessions/admissions)."""
+    base: dict[str, Any] = {
+        "disponivel": False,
+        "leases": [],
+        "sessions": {},
+        "unknown_admissions": [],
+    }
+    path = os.path.join(hermes_home, "state.db")
+    if not os.path.isfile(path):
+        return base
+    now_ts = now_dt.timestamp()
+    try:
+        uri = "file:" + str(path).replace("\\", "/") + "?mode=ro"
+        con = sqlite3.connect(uri, uri=True, timeout=5.0)
+        con.row_factory = sqlite3.Row
+        try:
+            leases = [
+                dict(r)
+                for r in con.execute(
+                    "SELECT conversation_id, holder, acquired_at, expires_at "
+                    "FROM session_turn_leases WHERE expires_at > ?",
+                    (now_ts,),
+                ).fetchall()
+            ]
+            sessions: dict[str, dict[str, Any]] = {}
+            for r in con.execute(
+                "SELECT id, title, message_count, api_call_count, last_activity_at, "
+                "archived, ended_at FROM sessions"
+            ).fetchall():
+                d = dict(r)
+                sid = str(d.get("id"))
+                sessions[sid] = d
+            for sid in {str(x.get("conversation_id")) for x in leases}:
+                row = con.execute(
+                    "SELECT MAX(timestamp) AS ts FROM messages WHERE session_id = ?",
+                    (sid,),
+                ).fetchone()
+                if sid in sessions and row is not None:
+                    sessions[sid]["ultima_mensagem_em"] = row["ts"]
+            unknown = [
+                dict(r)
+                for r in con.execute(
+                    "SELECT seq, admission_id, target_session_id, owner_epoch, outcome "
+                    "FROM session_admissions WHERE status = 'unknown' ORDER BY seq"
+                ).fetchall()
+            ]
+        finally:
+            con.close()
+    except (sqlite3.Error, OSError):
+        return base
+    base.update(
+        {
+            "disponivel": True,
+            "leases": leases,
+            "sessions": sessions,
+            "unknown_admissions": unknown,
+        }
+    )
+    return base
 
 
 # ---------------------------------------------------------------------------
@@ -371,6 +493,64 @@ def ler_sinais_agents_soul(args: argparse.Namespace) -> list[dict[str, Any]]:
     return sinais
 
 
+def _mapear_ordem_sessao(
+    ponte_items: list[dict[str, Any]], session_id: str, status: dict[str, Any]
+) -> tuple[str | None, str | None]:
+    for item in ponte_items:
+        if isinstance(item, dict) and str(item.get("session_id") or "") == session_id:
+            oid = str(item.get("order_id") or "") or None
+            projeto = item.get("projeto")
+            if oid and not projeto:
+                _, ordem = ordem_aberta(status, oid)
+                projeto = (ordem or {}).get("projeto")
+            return oid, projeto
+    return None, None
+
+
+def atualizar_snapshot_sessoes(
+    estado: dict[str, Any], hermes_state: dict[str, Any], now_iso: str
+) -> bool:
+    """Atualiza snapshot de contadores por session_id; devolve True se mudou."""
+    if not hermes_state.get("disponivel"):
+        return False
+    sessoes_st = estado.get("sessoes")
+    if not isinstance(sessoes_st, dict):
+        sessoes_st = {}
+        estado["sessoes"] = sessoes_st
+    sessoes = hermes_state.get("sessions") or {}
+    lease_sids = {str(x.get("conversation_id")) for x in hermes_state.get("leases") or []}
+    mudou = False
+    for sid, sess in sessoes.items():
+        if sid not in lease_sids and str(sess.get("title") or "") != "Gestor":
+            continue
+        if bool(sess.get("archived")) or sess.get("ended_at") is not None:
+            continue
+        novo = {
+            "message_count": sess.get("message_count"),
+            "api_call_count": sess.get("api_call_count"),
+            "ultima_mensagem_em": sess.get("ultima_mensagem_em"),
+            "visto_em": now_iso,
+        }
+        antigo = sessoes_st.get(sid)
+        if not isinstance(antigo, dict) or any(
+            antigo.get(k) != novo[k]
+            for k in ("message_count", "api_call_count", "ultima_mensagem_em")
+        ):
+            mudou = True
+        if not isinstance(antigo, dict):
+            sessoes_st[sid] = novo
+        else:
+            antigo.update(
+                {
+                    "message_count": novo["message_count"],
+                    "api_call_count": novo["api_call_count"],
+                    "ultima_mensagem_em": novo["ultima_mensagem_em"],
+                    "visto_em": now_iso,
+                }
+            )
+    return mudou
+
+
 def detectar_bloqueios(
     args: argparse.Namespace,
     *,
@@ -378,9 +558,20 @@ def detectar_bloqueios(
     ponte_items: list[dict[str, Any]],
     health_ok: bool,
     health_erro: str,
+    hermes_state: dict[str, Any] | None = None,
+    sess_snapshot: dict[str, Any] | None = None,
+    now_dt: _dt.datetime | None = None,
 ) -> list[dict[str, Any]]:
     bloqueios: list[dict[str, Any]] = []
     filtro = (args.order or "").strip()
+    if now_dt is None:
+        now_dt = agora_utc()
+    now_ts = now_dt.timestamp()
+    hstate = hermes_state if isinstance(hermes_state, dict) else {}
+    snapshot = sess_snapshot if isinstance(sess_snapshot, dict) else {}
+    sessoes_h = hstate.get("sessions") if isinstance(hstate.get("sessions"), dict) else {}
+    leases = hstate.get("leases") if isinstance(hstate.get("leases"), list) else []
+    live_sids: set[str] = set()
 
     # 1) sessao_parada
     for item in ponte_items:
@@ -449,6 +640,91 @@ def detectar_bloqueios(
             "_perfil": sinal.get("perfil"),
             "_detalhe": detalhe,
             "_ts": sinal.get("ts"),
+        })
+
+    # 4) sessao_presa: lease vivo (pid vivo) + contadores estaticos + mensagem velha
+    limite_preso = float(getattr(args, "limite_preso_min", LIMITE_PRESO_MIN_PADRAO))
+    for lease in leases:
+        try:
+            if float(lease.get("expires_at") or 0) <= now_ts:
+                continue
+        except (TypeError, ValueError):
+            continue
+        sid = str(lease.get("conversation_id") or "")
+        holder = str(lease.get("holder") or "")
+        if not sid:
+            continue
+        pid = _pid_do_holder(holder)
+        if not processo_vivo(pid):
+            continue
+        live_sids.add(sid)
+        sess = sessoes_h.get(sid)
+        if not isinstance(sess, dict):
+            continue
+        if bool(sess.get("archived")) or sess.get("ended_at") is not None:
+            continue
+        prev = snapshot.get(sid)
+        if not isinstance(prev, dict):
+            continue
+        if (
+            prev.get("message_count") != sess.get("message_count")
+            or prev.get("api_call_count") != sess.get("api_call_count")
+        ):
+            continue
+        ult_msg = sess.get("ultima_mensagem_em")
+        if ult_msg is None:
+            continue
+        try:
+            idade_min = (now_ts - float(ult_msg)) / 60.0
+        except (TypeError, ValueError):
+            continue
+        if idade_min <= limite_preso:
+            continue
+        oid, projeto = _mapear_ordem_sessao(ponte_items, sid, status)
+        if filtro and oid != filtro:
+            continue
+        ev = (
+            f"session_id={sid} holder={sanitizar(holder, 180)} "
+            f"ultima_mensagem_ha_min={idade_min:.1f} "
+            f"message_count={sess.get('message_count')} "
+            f"api_call_count={sess.get('api_call_count')} "
+            f"lease_expires_at={iso_utc(_dt.datetime.fromtimestamp(float(lease.get('expires_at')), _dt.timezone.utc))}"
+        )
+        bloqueios.append({
+            "tipo": "sessao_presa",
+            "order_id": oid,
+            "projeto": projeto,
+            "evidencia": ev,
+            "_session_id": sid,
+            "_holder": holder,
+        })
+
+    # 5) unknown_execution: admission status='unknown' em sessao relevante
+    for adm in hstate.get("unknown_admissions") or []:
+        sid = str(adm.get("target_session_id") or "")
+        if not sid:
+            continue
+        sess = sessoes_h.get(sid)
+        if not isinstance(sess, dict):
+            continue
+        if bool(sess.get("archived")) or sess.get("ended_at") is not None:
+            continue
+        relevante = (str(sess.get("title") or "") == "Gestor") or (sid in live_sids)
+        if not relevante:
+            continue
+        oid, projeto = _mapear_ordem_sessao(ponte_items, sid, status)
+        if filtro and oid != filtro:
+            continue
+        ev = (
+            f"seq={adm.get('seq')} admission_id={adm.get('admission_id')} "
+            f"target_session_id={sid} owner_epoch={adm.get('owner_epoch')}"
+        )
+        bloqueios.append({
+            "tipo": "unknown_execution",
+            "order_id": oid,
+            "projeto": projeto,
+            "evidencia": ev,
+            "_session_id": sid,
         })
     return bloqueios
 
@@ -683,10 +959,30 @@ def montar_escalacao(
             "- A ordem tem run aberto travado na ponte e a retomada automatica foi tentada ou "
             "esta no teto. Decidir se ha intervencao manual; o playbook nao reenvia a ordem."
         )
-    else:
+    elif tipo == "sessao_presa":
+        linhas.append(
+            "- A sessao tem lease vivo (renovado) mas os contadores nao mudam e a ultima "
+            "mensagem e antiga. O playbook nao mata processo nem reenvia ordem. Decidir a "
+            "intervencao manual na sessao."
+        )
+    elif tipo == "unknown_execution":
+        linhas.extend(
+            [
+                "- Ha admission com status='unknown' (409 unknown_execution) bloqueando novos "
+                "runs da sessao. O playbook nao mata sessao, nao escreve no state.db e nao "
+                "reenvia ordem.",
+                "- A saida `/discard` na sessao e decisao do MegaMan — nao fazer sozinho.",
+            ]
+        )
+    elif tipo == "agents_soul":
         linhas.append(
             "- A ordem bateu no bloqueio conhecido de AGENTS.md/SOUL.md. Decidir a delegacao "
             "da edicao pelo caminho permitido (OpenCode via brief) ou workaround."
+        )
+    else:
+        linhas.append(
+            "- Bloqueio conhecido reportado pelo vigia; decidir a intervencao manual. "
+            "O playbook nao mata sessao nem reenvia ordem."
         )
     if tipo == "agents_soul":
         linhas.extend([
@@ -977,15 +1273,25 @@ def processar_bloqueio(
     order_id = bloco.get("order_id")
     projeto = bloco.get("projeto")
     alvo = str(order_id) if order_id else "global"
-    chave = f"{tipo}|{alvo}"
+    tipos_sessao = ("sessao_presa", "unknown_execution")
+    session_id = str(bloco.get("_session_id") or "")
+    if tipo in tipos_sessao and session_id:
+        chave = f"{tipo}|{session_id}"
+        alvo_arquivo = session_id
+    else:
+        chave = f"{tipo}|{alvo}"
+        alvo_arquivo = alvo
+    cooldown_min = float(args.cooldown_min)
+    if tipo in tipos_sessao:
+        cooldown_min = max(cooldown_min, COOLDOWN_SESSAO_MIN)
 
     bloqueios_st = estado.setdefault("bloqueios", {})
     if not isinstance(bloqueios_st, dict):
         bloqueios_st = {}
         estado["bloqueios"] = bloqueios_st
     bstate = bloqueios_st.get(chave)
-    if em_cooldown(bstate, now_dt, args.cooldown_min):
-        detalhe = f"cooldown ativo ({limite_txt(args.cooldown_min)} min) para {chave}"
+    if em_cooldown(bstate, now_dt, cooldown_min):
+        detalhe = f"cooldown ativo ({limite_txt(cooldown_min)} min) para {chave}"
         rec = entrada_journal(
             now_iso,
             tipo=tipo,
@@ -1001,19 +1307,23 @@ def processar_bloqueio(
 
     sub_acoes: list[dict[str, Any]] = []
 
-    # b) regra do rio
-    sub_acoes.append(_acoes_rio(args, tipo, dry_run=dry_run))
+    if tipo in tipos_sessao:
+        # Vigia de sessao: so escala ao MegaMan; nao mata, nao reenvia, nao roda o rio.
+        pass
+    else:
+        # b) regra do rio
+        sub_acoes.append(_acoes_rio(args, tipo, dry_run=dry_run))
 
-    # c) retomada em sessao nova com inventario
-    if tipo in ("sessao_parada", "agents_soul") and order_id:
-        sub_acoes.append(
-            processar_retomada(
-                args, bloco, ctx, estado, now_iso=now_iso, dry_run=dry_run
+        # c) retomada em sessao nova com inventario
+        if tipo in ("sessao_parada", "agents_soul") and order_id:
+            sub_acoes.append(
+                processar_retomada(
+                    args, bloco, ctx, estado, now_iso=now_iso, dry_run=dry_run
+                )
             )
-        )
 
     stamp = now_dt.astimezone(_dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    escalacao_path = os.path.join(args.saida_dir, f"escalacao-{tipo}-{alvo}-{stamp}.md")
+    escalacao_path = os.path.join(args.saida_dir, f"escalacao-{tipo}-{alvo_arquivo}-{stamp}.md")
 
     if not dry_run:
         os.makedirs(os.path.dirname(os.path.abspath(escalacao_path)), exist_ok=True)
@@ -1076,6 +1386,15 @@ def processar_bloqueio(
 
 
 def cmd_detectar(args: argparse.Namespace) -> int:
+    if args.now:
+        now_dt = parse_iso(args.now)
+        if now_dt is None:
+            print(f"erro: --now invalido: {args.now!r}", file=sys.stderr)
+            return 1
+    else:
+        now_dt = agora_utc()
+    estado = carregar_estado(args.estado)
+    hstate = ler_estado_hermes(args.hermes_home, now_dt)
     ctx = coletar_contexto(args)
     bloqueios = detectar_bloqueios(
         args,
@@ -1083,6 +1402,9 @@ def cmd_detectar(args: argparse.Namespace) -> int:
         ponte_items=ctx["ponte_items"],
         health_ok=ctx["health_ok"],
         health_erro=ctx["health_erro"],
+        hermes_state=hstate,
+        sess_snapshot=estado.get("sessoes"),
+        now_dt=now_dt,
     )
     publicos = [bloqueio_publico(b) for b in bloqueios]
     if args.json:
@@ -1142,18 +1464,31 @@ def cmd_executar(args: argparse.Namespace) -> int:
         now_dt = agora_utc()
     now_iso = iso_utc(now_dt)
 
+    # Regra 6: domingo local nada roda.
+    if e_domingo_local(now_dt):
+        return 0
+
     ctx = coletar_contexto(args)
+    estado = carregar_estado(args.estado)
+    hstate = ler_estado_hermes(args.hermes_home, now_dt)
     bloqueios = detectar_bloqueios(
         args,
         status=ctx["status"],
         ponte_items=ctx["ponte_items"],
         health_ok=ctx["health_ok"],
         health_erro=ctx["health_erro"],
+        hermes_state=hstate,
+        sess_snapshot=estado.get("sessoes"),
+        now_dt=now_dt,
     )
+    mudou_snap = False
+    if not args.dry_run:
+        mudou_snap = atualizar_snapshot_sessoes(estado, hstate, now_iso)
     if not bloqueios:
+        if not args.dry_run and mudou_snap:
+            salvar_estado(args.estado, estado, now_iso)
         return 0
 
-    estado = carregar_estado(args.estado)
     todas_acoes: list[dict[str, Any]] = []
     agiu = False
     modificou_estado = False
@@ -1174,7 +1509,7 @@ def cmd_executar(args: argparse.Namespace) -> int:
             modificou_estado = True
 
     if not args.dry_run:
-        if modificou_estado:
+        if modificou_estado or mudou_snap:
             salvar_estado(args.estado, estado, now_iso)
         anexar_journal(args.journal, todas_acoes)
 
@@ -1221,6 +1556,7 @@ def adicionar_comuns(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--max-retomadas", dest="max_retomadas", type=int, default=d)
     parser.add_argument("--timeout", dest="timeout", type=float, default=d)
     parser.add_argument("--limite-min", dest="limite_min", type=float, default=d)
+    parser.add_argument("--limite-preso-min", dest="limite_preso_min", type=float, default=d)
     parser.add_argument("--now", default=d)
     parser.add_argument("--json", action="store_true", default=d)
     parser.add_argument("--order", default=d)
@@ -1274,6 +1610,7 @@ def aplicar_defaults(args: argparse.Namespace) -> None:
     pega("max_retomadas", TETO_RETOMADAS_PADRAO)
     pega("timeout", TIMEOUT_PADRAO)
     pega("limite_min", LIMITE_MIN_PADRAO)
+    pega("limite_preso_min", LIMITE_PRESO_MIN_PADRAO)
     pega("now", None)
     pega("json", False)
     pega("order", None)

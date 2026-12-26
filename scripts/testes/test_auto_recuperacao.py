@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import os
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -585,6 +586,322 @@ class TestAutoRecuperacao(unittest.TestCase):
         dj = self.cli("detectar", "--json")
         bloco = json.loads(dj.stdout)["bloqueios"][0]
         self.assertEqual(set(bloco.keys()), {"tipo", "order_id", "projeto", "evidencia"})
+
+
+    # ------------------------------------------------------------------ helpers novos
+    def criar_state_db(self, *, sessions=None, leases=None, admissions=None, messages=None):
+        path = self.hermes_home / "state.db"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        con = sqlite3.connect(str(path))
+        try:
+            con.execute(
+                "CREATE TABLE IF NOT EXISTS sessions ("
+                "id TEXT PRIMARY KEY, title TEXT, message_count INTEGER, "
+                "api_call_count INTEGER, last_activity_at REAL, archived INTEGER DEFAULT 0, "
+                "ended_at REAL)"
+            )
+            con.execute(
+                "CREATE TABLE IF NOT EXISTS messages ("
+                "id INTEGER PRIMARY KEY AUTOINCREMENT, session_id TEXT, timestamp REAL)"
+            )
+            con.execute(
+                "CREATE TABLE IF NOT EXISTS session_turn_leases ("
+                "conversation_id TEXT PRIMARY KEY, holder TEXT, acquired_at REAL, "
+                "expires_at REAL)"
+            )
+            con.execute(
+                "CREATE TABLE IF NOT EXISTS session_admissions ("
+                "seq INTEGER PRIMARY KEY AUTOINCREMENT, admission_id TEXT UNIQUE, "
+                "target_session_id TEXT, status TEXT, outcome TEXT, owner_epoch INTEGER)"
+            )
+            for sess in sessions or []:
+                con.execute(
+                    "INSERT OR REPLACE INTO sessions (id, title, message_count, "
+                    "api_call_count, last_activity_at, archived, ended_at) "
+                    "VALUES (?, ?, ?, ?, ?, ?, ?)",
+                    (
+                        sess["id"], sess.get("title"), sess.get("message_count", 0),
+                        sess.get("api_call_count", 0), sess.get("last_activity_at", 0),
+                        sess.get("archived", 0), sess.get("ended_at"),
+                    ),
+                )
+            for sid, ts in (messages or {}).items():
+                con.execute("DELETE FROM messages WHERE session_id = ?", (sid,))
+                con.execute(
+                    "INSERT INTO messages (session_id, timestamp) VALUES (?, ?)", (sid, ts)
+                )
+            for lease in leases or []:
+                con.execute(
+                    "INSERT OR REPLACE INTO session_turn_leases "
+                    "(conversation_id, holder, acquired_at, expires_at) VALUES (?, ?, ?, ?)",
+                    (
+                        lease["conversation_id"], lease["holder"],
+                        lease.get("acquired_at", 0), lease["expires_at"],
+                    ),
+                )
+            for adm in admissions or []:
+                con.execute(
+                    "INSERT INTO session_admissions "
+                    "(seq, admission_id, target_session_id, status, outcome, owner_epoch) "
+                    "VALUES (?, ?, ?, ?, ?, ?)",
+                    (
+                        adm["seq"], adm["admission_id"], adm["target_session_id"],
+                        adm.get("status", "unknown"), adm.get("outcome"),
+                        adm.get("owner_epoch"),
+                    ),
+                )
+            con.commit()
+        finally:
+            con.close()
+        return path
+
+    def atualizar_admission(self, admission_id, status):
+        con = sqlite3.connect(str(self.hermes_home / "state.db"))
+        try:
+            con.execute(
+                "UPDATE session_admissions SET status = ? WHERE admission_id = ?",
+                (status, admission_id),
+            )
+            con.commit()
+        finally:
+            con.close()
+
+    # 11 ---------------------------------------------------------------------
+    def test_11_sessao_presa_detecta_dry_run_escala_e_cooldown(self):
+        t0 = 1798285200.0  # 2026-12-26T11:40:00Z (sabado)
+        now0 = "2026-12-26T11:40:00Z"
+        now1 = "2026-12-26T11:41:00Z"
+        now6 = "2026-12-26T11:46:00Z"
+        now62 = "2026-12-26T12:42:00Z"
+        sid = "api_sessao_presa_1"
+        holder = f"pid={os.getpid()}:turn={sid}:platform=api_server"
+        ult_msg = t0 - 20 * 60  # 20 min antes
+        self.criar_state_db(
+            sessions=[{
+                "id": sid, "title": "Sessao de ordem",
+                "message_count": 42, "api_call_count": 17,
+                "last_activity_at": ult_msg, "archived": 0, "ended_at": None,
+            }],
+            leases=[{
+                "conversation_id": sid, "holder": holder,
+                "acquired_at": t0, "expires_at": t0 + 7200,
+            }],
+            messages={sid: ult_msg},
+        )
+        self.set_status(em_execucao=["IF-TEST-PRESA"],
+                        ordens=[self.ordem("IF-TEST-PRESA", projeto="IF")])
+        self.set_ponte_status([{
+            "order_id": "IF-TEST-PRESA", "projeto": "IF", "session_id": sid,
+            "perfil": "default", "run_id": "run-p", "status": "running",
+            "travada": False,
+        }])
+
+        # primeira leitura: so grava snapshot de contadores
+        r0 = self.cli("executar", "--json", "--now", now0)
+        self.assertEqual(r0.returncode, 0, r0.stdout + r0.stderr)
+        self.assertTrue(self.estado.exists())
+        est = json.loads(self.estado.read_text(encoding="utf-8"))
+        self.assertEqual(est["sessoes"][sid]["message_count"], 42)
+        self.assertEqual(est["sessoes"][sid]["api_call_count"], 17)
+
+        # segunda leitura: contadores estaticos + mensagem velha + lease vivo
+        d = self.cli("detectar", "--json", "--now", now1)
+        self.assertEqual(d.returncode, 0, d.stdout + d.stderr)
+        blocos = json.loads(d.stdout)["bloqueios"]
+        presa = [b for b in blocos if b["tipo"] == "sessao_presa"]
+        self.assertEqual(len(presa), 1, blocos)
+        b = presa[0]
+        self.assertEqual(set(b.keys()), {"tipo", "order_id", "projeto", "evidencia"})
+        self.assertEqual(b["order_id"], "IF-TEST-PRESA")
+        self.assertEqual(b["projeto"], "IF")
+        for trecho in (sid, holder, "ultima_mensagem_ha_min=21.0",
+                       "message_count=42", "api_call_count=17"):
+            self.assertIn(trecho, b["evidencia"])
+
+        # dry-run nao grava escalacao, journal nem altera estado
+        status_antes = self.estado.read_text(encoding="utf-8")
+        dry = self.cli("executar", "--dry-run", "--json", "--now", now1)
+        self.assertEqual(dry.returncode, 2, dry.stdout + dry.stderr)
+        self.assertEqual(self.escalacoes(), [])
+        self.assertFalse(self.journal.exists())
+        self.assertEqual(self.estado.read_text(encoding="utf-8"), status_antes)
+
+        # execucao real grava escalacao de 1 pagina e journal
+        r1 = self.cli("executar", "--json", "--now", now1)
+        self.assertEqual(r1.returncode, 2, r1.stdout + r1.stderr)
+        esc = self.saida_dir / f"escalacao-sessao_presa-{sid}-20261226T114100Z.md"
+        self.assertTrue(esc.exists(), self.escalacoes())
+        txt = esc.read_text(encoding="utf-8")
+        self.assertIn("sessao_presa", txt)
+        self.assertIn(sid, txt)
+        self.assertIn("nao mata processo nem reenvia", txt)
+        self.assertIn("message_count=42", txt)
+        self.assertEqual(len(self.escalacoes()), 1)
+        journal = self.ler_jsonl(self.journal)
+        self.assertTrue(any(j["tipo"] == "sessao_presa" and j["acao"] == "escalacao" for j in journal))
+
+        # dentro do cooldown de 60 min nao repete
+        r2 = self.cli("executar", "--json", "--now", now6)
+        self.assertEqual(r2.returncode, 0, r2.stdout + r2.stderr)
+        self.assertEqual(len(self.escalacoes()), 1)
+        self.assertTrue(any(j["acao"] == "skip" and j["resultado"] == "cooldown"
+                            for j in self.ler_jsonl(self.journal)))
+
+        # passado o cooldown, escala de novo
+        r3 = self.cli("executar", "--json", "--now", now62)
+        self.assertEqual(r3.returncode, 2, r3.stdout + r3.stderr)
+        self.assertEqual(len(self.escalacoes()), 2)
+
+    # 12 ---------------------------------------------------------------------
+    def test_12_sessao_presa_contadores_mudando_nao_e_presa(self):
+        t0 = 1798285200.0
+        sid = "api_sessao_muda"
+        holder = f"pid={os.getpid()}:turn={sid}"
+        ult_msg = t0 - 20 * 60
+        db = self.criar_state_db(
+            sessions=[{
+                "id": sid, "title": "Sessao ativa",
+                "message_count": 10, "api_call_count": 5,
+                "last_activity_at": ult_msg, "archived": 0, "ended_at": None,
+            }],
+            leases=[{
+                "conversation_id": sid, "holder": holder,
+                "acquired_at": t0, "expires_at": t0 + 3600,
+            }],
+            messages={sid: ult_msg},
+        )
+        r0 = self.cli("executar", "--json", "--now", "2026-12-26T11:40:00Z")
+        self.assertEqual(r0.returncode, 0, r0.stdout + r0.stderr)
+
+        # contadores evoluem entre as duas leituras -> nao e presa
+        con = sqlite3.connect(str(db))
+        try:
+            con.execute(
+                "UPDATE sessions SET message_count = 11, api_call_count = 6 WHERE id = ?",
+                (sid,),
+            )
+            con.commit()
+        finally:
+            con.close()
+
+        d = self.cli("detectar", "--json", "--now", "2026-12-26T11:41:00Z")
+        self.assertEqual(d.returncode, 0, d.stdout + d.stderr)
+        self.assertEqual(json.loads(d.stdout), {"bloqueios": []})
+        r1 = self.cli("executar", "--json", "--now", "2026-12-26T11:41:00Z")
+        self.assertEqual(r1.returncode, 0, r1.stdout + r1.stderr)
+        self.assertEqual(self.escalacoes(), [])
+
+    # 13 ---------------------------------------------------------------------
+    def test_13_unknown_execution_detecta_escala_e_some_quando_status_muda(self):
+        sid = "api_sessao_gestor_unknown"
+        adm_id = "adm_unknown_128"
+        self.criar_state_db(
+            sessions=[{
+                "id": sid, "title": "Gestor", "message_count": 20,
+                "api_call_count": 8, "last_activity_at": 1798290000.0,
+                "archived": 0, "ended_at": None,
+            }],
+            admissions=[{
+                "seq": 128, "admission_id": adm_id, "target_session_id": sid,
+                "status": "unknown", "outcome": None, "owner_epoch": 23,
+            }],
+        )
+
+        d = self.cli("detectar", "--json", "--now", "2026-12-26T12:00:00Z")
+        self.assertEqual(d.returncode, 0, d.stdout + d.stderr)
+        blocos = json.loads(d.stdout)["bloqueios"]
+        unk = [b for b in blocos if b["tipo"] == "unknown_execution"]
+        self.assertEqual(len(unk), 1, blocos)
+        b = unk[0]
+        self.assertEqual(set(b.keys()), {"tipo", "order_id", "projeto", "evidencia"})
+        for trecho in ("seq=128", f"admission_id={adm_id}",
+                       f"target_session_id={sid}", "owner_epoch=23"):
+            self.assertIn(trecho, b["evidencia"])
+
+        r = self.cli("executar", "--json", "--now", "2026-12-26T12:00:00Z")
+        self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+        esc = self.saida_dir / f"escalacao-unknown_execution-{sid}-20261226T120000Z.md"
+        self.assertTrue(esc.exists(), self.escalacoes())
+        txt = esc.read_text(encoding="utf-8")
+        self.assertIn("unknown_execution", txt)
+        self.assertIn("/discard", txt)
+        self.assertIn("decisao do MegaMan", txt)
+        self.assertIn(adm_id, txt)
+        journal = self.ler_jsonl(self.journal)
+        self.assertTrue(any(j["tipo"] == "unknown_execution" and j["acao"] == "escalacao"
+                            for j in journal))
+        self.assertEqual([c for c in self.ler_jsonl(self.ponte_record) if "contingencia" in c], [])
+        self.assertFalse(self.hermes_record.exists())
+
+        # status muda -> some o bloqueio
+        self.atualizar_admission(adm_id, "terminal")
+        d2 = self.cli("detectar", "--json", "--now", "2026-12-26T12:01:00Z")
+        self.assertEqual(d2.returncode, 0, d2.stdout + d2.stderr)
+        self.assertEqual(json.loads(d2.stdout), {"bloqueios": []})
+
+    # 14 ---------------------------------------------------------------------
+    def test_14_sessao_antiga_arquivada_e_sem_lease_ignorada(self):
+        self.criar_state_db(
+            sessions=[
+                {
+                    "id": "sess_gestor_arquivada", "title": "Gestor",
+                    "message_count": 1, "api_call_count": 1, "last_activity_at": 1.0,
+                    "archived": 1, "ended_at": None,
+                },
+                {
+                    "id": "sess_antiga_morta", "title": "Redesenho antigo",
+                    "message_count": 1, "api_call_count": 1, "last_activity_at": 1.0,
+                    "archived": 0, "ended_at": 2.0,
+                },
+                {
+                    "id": "sess_outra_viva", "title": "Outra sessao",
+                    "message_count": 3, "api_call_count": 2, "last_activity_at": 1798290000.0,
+                    "archived": 0, "ended_at": None,
+                },
+            ],
+            leases=[{
+                "conversation_id": "sess_outra_viva",
+                "holder": f"pid={os.getpid()}:turn=1",
+                "acquired_at": 1798290000.0, "expires_at": 1798290000.0 + 3600,
+            }],
+            admissions=[
+                {
+                    "seq": 1, "admission_id": "adm_arquivada",
+                    "target_session_id": "sess_gestor_arquivada", "status": "unknown",
+                    "outcome": None, "owner_epoch": 1,
+                },
+                {
+                    "seq": 2, "admission_id": "adm_morta",
+                    "target_session_id": "sess_antiga_morta", "status": "unknown",
+                    "outcome": None, "owner_epoch": 2,
+                },
+            ],
+        )
+        d = self.cli("detectar", "--json", "--now", "2026-12-26T12:00:00Z")
+        self.assertEqual(d.returncode, 0, d.stdout + d.stderr)
+        self.assertEqual(json.loads(d.stdout), {"bloqueios": []})
+
+    # 15 ---------------------------------------------------------------------
+    def test_15_domingo_local_sem_acao(self):
+        sid = "api_gestor_domingo"
+        self.criar_state_db(
+            sessions=[{
+                "id": sid, "title": "Gestor", "message_count": 1,
+                "api_call_count": 1, "last_activity_at": 1798290000.0,
+                "archived": 0, "ended_at": None,
+            }],
+            admissions=[{
+                "seq": 9, "admission_id": "adm_dom", "target_session_id": sid,
+                "status": "unknown", "outcome": None, "owner_epoch": 1,
+            }],
+        )
+        # 2026-12-27T12:00:00Z e domingo em America/Sao_Paulo
+        r = self.cli("executar", "--json", "--now", "2026-12-27T12:00:00Z")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual(r.stdout.strip(), "")
+        self.assertFalse(self.saida_dir.exists())
+        self.assertFalse(self.journal.exists())
+        self.assertFalse(self.estado.exists())
 
 
 if __name__ == "__main__":

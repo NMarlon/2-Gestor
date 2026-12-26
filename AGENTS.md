@@ -106,6 +106,15 @@ motor, se ele ordenar. Tarefa agendada de PowerShell roda via lançador sem cons
 via `pythonw.exe`. Instalador de tarefa confere as 3 tarefas e não engole erro.
 Canônico: `DOCS/12-REGRAS-OCULTAS-2026-12-26.md`.
 
+**Esperas com prazo e escalada (regra do DEV, 2026-12-26).** Toda espera tem prazo e
+escalada; nada de sessão dormindo sem dono. `approvals.timeout` ≤ 600 s (vigente 300 s);
+em `api_server` não-streaming não se edita `AGENTS.md`/`SOUL.md` pela ferramenta do Hermes
+(só via brief ao OpenCode; editar `AGENTS.md` por último); processo em background tem dono e
+coletor com prazo (`process_manage wait` ≤ 120 s); vigia de `sessao_presa` e
+`unknown_execution` escala ao MegaMan sem matar nem reenviar; motor com despacho 3
+tentativas+backoff→ESCALADA e liveness 10/20 min→TRAVADA→2 recuperações/15 min→ESCALADA;
+domingo nada roda. Canônico: `DOCS/13-ESPERAS-PRAZO-ESCALADA-2026-12-26.md`.
+
 **Sessão.** Uma sessão viva por gestor/projeto. Sessão nova só se a viva quebrar, o contexto ficar enorme ou ela começar a alucinar — e registre qual sessão carrega qual ordem (regra do NMarlon de 2026-12-24; `DOCS/11-REGRAS-NMARLON-2026-12-24.md`). Ao fechar a ordem, grave o estado em `DOCS/`; não abra sessão nova só porque a ordem terminou. Ordem de leitura para gastar menos contexto: `DOCS/00-INDICE.md` → a seção da tarefa → o arquivo citado. O canal `DOCS/08-GERENTE/PARA-GESTORES.md` foi aposentado junto com o cargo de Gerente (2026-12-23); escalação de exceção vai ao **MegaMan**. Não releia o que já está resumido em documento.
 
 ## Mapa
