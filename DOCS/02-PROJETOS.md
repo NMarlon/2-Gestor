@@ -372,7 +372,7 @@ git, log ou relatório; fica em `dados/config.json`, gitignored. O app escuta s�
 
 ---
 
-## P-12 · FileFuse (app desktop) — número provisório
+## P-12 · FileFuse (app desktop)
 
 > **Medição do GESTOR · 2026-12-17:** ficha sincronizada com as T-P12-001 a T-P12-003.
 > Supabase descartado pelo Marlon em 10/12; feedback grava no MySQL `marlo470_filefuse`
@@ -403,7 +403,7 @@ Release: `https://github.com/NMarlon/FileFuse-Releases/releases/tag/v0.2.3` (pub
 2026-12-11T14:28:07Z; `draft: false`, `prerelease: false`). Validação do DEV (17/12):
 0.2.3 testada a partir de `releases/0.2.3` — *"parece ok pra mim"*.
 
-*Número provisório: P-12 é o primeiro livre; o Gerente confirma no registro.*
+*Número P-12 do registro (não é mais provisório — 2026-12-26, IF-20261226-014): P-16, atribuído pelo Gerente em 22/12, já conta P-01..P-15 como anteriores; o Gerente foi aposentado em 23/12 (`IF-20261223-008`).*
 
 ---
 
@@ -421,7 +421,7 @@ Release: `https://github.com/NMarlon/FileFuse-Releases/releases/tag/v0.2.3` (pub
 | Caderno | `docs/GESTOR/GESTOR.md` (no repo do projeto; regra 14/12) |
 | Risco principal | Formato do registro é hipótese até os primeiros estudos reais; a pasta `Planejamento/` é do DEV e a IA não escreve nela |
 
-*Número provisório: P-13 é o primeiro livre; o Gerente confirma no registro.*
+*Número P-13 do registro (não é mais provisório — 2026-12-26, IF-20261226-014): P-16, atribuído pelo Gerente em 22/12, já conta P-01..P-15 como anteriores; o Gerente foi aposentado em 23/12 (`IF-20261223-008`).*
 
 ---
 
@@ -438,7 +438,7 @@ Release: `https://github.com/NMarlon/FileFuse-Releases/releases/tag/v0.2.3` (pub
 | Docs do projeto | `GESTOR.md` (caderno) e `evidencias/` na pasta do projeto |
 | Risco principal | Correção mexe em config/bancos vivos do Hermes — exige backup e rollback; atualização do MSIX depende do DEV |
 
-*Número provisório: P-14 é o primeiro livre; o Gerente confirma no registro.*
+*Número P-14 do registro (não é mais provisório — 2026-12-26, IF-20261226-014): P-16, atribuído pelo Gerente em 22/12, já conta P-01..P-15 como anteriores; o Gerente foi aposentado em 23/12 (`IF-20261223-008`).*
 
 ---
 
@@ -454,7 +454,7 @@ Release: `https://github.com/NMarlon/FileFuse-Releases/releases/tag/v0.2.3` (pub
 | Caderno | `DOCS/P-15-Hermes-API-Server/GESTOR.md` |
 | Risco principal | O comando pedido de Tailscale Serve substituiu a raiz 443 que apontava para o OpenCode (`127.0.0.1:28894`); OpenCode local segue de pé, sem rota tailnet |
 
-*Número provisório: P-15 é o primeiro livre; o Gerente confirma no registro.*
+*Número P-15 do registro (não é mais provisório — 2026-12-26, IF-20261226-014): P-16, atribuído pelo Gerente em 22/12, já conta P-01..P-15 como anteriores; o Gerente foi aposentado em 23/12 (`IF-20261223-008`).*
 
 ---
 

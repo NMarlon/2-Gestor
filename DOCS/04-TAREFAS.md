@@ -1,7 +1,11 @@
 # 04 — Tarefas
 
-> Para a próxima IA: pegue a primeira 🟡, siga o "como proceder", ao terminar
-> atualize o status, registre a evidência e commite.
+> **Nota (2026-12-26, IF-20261226-014):** registro histórico — mistura tarefas fechadas
+> (🟢/✅) e abertas (🟡/⚪/🔴) em ordem de criação; não é fila. A frente ativa é a fila
+> aprovada + ledger do Industries Flow (`C:\MarlonScripts\2.3 - Fiscal\log\industries-flow.jsonl`,
+> motor em `C:\MarlonScripts\2.1 - Industries Flow`); a ordem vem de lá.
+> Tarefa antiga sem ordem: siga o "como proceder" do bloco, atualize o status, registre a
+> evidência e commite.
 
 Legenda: 🟢 feito e verificado · 🟡 em andamento · 🔴 bloqueado · ⚪ não iniciado
 

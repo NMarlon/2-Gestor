@@ -12,7 +12,7 @@
 | "Qual o template copiável de brief mínimo?" | [`TEMPLATE-BRIEF-MINIMO.md`](TEMPLATE-BRIEF-MINIMO.md) |
 | "Qual o formato v1 e o template copiável do relato curto fixo?" | [`TEMPLATE-RELATO-CURTO.md`](TEMPLATE-RELATO-CURTO.md) e `C:\MarlonScripts\2.1 - Industries Flow\DOCS\BRIEF-E-RELATO-PADRAO.md` |
 | "Já tentaram isso e deu errado?" | [`03-ERROS-E-APRENDIZADOS.md`](03-ERROS-E-APRENDIZADOS.md) |
-| "O que eu faço agora?" | [`04-TAREFAS.md`](04-TAREFAS.md) |
+| "Qual o histórico de tarefas (fechadas e abertas)?" | [`04-TAREFAS.md`](04-TAREFAS.md) — registro histórico, não a fila ativa; a frente ativa é a fila aprovada + ledger do Industries Flow (`C:\MarlonScripts\2.3 - Fiscal\log\industries-flow.jsonl`, motor em `C:\MarlonScripts\2.1 - Industries Flow`) |
 | "O que ficou para depois?" | [`05-BACKLOG-E-IDEIAS.md`](05-BACKLOG-E-IDEIAS.md) |
 | "O que está esperando o Marlon?" | [`06-PERGUNTAS.md`](06-PERGUNTAS.md) |
 | "Peguei um projeto: onde está o caderno e o que é só meu?" | O caderno `GESTOR.md` mora no `DOCS/` do repo do projeto (regra de 14/12, ver `07-GESTORES.md`); neste workspace só quando for o caso (ex.: [`P-15-Hermes-API-Server/GESTOR.md`](P-15-Hermes-API-Server/GESTOR.md)) |
@@ -57,7 +57,7 @@ regra, conflito entre projetos) escala ao **MegaMan**. Gestor de projeto lê; n�
 | `../scripts/oc-brief.ps1` | Canal oficial gestor → OpenCode. |
 | `../briefs/` | Histórico de briefs enviados ao OpenCode. |
 | `C:\MarlonScripts\2.1 - Industries Flow\` | Pasta central da organização: mapa único de cargos/pastas e regras transversais. Todo cargo novo lê ao nascer. |
-| `C:\MarlonScripts\2.3 - Fiscal\` | Casa própria do Fiscal: regras, checagens F1–F14, JSONL e desenho (script e despachante são Fase 0, ainda não implementados). |
+| `C:\MarlonScripts\2.3 - Fiscal\` | Casa própria do Fiscal: regras, checagens F1–F14, JSONL e desenho (script, despachante e JSONL são a Fase 0, implementada em 21/12/2026 — `DOCS/FASE-0.md` no próprio 2.3). |
 
 ## Convenções
 

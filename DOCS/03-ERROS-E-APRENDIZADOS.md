@@ -815,34 +815,6 @@ consequência dela. Critério impossível é pior que critério nenhum — ele e
 maquiar resultado ou a te devolver a bola. Quando o executor contesta um número, a primeira
 hipótese é que ele está certo.
 
-## E-038 · Um agente commitou com a identidade do Marlon (2026-11-25)
-
-**O que aconteceu.** O commit `578b4b9` no repo da Jessica Haguiwara — a mudança do texto de
-WhatsApp do rodapé — saiu com autor **"Marlon Rebello Viana <marlonrviana@gmail.com>"**. Não
-foi o Marlon que fez. Foi um agente que rodou `git commit` sem `-c user.name` / `-c
-user.email`, e o git pegou a identidade **global** da máquina.
-
-**Por que importa.** O `git log` é a resposta para "quem fez isso e quando". Se agente assina
-como o DEV, o histórico mente: daqui a três meses o Marlon vai olhar um commit, achar que
-foi ele, e não vai lembrar. Pior: apaga o rastro de qual agente errou o quê — que é
-justamente o que o `commit-agent.sh` existe para evitar.
-
-**Como aconteceu sem ninguém notar.** `commit-agent.sh` sempre passou identidade própria
-(`git -c user.name=... commit`). O buraco é o comando cru: qualquer `git commit` avulso
-dentro de um agente cai na identidade global. E ninguém checa autor depois.
-
-**O que fiz.** Hook `pre-commit` que **recusa** commit cujo `GIT_AUTHOR_EMAIL` seja o do
-Marlon, instalado nos quatro repos (2-Gestor, Jessica, Painel, P-06) por
-`scripts/instalar-hook-identidade.sh`. Teste em repo descartável: commit com a identidade
-dele → `COMMIT RECUSADO`, e o commit não acontece; commit com `GESTOR-P03` → passa.
-
-**Lição.** Regra que depende de disciplina não é regra, é intenção. A identidade do commit
-tem que ser **imposta pelo repositório**, não lembrada pelo agente. O hook é a diferença
-entre "a gente combinou" e "não é possível".
-
-**Nota honesta.** O commit `578b4b9` já está na história e **não se reescreve** (regra do
-Marlon). Ele fica; o que muda é que não acontece de novo.
-
 ## E-039 · Matar o wrapper não mata o executor (2026-11-26)
 
 **O que aconteceu.** Matei o processo `oc-brief.ps1` no meio da T-P06-017 para liberar o repo
@@ -1538,6 +1510,36 @@ O credencial do GitHub do NMarlon ja esta no Windows Credential Manager (`git:ht
 **Por que dói:** fechar uma ordem sem a próxima já registrada no despachante é tempo morto garantido (até o MegaMan acordar/registrar); o cron fica 100% vivo mas ocioso, o painel não avisa nada e o tempo entre ordens se acumula em intervalos de madrugada/manhã. Sem alerta de ociosidade, ninguém percebe que há fila aprovada parada esperando registro.
 
 **Regra:** fila aprovada no PC precisa de item promovível (`gate` vazio, `projeto`, `aprovacao`, `descricao`, `order_id` vazio) + **vigia de 5 min determinístico e sem IA** (`vigia_despacho.py`, tarefa Windows `IndustriesFlow-VigiaDespacho`, instalador `instalar_vigia_despacho.ps1`) que promove no máximo 1 item por tick quando não há pendente despachável registrada, chamando `despachante.py registrar-ordem` com descrição `[fila:<id>] ...` (idempotente pelo marcador no log fiscal) e depois o mesmo `cron-disparar.py` (claim atômico intacto); e **alerta de ociosidade** (X=20 min) com estado `2.3 - Fiscal/estado/ociosidade.json` (gitignored) + campo `ociosidade` no sync + banner "Fila ociosa" no painel quando `alerta=true`. Itens com `gate` ou sem aprovação continuam marcos GATE/FUTURO/FINAL e nunca são promovidos. O vigia nunca reescreve `fila-pendente.json` nem o JSONL do Fiscal. Correção aplicada na IF-20261225-004 (domingo nunca, 24h seg–sáb, sem teto diário preservados; `cron-disparar.py`/`despachante.py`/`fiscal.py` não alterados).
+
+## E-083 · Um agente commitou com a identidade do Marlon (2026-11-25)
+
+> **Numeração (2026-12-26, IF-20261226-014):** este erro nasceu como E-038, duplicado do E-038 anterior (dois E-038 de 2026-11-25); renumerado para E-083 para fechar a lacuna, sem mexer em E-039..E-084.
+
+**O que aconteceu.** O commit `578b4b9` no repo da Jessica Haguiwara — a mudança do texto de
+WhatsApp do rodapé — saiu com autor **"Marlon Rebello Viana <marlonrviana@gmail.com>"**. Não
+foi o Marlon que fez. Foi um agente que rodou `git commit` sem `-c user.name` / `-c
+user.email`, e o git pegou a identidade **global** da máquina.
+
+**Por que importa.** O `git log` é a resposta para "quem fez isso e quando". Se agente assina
+como o DEV, o histórico mente: daqui a três meses o Marlon vai olhar um commit, achar que
+foi ele, e não vai lembrar. Pior: apaga o rastro de qual agente errou o quê — que é
+justamente o que o `commit-agent.sh` existe para evitar.
+
+**Como aconteceu sem ninguém notar.** `commit-agent.sh` sempre passou identidade própria
+(`git -c user.name=... commit`). O buraco é o comando cru: qualquer `git commit` avulso
+dentro de um agente cai na identidade global. E ninguém checa autor depois.
+
+**O que fiz.** Hook `pre-commit` que **recusa** commit cujo `GIT_AUTHOR_EMAIL` seja o do
+Marlon, instalado nos quatro repos (2-Gestor, Jessica, Painel, P-06) por
+`scripts/instalar-hook-identidade.sh`. Teste em repo descartável: commit com a identidade
+dele → `COMMIT RECUSADO`, e o commit não acontece; commit com `GESTOR-P03` → passa.
+
+**Lição.** Regra que depende de disciplina não é regra, é intenção. A identidade do commit
+tem que ser **imposta pelo repositório**, não lembrada pelo agente. O hook é a diferença
+entre "a gente combinou" e "não é possível".
+
+**Nota honesta.** O commit `578b4b9` já está na história e **não se reescreve** (regra do
+Marlon). Ele fica; o que muda é que não acontece de novo.
 
 ## E-084 — Rodada complementar do OpenCode commitou com identidade do DEV (2026-12-25)
 
