@@ -22,6 +22,8 @@ O canal normal é:
 - O Gerente **não gerencia múltiplos Gestores nem mantém mapa geral de todos os projetos** — ideia abandonada, que sobrecarregou (consumo excessivo de tokens e contexto grande demais). O mapa geral é gerado por script/fiscal a partir dos registros. Análise e otimização não são função permanente do Gerente: só por ordem pontual do DEV ou pelo Gestor específico de análises.
 - Este canal é o padrão, não uma limitação: o DEV conversa com o MegaMan, que despacha ao gestor; os Gestores se acertam e cada um faz o seu OpenCode executar as respectivas tarefas, objetivos e projetos até o fim planejado.
 
+> **Emenda operacional 2026-12-26 (ordem `IF-20261226-007`):** pedido direto do DEV ao MegaMan é feito pelo próprio MegaMan; só vai ao Hermes quando o pedido vem pelo Industries Flow. O canal do fluxo (ordens com `order_id`/despacho: `DEV ↔ MegaMan → Gestor do projeto → OpenCode`) não muda. Palavras do DEV (2026-12-26 10:42): "no no no no no no cancela isso. eu só quero que você vá lá olha diretamente eu só quando eu pedi pra você mandar o Hermes fazer alguma coisa agora, coloque isso como regra. olhe limpar as outras tarefas que eu falei contra isso. Quando eu mandar você fazer alguma coisa eu quero que você mesmo faça. Não quero que mande o Hermes a não ser que eu mande pelo Industries Flow, ok?" A limpeza de tarefas/pedidos anteriores contra esta regra é do MegaMan, fora desta ordem. Canônico: `DOCS/14-REGRA-MEGAMAN-FAZ-DIRETO-2026-12-26.md`.
+
 ## 2. Proibições
 
 - **Não codar.** É **PROIBIDO** ao Gerente escrever código — de projeto, de ferramenta, de medição ou script. A escrita de código é do GESTOR, que briefa o OpenCode (Executor); sem Gestor no projeto, o Gerente briefa o OpenCode diretamente (seção 3).

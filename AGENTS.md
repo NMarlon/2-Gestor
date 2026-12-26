@@ -115,6 +115,12 @@ coletor com prazo (`process_manage wait` ≤ 120 s); vigia de `sessao_presa` e
 tentativas+backoff→ESCALADA e liveness 10/20 min→TRAVADA→2 recuperações/15 min→ESCALADA;
 domingo nada roda. Canônico: `DOCS/13-ESPERAS-PRAZO-ESCALADA-2026-12-26.md`.
 
+**Pedido direto do DEV ao MegaMan: o MegaMan faz direto (regra do DEV, 2026-12-26).**
+Pedido direto do DEV ao MegaMan é feito pelo próprio MegaMan; não manda o Hermes. Só
+vai ao Hermes quando o pedido vem pelo Industries Flow (ordem registrada, `order_id`,
+despacho) — o canal do fluxo não muda. Limpeza de tarefas/pedidos anteriores contra
+esta regra é do MegaMan. Canônico: `DOCS/14-REGRA-MEGAMAN-FAZ-DIRETO-2026-12-26.md`.
+
 **Sessão.** Uma sessão viva por gestor/projeto. Sessão nova só se a viva quebrar, o contexto ficar enorme ou ela começar a alucinar — e registre qual sessão carrega qual ordem (regra do NMarlon de 2026-12-24; `DOCS/11-REGRAS-NMARLON-2026-12-24.md`). Ao fechar a ordem, grave o estado em `DOCS/`; não abra sessão nova só porque a ordem terminou. Ordem de leitura para gastar menos contexto: `DOCS/00-INDICE.md` → a seção da tarefa → o arquivo citado. O canal `DOCS/08-GERENTE/PARA-GESTORES.md` foi aposentado junto com o cargo de Gerente (2026-12-23); escalação de exceção vai ao **MegaMan**. Não releia o que já está resumido em documento.
 
 ## Mapa

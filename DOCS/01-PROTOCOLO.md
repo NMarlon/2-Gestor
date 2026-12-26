@@ -10,7 +10,7 @@ MegaMan).
 | Papel | Quem | Faz |
 |---|---|---|
 | Gerente | **aposentado (2026-12-23)** | Cargo aposentado por decisão do DEV; histórico em `08-GERENTE/REGRAS.md`. Exceção (gestor travado, quebra de regra, conflito entre projetos) escala ao MegaMan |
-| MegaMan | canal | Despacha as ordens aprovadas direto ao gestor do projeto; recebe a escalação de exceção; certifica |
+| MegaMan | canal | Despacha as ordens aprovadas direto ao gestor do projeto; recebe a escalação de exceção; certifica; faz ele mesmo o pedido direto do DEV (só vai ao Hermes pelo Industries Flow) |
 | Gestor | Hermes (um por projeto) | Recebe a ordem do MegaMan, registra o `order_id` no Fiscal por script, decide, briefa, verifica, commita, reporta |
 | Executor | OpenCode (CLI, via `oc-brief.ps1`) | Escreve código, roda comandos, entrega diff |
 | Fiscal | script determinístico | Mede conformidade e aponta; não absolve nem corrige Gestor; pausa a fila do projeto em violação grave; fora da hierarquia |
@@ -20,6 +20,8 @@ O gestor **não digita código de projeto**. Ele lê, inspeciona, roda verifica�
 escreve brief. Exceção: documentação de gestão deste workspace. Nenhum cargo da
 hierarquia escreve código de projeto, ferramenta, medição ou script: tudo vira brief
 ao OpenCode (`Dos GERENTES.md`, seções 2 e 3).
+
+**Emenda operacional 2026-12-26 (ordem `IF-20261226-007`):** pedido direto do DEV ao MegaMan é feito pelo próprio MegaMan; só vai ao Hermes quando o pedido vem pelo Industries Flow. Palavras do DEV (2026-12-26 10:42): "no no no no no no cancela isso. eu só quero que você vá lá olha diretamente eu só quando eu pedi pra você mandar o Hermes fazer alguma coisa agora, coloque isso como regra. olhe limpar as outras tarefas que eu falei contra isso. Quando eu mandar você fazer alguma coisa eu quero que você mesmo faça. Não quero que mande o Hermes a não ser que eu mande pelo Industries Flow, ok?" Canônico: `14-REGRA-MEGAMAN-FAZ-DIRETO-2026-12-26.md`.
 
 ## 2. Canal com o OpenCode
 
@@ -38,6 +40,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/oc-brief.ps1 \
 
 O canal normal é Gestor → OpenCode. Projeto sem Gestor: o MegaMan cria gestor ou
 manda direto ao OpenCode via sessão do projeto (`Dos GERENTES.md`, seção 3).
+Pedido direto do DEV ao MegaMan é feito por ele mesmo; ao Hermes só vai o que vem
+pelo Industries Flow (`14-REGRA-MEGAMAN-FAZ-DIRETO-2026-12-26.md`).
 
 ## 3. Anatomia de um brief que funciona
 
