@@ -5,7 +5,7 @@ Ordem: IF-20261226-017 · Script: `C:\MarlonScripts\2-Gestor\scripts\hermes_back
 ## O que entra
 Origem: `C:\Users\Marlon\AppData\Local\hermes`.
 - Arquivos do topo: `config.yaml`, `.env`, `auth.json`, `SOUL.md`, `state.db`, `kanban.db`, `projects.db`, `response_store.db`, `runs_idempotency.db`, `shared-state.db`, `verification_evidence.db`.
-- `state.db` (e cada `*.db` encontrado): copiado via API de backup do `sqlite3` (`src.backup(dst)`, consistente com o banco em uso), deixando um `.db` único e consistente no zip — nunca `-wal`/`-shm` soltos.
+- `state.db` (e cada `*.db` encontrado): copiado via API de backup do `sqlite3` (`src.backup(dst)`, consistente com o banco em uso), deixando um `.db` único e consistente no zip — nunca `-wal`/`-shm` soltos. Medido em 26/12: `backup()` do `state.db` leva 10–14 s.
 - Diretórios: `cron/`, `memories/`, `memory/`, `skills/`, `desktop/` (se existir) e `profiles/` (cada perfil: configs, `*.db`, `SOUL.md`/`AGENTS.md`, memórias, skills, cron).
 - Zip com `compresslevel=1` (zip do Hermes completo fica grande; ver tamanho no relato).
 
