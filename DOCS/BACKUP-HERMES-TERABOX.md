@@ -49,3 +49,11 @@ Verificação do zip: abrir com `zipfile`, extrair `state.db` e rodar `PRAGMA in
 Não há app, credencial nem sessão Terabox na máquina (checado em 2026-12-26: `Program Files`/`Local`, variáveis `TERABOX_*`; nada). `--enviar` imprime `Terabox bloqueado: sem credencial/sessao do NMarlon — ver Decidir` e sai com exit 3, sem tentar rede/login. Ponto de extensão: implementar o upload no ramo `if args.enviar:` de `main()` (após a checagem de credencial), mantendo o backup local antes.
 
 Decidir: NMarlon fornecer credencial/sessao Terabox (ou autorizar o app Terabox) para ligar o envio; backup local ja funciona.
+
+## Terabox ligado pelo app Terabox Auto-Backuper (IF-20261228-008, resolve o Decidir acima)
+- O envio ao Terabox NAO e pelo `--enviar` (segue exit 3); e pelo app `C:\MarlonScripts\1-Mini-Projetos\Terabox Auto-Backuper` (FastAPI `127.0.0.1:8765`), que sincroniza a pasta do backup para o Terabox.
+- Mapping 2 do app (`Hermes Agent - backup diario`): origem `C:\ARCA\Backup\Hermes` **so o topo** (`include_subfolders=false`: zips `hermes-backup-*.zip`, `hermes-backup.log`, `perfil-conversa-*.zip`; `rotation/` e `logs/` ficam fora) -> remoto `/Backup Terabox Auto-Backuper/Hermes Agent/Backups`.
+- Auth do app: cookies do navegador (Dia, `dia:Profile 2`) via `rookie-cookies` **0.5.9** (o 0.6.0 e bloqueado pelo Windows Defender); jsToken renova sozinho (`/api/status` authenticated=true).
+- App oculto e com autostart: setting `autostart=true` -> HKCU Run `TeraboxAutoBackuper` = `"...pythonw.exe" "...Terabox Auto-Backuper\app.py" --hidden` (flag `--hidden`: nao abre navegador). `auto_sync=true`, intervalo 30 min.
+- Prova de envio (2026-12-28, run 99 `completed`): 3 arquivos uploaded (zip 670.850.037 B, log 281 B, perfil-conversa 2.799.507 B), 0 falhas; preview seguinte = `skip 3`; manifesto global com os 3 em `.../Hermes Agent/Backups`.
+- Doc do app: `Terabox Auto-Backuper/DOCS/HERMES-BACKUP.md`. Operacao: `POST /api/sync/preview|start {"mapping_ids":[2]}`, `GET /api/sync/status|history`.
