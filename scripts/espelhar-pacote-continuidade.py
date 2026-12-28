@@ -11,6 +11,7 @@
 Uso: python scripts/espelhar-pacote-continuidade.py
 """
 
+import argparse
 import hashlib
 import json
 import os
@@ -58,8 +59,8 @@ def tree_stats(path):
     return files, total
 
 
-def read_url():
-    with open(URL_FILE, "r", encoding="utf-8") as f:
+def read_url(path=None):
+    with open(path or URL_FILE, "r", encoding="utf-8") as f:
         for line in f:
             line = line.strip()
             if line:
@@ -235,12 +236,34 @@ def first_line_utf8(path):
     return line.rstrip("\r\n")
 
 
+def parse_args():
+    ap = argparse.ArgumentParser(description="Espelha e verifica o pacote de continuidade do MegaMan.")
+    ap.add_argument("--data", default="2026-12-23", help="data do pacote (AAAA-MM-DD), nome da pasta/zip")
+    ap.add_argument("--zip-size", type=int, default=expected_zip_size)
+    ap.add_argument("--sha256", default=expected_zip_sha256)
+    ap.add_argument("--files", type=int, default=expected_files)
+    ap.add_argument("--bytes", type=int, default=expected_bytes)
+    ap.add_argument("--ordem", default="IF-20261223-013")
+    ap.add_argument("--url-file", default=URL_FILE)
+    return ap.parse_args()
+
+
 def main():
+    args = parse_args()
+    base_dir = r"C:\MarlonScripts\2.1 - Industries Flow\espelho-muse"
+    zip_path = os.path.join(base_dir, f"pacote-continuidade-megaman-{args.data}.zip")
+    dest_root = os.path.join(base_dir, f"pacote-continuidade-megaman-{args.data}")
+    expected_zip_size = args.zip_size
+    expected_zip_sha256 = args.sha256
+    expected_files = args.files
+    expected_bytes = args.bytes
+    ordem = args.ordem
+    url_file = args.url_file
     summary = {
-        "ordem": "IF-20261223-013",
+        "ordem": ordem,
         "status": "ok",
-        "zip": {"path": ZIP_PATH, "expected_size": EXPECTED_ZIP_SIZE, "expected_sha256": EXPECTED_ZIP_SHA256},
-        "dest": DEST,
+        "zip": {"path": zip_path, "expected_size": expected_zip_size, "expected_sha256": expected_zip_sha256},
+        "dest": dest_root,
         "pre_existing": None,
         "extraction": {},
         "manifest": {},
@@ -250,40 +273,40 @@ def main():
         "errors": [],
     }
 
-    os.makedirs(os.path.dirname(ZIP_PATH), exist_ok=True)
-    if os.path.isfile(ZIP_PATH) and os.path.getsize(ZIP_PATH) == EXPECTED_ZIP_SIZE and sha256_file(ZIP_PATH) == EXPECTED_ZIP_SHA256:
+    os.makedirs(os.path.dirname(zip_path), exist_ok=True)
+    if os.path.isfile(zip_path) and os.path.getsize(zip_path) == expected_zip_size and sha256_file(zip_path) == expected_zip_sha256:
         # O zip ja esta em disco e confere: nao rebaixa. A verificacao abaixo e a mesma.
-        dl = {"bytes": EXPECTED_ZIP_SIZE, "sha256": EXPECTED_ZIP_SHA256, "reused": True}
+        dl = {"bytes": expected_zip_size, "sha256": expected_zip_sha256, "reused": True}
     else:
         try:
-            url = read_url()
+            url = read_url(url_file)
         except Exception as exc:  # noqa: BLE001
             summary["status"] = "error"
             summary["errors"].append({"etapa": "url", "erro": type(exc).__name__})
             print(json.dumps(summary, ensure_ascii=False, indent=2))
             return 2
-        dl = download(url, ZIP_PATH)
+        dl = download(url, zip_path)
     if "error" in dl:
         summary["status"] = "download_failed"
         summary["zip"]["download"] = dl
         print(json.dumps(summary, ensure_ascii=False, indent=2))
         return 3
 
-    size = os.path.getsize(ZIP_PATH)
-    digest = sha256_file(ZIP_PATH)
-    summary["zip"].update({"size": size, "sha256": digest, "size_match": size == EXPECTED_ZIP_SIZE, "sha256_match": digest == EXPECTED_ZIP_SHA256})
-    if size != EXPECTED_ZIP_SIZE or digest != EXPECTED_ZIP_SHA256:
+    size = os.path.getsize(zip_path)
+    digest = sha256_file(zip_path)
+    summary["zip"].update({"size": size, "sha256": digest, "size_match": size == expected_zip_size, "sha256_match": digest == expected_zip_sha256})
+    if size != expected_zip_size or digest != expected_zip_sha256:
         summary["status"] = "zip_mismatch"
         summary["zip"]["obtido"] = {"size": size, "sha256": digest}
-        summary["zip"]["esperado"] = {"size": EXPECTED_ZIP_SIZE, "sha256": EXPECTED_ZIP_SHA256}
+        summary["zip"]["esperado"] = {"size": expected_zip_size, "sha256": expected_zip_sha256}
         print(json.dumps(summary, ensure_ascii=False, indent=2))
         return 4
 
-    dest = DEST
+    dest = dest_root
     reused_dest = False
-    with zipfile.ZipFile(ZIP_PATH) as zf:
+    with zipfile.ZipFile(zip_path) as zf:
         zip_files = [i for i in zf.infolist() if not i.is_dir()]
-        planned, changes, errors = plan_entries(zf, DEST)
+        planned, changes, errors = plan_entries(zf, dest_root)
         zip_hashes = {}
         for info in zip_files:
             h = hashlib.sha256()
@@ -291,17 +314,17 @@ def main():
                 for block in iter(lambda: f.read(CHUNK), b""):
                     h.update(block)
             zip_hashes[info.filename] = h.hexdigest()
-        if os.path.isdir(DEST):
-            files, total = tree_stats(DEST)
+        if os.path.isdir(dest_root):
+            files, total = tree_stats(dest_root)
             if files or total:
-                summary["pre_existing"] = {"path": DEST, "files": files, "bytes": total}
-                if existing_matches(DEST, planned, zip_hashes):
+                summary["pre_existing"] = {"path": dest_root, "files": files, "bytes": total}
+                if existing_matches(dest_root, planned, zip_hashes):
                     reused_dest = True
                 else:
                     n = 2
-                    while os.path.exists(DEST + f"-{n}"):
+                    while os.path.exists(dest_root + f"-{n}"):
                         n += 1
-                    dest = DEST + f"-{n}"
+                    dest = dest_root + f"-{n}"
                     planned, changes, errors = plan_entries(zf, dest)
         if not reused_dest:
             write_entries(zf, planned, dest)
@@ -340,10 +363,10 @@ def main():
         "files_in_zip": len(zip_files),
         "files_on_disk": disk_files,
         "bytes_on_disk": disk_bytes,
-        "expected_files": EXPECTED_FILES,
-        "expected_bytes": EXPECTED_BYTES,
-        "count_match": disk_files == EXPECTED_FILES,
-        "bytes_match": disk_bytes == EXPECTED_BYTES,
+        "expected_files": expected_files,
+        "expected_bytes": expected_bytes,
+        "count_match": disk_files == expected_files,
+        "bytes_match": disk_bytes == expected_bytes,
         "divergences": divergences,
         "extras": extras,
     }
@@ -396,8 +419,8 @@ def main():
 
     ok = (
         not summary["errors"]
-        and disk_files == EXPECTED_FILES
-        and disk_bytes == EXPECTED_BYTES
+        and disk_files == expected_files
+        and disk_bytes == expected_bytes
         and not divergences
         and not extras
         and not manifest_report["divergences"]
