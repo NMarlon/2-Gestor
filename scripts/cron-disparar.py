@@ -153,6 +153,10 @@ def registrar(caminho: Path, registro: dict) -> None:
 # Despachante
 # ---------------------------------------------------------------------------
 
+def _kwargs_sem_janela() -> dict:
+    return {"creationflags": subprocess.CREATE_NO_WINDOW} if os.name == "nt" else {}
+
+
 def ler_status(despachante: Path, despachante_log: Path | None) -> dict:
     if not despachante.exists():
         raise Erro(f"despachante nao encontrado: {despachante}")
@@ -164,6 +168,7 @@ def ler_status(despachante: Path, despachante_log: Path | None) -> dict:
         cp = subprocess.run(
             cmd, capture_output=True, text=True, encoding="utf-8",
             errors="replace", timeout=120, shell=False,
+            **_kwargs_sem_janela(),
         )
     except (OSError, subprocess.TimeoutExpired) as exc:
         raise Erro(f"falha ao rodar o despachante: {exc}") from exc
@@ -518,6 +523,7 @@ def executar(args) -> int:
             encoding="utf-8",
             errors="replace",
             shell=False,
+            **_kwargs_sem_janela(),
         )
     except OSError as exc:
         remover_claim(claim_path)

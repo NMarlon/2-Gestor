@@ -89,6 +89,10 @@ def iso_utc_z(momento: dt.datetime) -> str:
     return momento.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def _kwargs_sem_janela() -> dict:
+    return {"creationflags": subprocess.CREATE_NO_WINDOW} if os.name == "nt" else {}
+
+
 def rodar(cmd: list[str], timeout: int = 180) -> subprocess.CompletedProcess:
     try:
         return subprocess.run(
@@ -99,6 +103,7 @@ def rodar(cmd: list[str], timeout: int = 180) -> subprocess.CompletedProcess:
             errors="replace",
             timeout=timeout,
             shell=False,
+            **_kwargs_sem_janela(),
         )
     except (OSError, subprocess.TimeoutExpired) as exc:
         raise Erro(f"falha ao rodar {cmd[0]}: {exc}") from exc

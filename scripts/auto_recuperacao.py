@@ -327,6 +327,12 @@ def entrada_journal(
 # ---------------------------------------------------------------------------
 
 
+def _kwargs_sem_janela() -> dict[str, Any]:
+    if os.name == "nt":
+        return {"creationflags": subprocess.CREATE_NO_WINDOW}
+    return {}
+
+
 def rodar_cmd(argv: list[str], timeout: float = 120.0) -> tuple[int | None, str, str, str | None]:
     try:
         cp = subprocess.run(
@@ -337,6 +343,7 @@ def rodar_cmd(argv: list[str], timeout: float = 120.0) -> tuple[int | None, str,
             errors="replace",
             timeout=timeout,
             shell=False,
+            **_kwargs_sem_janela(),
         )
         return cp.returncode, cp.stdout or "", cp.stderr or "", None
     except (OSError, subprocess.TimeoutExpired) as exc:
