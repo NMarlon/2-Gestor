@@ -108,6 +108,7 @@ class VigiaTest(unittest.TestCase):
             "log_vigia": base / "logs" / "vigia-despacho.jsonl",
             "estado_disparo": base / "cron" / "estado-disparo.jsonl",
             "claims": base / "cron" / "claims",
+            "motor_flag": base / "motor" / "ativado.flag",
         }
 
     def cmd_vigia(self, paths: dict[str, Path], *, now: str = NOW,
@@ -125,6 +126,7 @@ class VigiaTest(unittest.TestCase):
             "--estado-disparo", str(paths["estado_disparo"]),
             "--claims-dir", str(paths["claims"]),
             "--comando-disparo", "cmd /c echo",
+            "--motor-flag", str(paths["motor_flag"]),
         ]
         if dry_run:
             cmd.append("--dry-run")
@@ -432,6 +434,29 @@ class VigiaTest(unittest.TestCase):
             self.assertEqual(estado["fila_promoviveis"], 1)
 
     # 11 ------------------------------------------------------------------
+    def test_motor_ativo_nao_promove_mas_mede_ociosidade(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            paths = self.paths(Path(tmp))
+            paths["motor_flag"].parent.mkdir(parents=True, exist_ok=True)
+            paths["motor_flag"].write_text("ativado\n", encoding="utf-8")
+            escrever_fila(paths["fila"], [item_fila("motor-ativo-item")])
+            cp = self.rodar(paths)
+            self.assertEqual(cp.returncode, 0, cp.stdout + cp.stderr)
+            self.assertIn("skip: promocao-motor-ativo", cp.stdout)
+            ordens = self.eventos_ordem(paths["log"])
+            self.assertFalse(any(
+                "[fila:motor-ativo-item]" in (o.get("descricao") or "")
+                for o in ordens
+            ))
+            estado = json.loads(paths["estado"].read_text(encoding="utf-8"))
+            self.assertEqual(estado["fila_promoviveis"], 1)
+            self.assertIs(estado["sem_candidato"], False)
+            ticks = [l for l in ler_jsonl(paths["log_vigia"])
+                     if l.get("evento") == "tick"]
+            self.assertTrue(ticks)
+            self.assertIsNone(ticks[-1]["promovido"])
+
+    # 12 ------------------------------------------------------------------
     def test_fila_com_todos_registrados(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             paths = self.paths(Path(tmp))

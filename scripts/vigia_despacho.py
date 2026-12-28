@@ -9,6 +9,8 @@ no despachante, promove no maximo 1 item promovivel da fila aprovada local
 painel (`estado/ociosidade.json`).
 
 Travas:
+- motor ativo (`--motor-flag`, default `motor/estado/ativado.flag`): nao
+  promove (`skip: promocao-motor-ativo`); a ponte do motor promove sozinha;
 - lock de processo em <dir do log-vigia>/vigia-despacho.lock (O_CREAT|O_EXCL,
   TTL 120 s; lock fresco -> `skip: lock`, exit 0);
 - domingo local (America/Sao_Paulo): nao promove nem chama o cron; grava estado
@@ -45,6 +47,9 @@ DEFAULT_FISCAL_LOG = Path(r"C:\MarlonScripts\2.3 - Fiscal\log\industries-flow.js
 DEFAULT_ESTADO = Path(r"C:\MarlonScripts\2.3 - Fiscal\estado\ociosidade.json")
 DEFAULT_LOG_VIGIA = Path(r"C:\MarlonScripts\2-Gestor\logs\vigia-despacho.jsonl")
 DEFAULT_CRON = Path(r"C:\MarlonScripts\2-Gestor\scripts\cron-disparar.py")
+DEFAULT_MOTOR_FLAG = Path(
+    r"C:\MarlonScripts\2.1 - Industries Flow\motor\estado\ativado.flag"
+)
 LOCK_TTL_S = 120
 SAIDA_MAX = 300
 
@@ -550,7 +555,12 @@ def _executar_com_lock(args, agora: dt.datetime, domingo: bool) -> int:
         resultado["pendentes"] = len(estado["pendentes"])
         return finalizar(args, resultado)
 
-    erro = promover(args, agora, resultado) or erro
+    if Path(args.motor_flag).exists():
+        resultado["skip_promocao"] = "promocao-motor-ativo"
+        if not args.json:
+            print("skip: promocao-motor-ativo")
+    else:
+        erro = promover(args, agora, resultado) or erro
     erro = chamar_cron(args, resultado) or erro
     contadores = {
         "fila_itens": 0,
@@ -666,6 +676,10 @@ def montar_parser() -> argparse.ArgumentParser:
                    help="repassado como --claims-dir ao cron-disparar.py")
     p.add_argument("--comando-disparo", dest="comando_disparo", default=None,
                    help="repassado como --comando-disparo ao cron-disparar.py (teste)")
+    p.add_argument("--motor-flag", dest="motor_flag", type=Path,
+                   default=DEFAULT_MOTOR_FLAG,
+                   help=("se este arquivo existe, nao promove (motor ativo); "
+                         f"default: {DEFAULT_MOTOR_FLAG}"))
     p.add_argument("--json", action="store_true", help="imprime o resumo do tick em JSON")
     p.set_defaults(func=executar)
     return parser
