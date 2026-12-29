@@ -1580,3 +1580,5 @@ Marlon). Ele fica; o que muda é que não acontece de novo.
 **Por que dói:** cada despacho legal logo após um `aguardando_decisao` pausa o projeto IF (F9 grave) e, enquanto a ordem em espera não fechar, todo commit dela no intervalo (ex.: ledger/docs) vira F2 grave da ordem seguinte — a fila trava exatamente quando o mecanismo do E-087 finalmente a destrava.
 
 **Regra:** (1) `f9_global` deve remover a ordem de `ativos` no evento `aguardando_decisao` (e voltar a contá-la se houver `decisao`), não só no `fechamento`; (2) no escopo por ordem, commit de ordem `aguardando_decisao` deve ser tratado como `fora_de_escopo` (mesma lógica da ordem fechada); até lá, excecao F9/F2 documentada no fechamento.
+
+**Repetição (2026-12-29):** o F9 voltou a sair grave na IF-20261229-001 (veredito 880; despacho 04:43:09Z antes do fechamento da IF-20261228-009, ainda `aguardando_decisao`) — mesma causa, mesma excecao F9 (881) → retomada (882) → veredito 884 `sem_achado`. Enquanto a 009 não fechar (ou a PROP-20261229-001 não entrar), todo despacho do projeto IF leva esse F9 e precisa da excecao.
