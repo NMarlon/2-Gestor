@@ -68,9 +68,12 @@ def read_url(path=None):
     raise RuntimeError("arquivo de URL vazio")
 
 
-def download(url, target):
+def download(url, target, headers=None):
     """Baixa sem nunca ecoar a URL. Retorna (bytes, sha256)."""
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (espelho-local)"})
+    req_headers = {"User-Agent": "Mozilla/5.0 (espelho-local)"}
+    if headers:
+        req_headers.update(headers)
+    req = urllib.request.Request(url, headers=req_headers)
     part = target + ".part"
     h = hashlib.sha256()
     size = 0
@@ -239,13 +242,162 @@ def first_line_utf8(path):
 def parse_args():
     ap = argparse.ArgumentParser(description="Espelha e verifica o pacote de continuidade do MegaMan.")
     ap.add_argument("--data", default="2026-12-23", help="data do pacote (AAAA-MM-DD), nome da pasta/zip")
-    ap.add_argument("--zip-size", type=int, default=expected_zip_size)
-    ap.add_argument("--sha256", default=expected_zip_sha256)
-    ap.add_argument("--files", type=int, default=expected_files)
-    ap.add_argument("--bytes", type=int, default=expected_bytes)
+    ap.add_argument("--zip-size", type=int, default=EXPECTED_ZIP_SIZE)
+    ap.add_argument("--sha256", default=EXPECTED_ZIP_SHA256)
+    ap.add_argument("--files", type=int, default=EXPECTED_FILES)
+    ap.add_argument("--bytes", type=int, default=EXPECTED_BYTES)
     ap.add_argument("--ordem", default="IF-20261223-013")
     ap.add_argument("--url-file", default=URL_FILE)
     return ap.parse_args()
+
+
+def verificar_pacote(zip_path, dest_root, expected_files, expected_bytes):
+    """Extrai (se preciso) e verifica um pacote ja baixado e com sha256 conferido.
+
+    Reutilizavel por outros scripts (espelho_automatico.py). Nao imprime nada.
+    Retorna dict com status ("ok"/"verification_failed"), ok (bool), dest,
+    reused_existing, extraction, manifest, readable_utf8, avatar, renames, errors.
+    """
+    result = {
+        "dest": dest_root,
+        "reused_existing": False,
+        "extraction": {},
+        "manifest": {},
+        "readable_utf8": [],
+        "avatar": {},
+        "renames": [],
+        "errors": [],
+        "pre_existing": None,
+    }
+    dest = dest_root
+    reused_dest = False
+    with zipfile.ZipFile(zip_path) as zf:
+        zip_files = [i for i in zf.infolist() if not i.is_dir()]
+        planned, changes, errors = plan_entries(zf, dest_root)
+        zip_hashes = {}
+        for info in zip_files:
+            h = hashlib.sha256()
+            with zf.open(info) as f:
+                for block in iter(lambda: f.read(CHUNK), b""):
+                    h.update(block)
+            zip_hashes[info.filename] = h.hexdigest()
+        if os.path.isdir(dest_root):
+            files, total = tree_stats(dest_root)
+            if files or total:
+                result["pre_existing"] = {"path": dest_root, "files": files, "bytes": total}
+                if existing_matches(dest_root, planned, zip_hashes):
+                    reused_dest = True
+                else:
+                    n = 2
+                    while os.path.exists(dest_root + f"-{n}"):
+                        n += 1
+                    dest = dest_root + f"-{n}"
+                    planned, changes, errors = plan_entries(zf, dest)
+        if not reused_dest:
+            write_entries(zf, planned, dest)
+
+    result["dest"] = dest
+    result["reused_existing"] = reused_dest
+    result["renames"] = changes
+    result["errors"].extend(errors)
+
+    disk_rels = {}
+    disk_files = 0
+    disk_bytes = 0
+    for root, _dirs, names in os.walk(dest):
+        for name in names:
+            full = os.path.join(root, name)
+            rel = os.path.relpath(full, dest).replace("\\", "/")
+            disk_rels[rel] = full
+            disk_files += 1
+            disk_bytes += os.path.getsize(full)
+
+    expected_rels = {planned[name] for name in planned}
+    disk_hashes = {}
+    for rel, full in disk_rels.items():
+        disk_hashes[rel] = sha256_file(full)
+    zip_by_rel = {planned[name]: zip_hashes[name] for name in planned}
+
+    divergences = []
+    for rel, h in zip_by_rel.items():
+        if rel not in disk_hashes:
+            divergences.append({"arquivo": rel, "tipo": "faltando"})
+        elif disk_hashes[rel] != h:
+            divergences.append({"arquivo": rel, "tipo": "sha256 divergente", "zip": h, "disco": disk_hashes[rel]})
+    extras = sorted(set(disk_hashes) - expected_rels)
+
+    result["extraction"] = {
+        "files_in_zip": len(zip_files),
+        "files_on_disk": disk_files,
+        "bytes_on_disk": disk_bytes,
+        "expected_files": expected_files,
+        "expected_bytes": expected_bytes,
+        "count_match": disk_files == expected_files,
+        "bytes_match": disk_bytes == expected_bytes,
+        "divergences": divergences,
+        "extras": extras,
+    }
+
+    # MANIFESTO.md
+    manifest_paths = [p for r, p in disk_rels.items() if os.path.basename(r) == "MANIFESTO.md"]
+    manifest_report = {"found": bool(manifest_paths), "entries": 0, "checked": 0, "divergences": [], "unmatched": []}
+    if manifest_paths:
+        manifest_path = sorted(manifest_paths, key=len)[0]
+        manifest_report["path"] = os.path.relpath(manifest_path, dest).replace("\\", "/")
+        try:
+            with open(manifest_path, "r", encoding="utf-8", errors="replace") as f:
+                entries = parse_manifest(f.read())
+            manifest_report["entries"] = len(entries)
+            for relpath, expected in entries:
+                hits = resolve_manifest_path(relpath, disk_rels)
+                if len(hits) != 1:
+                    manifest_report["unmatched"].append({"arquivo": relpath, "motivo": "ambiguo" if hits else "nao encontrado", "candidatos": hits})
+                    continue
+                got = disk_hashes[hits[0]]
+                manifest_report["checked"] += 1
+                if got != expected:
+                    manifest_report["divergences"].append({"arquivo": hits[0], "manifesto": expected, "disco": got})
+        except Exception as exc:  # noqa: BLE001
+            manifest_report["error"] = type(exc).__name__
+    result["manifest"] = manifest_report
+
+    # UTF-8 legivel (so a primeira linha)
+    for wanted in ("COMECE-AQUI.md", "EXPERIENCIA-E-APRENDIZADOS.md"):
+        hits = [p for r, p in disk_rels.items() if os.path.basename(r) == wanted]
+        if not hits:
+            result["readable_utf8"].append({"file": wanted, "found": False})
+            continue
+        full = sorted(hits, key=len)[0]
+        try:
+            result["readable_utf8"].append(
+                {"file": wanted, "found": True, "utf8": True, "first_line": first_line_utf8(full)}
+            )
+        except UnicodeDecodeError:
+            result["readable_utf8"].append({"file": wanted, "found": True, "utf8": False})
+
+    # 07-avatar
+    avatar = []
+    for rel, full in sorted(disk_rels.items()):
+        if "07-avatar" in rel.split("/"):
+            size = os.path.getsize(full)
+            if size > 0:
+                avatar.append({"path": rel, "size": size})
+    result["avatar"] = {"files": avatar, "at_least_one": bool(avatar)}
+
+    ok = (
+        not result["errors"]
+        and disk_files == expected_files
+        and disk_bytes == expected_bytes
+        and not divergences
+        and not extras
+        and not manifest_report["divergences"]
+        and not manifest_report["unmatched"]
+        and all(item.get("utf8") for item in result["readable_utf8"])
+        and result["avatar"]["at_least_one"]
+    )
+    result["ok"] = ok
+    result["status"] = "ok" if ok else "verification_failed"
+    return result
 
 
 def main():
@@ -302,132 +454,15 @@ def main():
         print(json.dumps(summary, ensure_ascii=False, indent=2))
         return 4
 
-    dest = dest_root
-    reused_dest = False
-    with zipfile.ZipFile(zip_path) as zf:
-        zip_files = [i for i in zf.infolist() if not i.is_dir()]
-        planned, changes, errors = plan_entries(zf, dest_root)
-        zip_hashes = {}
-        for info in zip_files:
-            h = hashlib.sha256()
-            with zf.open(info) as f:
-                for block in iter(lambda: f.read(CHUNK), b""):
-                    h.update(block)
-            zip_hashes[info.filename] = h.hexdigest()
-        if os.path.isdir(dest_root):
-            files, total = tree_stats(dest_root)
-            if files or total:
-                summary["pre_existing"] = {"path": dest_root, "files": files, "bytes": total}
-                if existing_matches(dest_root, planned, zip_hashes):
-                    reused_dest = True
-                else:
-                    n = 2
-                    while os.path.exists(dest_root + f"-{n}"):
-                        n += 1
-                    dest = dest_root + f"-{n}"
-                    planned, changes, errors = plan_entries(zf, dest)
-        if not reused_dest:
-            write_entries(zf, planned, dest)
-
-    summary["dest"] = dest
-    summary["reused_existing"] = reused_dest
-    summary["renames"] = changes
-    summary["errors"].extend(errors)
-
-    disk_rels = {}
-    disk_files = 0
-    disk_bytes = 0
-    for root, _dirs, names in os.walk(dest):
-        for name in names:
-            full = os.path.join(root, name)
-            rel = os.path.relpath(full, dest).replace("\\", "/")
-            disk_rels[rel] = full
-            disk_files += 1
-            disk_bytes += os.path.getsize(full)
-
-    expected_rels = {planned[name] for name in planned}
-    disk_hashes = {}
-    for rel, full in disk_rels.items():
-        disk_hashes[rel] = sha256_file(full)
-    zip_by_rel = {planned[name]: zip_hashes[name] for name in planned}
-
-    divergences = []
-    for rel, h in zip_by_rel.items():
-        if rel not in disk_hashes:
-            divergences.append({"arquivo": rel, "tipo": "faltando"})
-        elif disk_hashes[rel] != h:
-            divergences.append({"arquivo": rel, "tipo": "sha256 divergente", "zip": h, "disco": disk_hashes[rel]})
-    extras = sorted(set(disk_hashes) - expected_rels)
-
-    summary["extraction"] = {
-        "files_in_zip": len(zip_files),
-        "files_on_disk": disk_files,
-        "bytes_on_disk": disk_bytes,
-        "expected_files": expected_files,
-        "expected_bytes": expected_bytes,
-        "count_match": disk_files == expected_files,
-        "bytes_match": disk_bytes == expected_bytes,
-        "divergences": divergences,
-        "extras": extras,
-    }
-
-    # MANIFESTO.md
-    manifest_paths = [p for r, p in disk_rels.items() if os.path.basename(r) == "MANIFESTO.md"]
-    manifest_report = {"found": bool(manifest_paths), "entries": 0, "checked": 0, "divergences": [], "unmatched": []}
-    if manifest_paths:
-        manifest_path = sorted(manifest_paths, key=len)[0]
-        manifest_report["path"] = os.path.relpath(manifest_path, dest).replace("\\", "/")
-        try:
-            with open(manifest_path, "r", encoding="utf-8", errors="replace") as f:
-                entries = parse_manifest(f.read())
-            manifest_report["entries"] = len(entries)
-            for relpath, expected in entries:
-                hits = resolve_manifest_path(relpath, disk_rels)
-                if len(hits) != 1:
-                    manifest_report["unmatched"].append({"arquivo": relpath, "motivo": "ambiguo" if hits else "nao encontrado", "candidatos": hits})
-                    continue
-                got = disk_hashes[hits[0]]
-                manifest_report["checked"] += 1
-                if got != expected:
-                    manifest_report["divergences"].append({"arquivo": hits[0], "manifesto": expected, "disco": got})
-        except Exception as exc:  # noqa: BLE001
-            manifest_report["error"] = type(exc).__name__
-    summary["manifest"] = manifest_report
-
-    # UTF-8 legivel (so a primeira linha)
-    for wanted in ("COMECE-AQUI.md", "EXPERIENCIA-E-APRENDIZADOS.md"):
-        hits = [p for r, p in disk_rels.items() if os.path.basename(r) == wanted]
-        if not hits:
-            summary["readable_utf8"].append({"file": wanted, "found": False})
-            continue
-        full = sorted(hits, key=len)[0]
-        try:
-            summary["readable_utf8"].append(
-                {"file": wanted, "found": True, "utf8": True, "first_line": first_line_utf8(full)}
-            )
-        except UnicodeDecodeError:
-            summary["readable_utf8"].append({"file": wanted, "found": True, "utf8": False})
-
-    # 07-avatar
-    avatar = []
-    for rel, full in sorted(disk_rels.items()):
-        if "07-avatar" in rel.split("/"):
-            size = os.path.getsize(full)
-            if size > 0:
-                avatar.append({"path": rel, "size": size})
-    summary["avatar"] = {"files": avatar, "at_least_one": bool(avatar)}
-
-    ok = (
-        not summary["errors"]
-        and disk_files == expected_files
-        and disk_bytes == expected_bytes
-        and not divergences
-        and not extras
-        and not manifest_report["divergences"]
-        and not manifest_report["unmatched"]
-        and all(item.get("utf8") for item in summary["readable_utf8"])
-        and summary["avatar"]["at_least_one"]
-    )
+    try:
+        res = verificar_pacote(zip_path, dest_root, expected_files, expected_bytes)
+    except zipfile.BadZipFile:
+        summary["status"] = "verification_failed"
+        summary["errors"].append({"etapa": "zip", "erro": "BadZipFile"})
+        print(json.dumps(summary, ensure_ascii=False, indent=2))
+        return 1
+    ok = res.pop("ok")
+    summary.update(res)
     if not ok:
         summary["status"] = "verification_failed"
     print(json.dumps(summary, ensure_ascii=False, indent=2))
