@@ -1,0 +1,6 @@
+TETO DE CICLOS Gestor<->OpenCode (3 idas e voltas sem teste passar)
+Para DESLIGAR a regra: abra o arquivo teto-ciclos.json nesta mesma pasta,
+troque "ativo": true por "ativo": false e salve.
+Vale na hora, sem reiniciar nada.
+Para LIGAR de novo: troque de volta para true e salve.
+Detalhes: C:\MarlonScripts\2-Gestor\DOCS\18-TETO-CICLOS-GESTOR-OPENCODE.md

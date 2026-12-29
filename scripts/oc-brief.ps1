@@ -63,6 +63,8 @@ $ErrorActionPreference = 'Stop'
 
 $EstadoModelos = 'C:\MarlonScripts\2.3 - Fiscal\estado\modelos-vigentes.json'
 $DetectorModelos = 'C:\MarlonScripts\2.3 - Fiscal\scripts\vigia_modelos.py'
+$CiclosScript = 'C:\MarlonScripts\2-Gestor\scripts\ciclos.py'
+$OrdemRegex = '(?m)^\s*Ordem:\s*(IF-\d{8}-\d{3})\s*$'
 $CadeiaPadrao = @(
   'opencode-go/subq-savant-1.4-free',
   'opencode/deepseek-v4.1-flash-free',
@@ -145,6 +147,30 @@ if (-not $exe) { throw "opencode-cli.exe nao encontrado em $cliRoot" }
 if ($Check) {
   $cadeiaCheck = Resolve-CadeiaModelos
   Write-Output "[oc-brief] check ok timeout=$timeout chars=$($prompt.Length) cadeia=$($cadeiaCheck -join ',')"
+  $ordemCheck = [regex]::Match($prompt, $OrdemRegex)
+  if ($ordemCheck.Success) {
+    $eapCheck = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+      $stRaw = (@(& python $CiclosScript status --order $ordemCheck.Groups[1].Value 2>&1) -join "`n")
+      $stCode = $LASTEXITCODE
+    } finally {
+      $ErrorActionPreference = $eapCheck
+    }
+    if ($stCode -eq 0 -and $stRaw) {
+      try {
+        $st = $stRaw | ConvertFrom-Json
+        $ativoTxt = if ($st.ativo) { 'true' } else { 'false' }
+        Write-Output "[oc-brief] ciclos: $($st.ciclos)/$($st.limite) ativo=$ativoTxt"
+      } catch {
+        Write-Output "[oc-brief] aviso: ciclos.py status ilegivel: $_"
+      }
+    } else {
+      Write-Output "[oc-brief] aviso: ciclos.py status falhou (exit=$stCode)"
+    }
+  } else {
+    Write-Output '[oc-brief] aviso: brief sem linha "Ordem: IF-AAAAMMDD-NNN"; contagem de ciclos ignorada'
+  }
   exit 0
 }
 
@@ -185,6 +211,41 @@ if ($Detach) {
   [System.IO.File]::WriteAllText("$LogPath.pid", [string]$proc.Id)
   Write-Output "[oc-brief] detach pid=$($proc.Id) log=$LogPath"
   exit 0
+}
+
+# Teto de ciclos Gestor<->OpenCode (IF-20261229-001): conta uma ida e volta
+# (execucao do oc-brief) por ordem antes de lancar o opencode run. No -Detach
+# quem conta e o filho (aqui e o ponto unico, ja sem -Detach). Exit 3 bloqueia.
+$ordemMatch = [regex]::Match($prompt, $OrdemRegex)
+if ($ordemMatch.Success) {
+  $ordem = $ordemMatch.Groups[1].Value
+  $eapTeto = $ErrorActionPreference
+  $ErrorActionPreference = 'Continue'
+  try {
+    $ciclosOut = @(& python $CiclosScript contar --order $ordem --brief $Brief --log-oc $LogPath 2>&1)
+    $ciclosCode = $LASTEXITCODE
+  } finally {
+    $ErrorActionPreference = $eapTeto
+  }
+  foreach ($linhaCiclo in $ciclosOut) { Write-Host ([string]$linhaCiclo) }
+  if ($ciclosCode -eq 3) {
+    $msgTeto = '[oc-brief] TETO DE CICLOS: escalado ao NMarlon, sem nova rodada'
+    Write-Host $msgTeto
+    try {
+      $logDirTeto = Split-Path -Parent $LogPath
+      if ($logDirTeto -and -not (Test-Path -LiteralPath $logDirTeto)) {
+        New-Item -ItemType Directory -Path $logDirTeto -Force | Out-Null
+      }
+      [System.IO.File]::AppendAllText($LogPath, $msgTeto + [Environment]::NewLine, (New-Object System.Text.UTF8Encoding($false)))
+    } catch { }
+    Write-WorkerExit 3
+    exit 3
+  }
+  if ($ciclosCode -ne 0) {
+    Write-Host "[oc-brief] aviso: ciclos.py contar saiu $ciclosCode; seguindo sem bloqueio"
+  }
+} else {
+  Write-Host '[oc-brief] aviso: brief sem linha "Ordem: IF-AAAAMMDD-NNN"; contagem de ciclos ignorada'
 }
 
 $cadeia = @(Resolve-CadeiaModelos -RodarDetector)

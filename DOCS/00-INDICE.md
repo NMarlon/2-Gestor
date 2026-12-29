@@ -28,6 +28,7 @@
 | "Revisão adversarial: o que é, quando fazer, quem faz, como registrar?" | [`15-REVISAO-ADVERSARIAL-2026-12-26.md`](15-REVISAO-ADVERSARIAL-2026-12-26.md) (canônico) |
 | "Ponte fila aprovada -> motor: como o item aprovado vira ordem e o motor despacha a próxima sozinho?" | [`16-PONTE-FILA-APROVADA-MOTOR.md`](16-PONTE-FILA-APROVADA-MOTOR.md) (canônico) |
 | "Como funciona o espelho automático do pacote MegaMan (release GitHub privada, script sem IA)?" | [`17-ESPELHO-AUTOMATICO.md`](17-ESPELHO-AUTOMATICO.md) (canônico) |
+| "Teto de ciclos Gestor↔OpenCode (3 idas e voltas) e chave única on/off?" | [`18-TETO-CICLOS-GESTOR-OPENCODE.md`](18-TETO-CICLOS-GESTOR-OPENCODE.md) (canônico) |
 | "Como está o andamento (mapa/estatística gerados por script/fiscal)?" | [`08-GERENTE/PAINEL-DE-GESTORES.md`](08-GERENTE/PAINEL-DE-GESTORES.md) é snapshot histórico (25/11); o mapa geral é gerado por script/fiscal a partir dos registros |
 | "O que o Marlon pediu e ainda não foi entregue?" | [`08-GERENTE/LISTA-DE-PEDIDOS.md`](08-GERENTE/LISTA-DE-PEDIDOS.md) |
 | "Quanto cada agente e cada projeto consumiu?" | `python scripts/consumo.py --dias 7` |
